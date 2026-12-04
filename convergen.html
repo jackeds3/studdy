@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="MATH1014 sequence、series、work 與測驗的單頁互動教學。">
+  <title>MATH1014 收斂判斷工作台</title>
+  <link rel="stylesheet" href="assets/math1014-tutorial.css">
+</head>
+<body class="page-home page-monolith">
+  <header class="topbar">
+    <div class="brand">
+      <span>MATH1014</span>
+      <span>收斂判斷工作台</span>
+    </div>
+    <nav class="nav" id="page-nav" aria-label="頁面導覽">
+      <a href="#split">分流</a>
+      <a href="#finder-section">選 test</a>
+      <a href="#series-lab">Series 實戰</a>
+      <a href="#absolute">絕對收斂</a>
+      <a href="#sequence">Sequence</a>
+      <a href="#work">Work</a>
+      <a href="#quiz">自測</a>
+      <a href="MATH1014_Taylor_Maclaurin_Focus.html">Taylor focus</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="page-nav" aria-label="開啟頁面導覽">Menu</button>
+  </header>
+
+  <div class="page">
+    <section class="hero" data-enter="" id="split">
+<div class="hero-copy">
+<h1>先問你在判斷甚麼。</h1>
+<p class="hero-lead">
+          看到 <span class="math">aₙ</span>，你處理 sequence。看到 <span class="math">Σaₙ</span>，你處理 series。兩者是否收斂的定義不同，可用工具也不同。
+        </p>
+</div>
+<div aria-label="Sequence 與 Series 的分別" class="object-switch">
+<article class="object-panel sequence">
+<div class="object-label">Sequence</div>
+<p class="object-question">問數列本身最後去到哪裡。</p>
+<div class="object-formula">lim<sub>n→∞</sub> aₙ = L</div>
+</article>
+<article class="object-panel series">
+<div class="object-label">Series</div>
+<p class="object-question">問逐步累積的部分和最後有沒有極限。</p>
+<div class="object-formula">lim<sub>N→∞</sub> S<sub>N</sub> = L</div>
+</article>
+<div aria-hidden="true" class="split-mark">分流</div>
+</div>
+</section>
+
+    <main id="main-content">
+      <aside class="side-note">
+        <strong>做題次序</strong>
+        <ol>
+          <li>先認題目對象。</li>
+          <li>Series 先看通項是否趨向 0。</li>
+          <li>再按外形選 test。</li>
+          <li>寫出 test 的條件和結論。</li>
+        </ol>
+      </aside>
+      <div class="content">
+        <section aria-labelledby="split-title">
+<div class="section-head">
+<h2 id="split-title">同一個 aₙ，可以有兩個答案</h2>
+<p>Sequence 與 series 的分界線不看公式長短。你看題目要求的是極限 <span class="math">lim aₙ</span>，還是累積和 <span class="math">Σaₙ</span>。</p>
+</div>
+<div class="compare">
+<div class="sequence-head">
+<h3>Sequence：看單項</h3>
+<div class="compare-big">aₙ = 1/n</div>
+<p>單項最後變成 0，所以 sequence 收斂到 0。</p>
+<span class="equation">lim aₙ = 0</span>
+</div>
+<div class="series-head">
+<h3>Series：看總和</h3>
+<div class="compare-big">Σ 1/n</div>
+<p>雖然通項變成 0，累積和仍衝向無限，所以 series 發散。</p>
+<span class="equation">S<sub>N</sub> = 1 + 1/2 + ⋯ + 1/N → ∞</span>
+</div>
+</div>
+<div class="trap">
+<strong>必記反例</strong>
+<p><span class="math">aₙ → 0</span> 只是 series 收斂的必要條件。調和級數證明它不充分。題目有 <span class="math">Σ</span> 時，不要用 sequence 的極限答案代替 series 的結論。</p>
+</div>
+</section>
+        <section aria-labelledby="finder-title" id="finder-section">
+<div class="section-head">
+<h2 id="finder-title">見到甚麼，就用哪個 test</h2>
+<p>先按通項外形。工作台會給你 test 名稱、適用條件、第一步和終止陷阱。</p>
+</div>
+<div aria-live="polite" class="finder">
+<div class="finder-question">
+<strong>你在 series 裡見到甚麼？</strong>
+<span>先按外形，不要先做代數。</span>
+</div>
+<div aria-label="Series 外形選項" class="cue-grid" role="group">
+<button aria-pressed="true" class="cue" data-cue="term">
+<span class="cue-math">aₙ 不趨向 0</span>
+<span class="cue-label">先做發散測試</span>
+</button>
+<button aria-pressed="false" class="cue" data-cue="geometric">
+<span class="cue-math">arⁿ</span>
+<span class="cue-label">固定比例</span>
+</button>
+<button aria-pressed="false" class="cue" data-cue="telescoping">
+<span class="cue-math">前後項抵消</span>
+<span class="cue-label">寫 S<sub>N</sub></span>
+</button>
+<button aria-pressed="false" class="cue" data-cue="pseries">
+<span class="cue-math">1/nᵖ</span>
+<span class="cue-label">或同階比較</span>
+</button>
+<button aria-pressed="false" class="cue" data-cue="factorial">
+<span class="cue-math">單一 aⁿ、n!、nⁿ</span>
+<span class="cue-label">相鄰項會抵消</span>
+</button>
+<button aria-pressed="false" class="cue" data-cue="nthpower">
+<span class="cue-math">(2ⁿ+3ⁿ)/(3ⁿ+4ⁿ)</span>
+<span class="cue-label">跟 geometric 比較</span>
+</button>
+<button aria-pressed="false" class="cue" data-cue="rational">
+<span class="cue-math">多項式、根號、ln n</span>
+<span class="cue-label">抓主導項比較</span>
+</button>
+<button aria-pressed="false" class="cue" data-cue="bounded">
+<span class="cue-math">sin n、cos n</span>
+<span class="cue-label">有界因子</span>
+</button>
+<button aria-pressed="false" class="cue" data-cue="alternating">
+<span class="cue-math">(−1)ⁿ</span>
+<span class="cue-label">交錯級數</span>
+</button>
+<button aria-pressed="false" class="cue" data-cue="integral">
+<span class="cue-math">aₙ = f(n)</span>
+<span class="cue-label">積分容易</span>
+</button>
+</div>
+<div class="finder-result">
+<div class="result-rail">
+<div class="result-kicker">你應該先試</div>
+<h3 id="result-test">Divergence Test</h3>
+<p id="result-condition">先算 lim aₙ。若極限不是 0 或不存在，series 直接發散。</p>
+</div>
+<div class="result-body">
+<h3 id="result-title">通項不趨向 0</h3>
+<div class="result-grid">
+<div>
+<h4>做法</h4>
+<ol id="result-steps">
+<li>找出一般項 aₙ。</li>
+<li>計算 lim aₙ。</li>
+<li>極限非 0，寫「By the Divergence Test, the series diverges」。</li>
+</ol>
+</div>
+<div class="example-box">
+<h4>Mock 對應</h4>
+<div class="formula" id="result-formula">Σ n/ln n</div>
+<p id="result-example">n/ln n → ∞，所以通項不趨向 0，series 發散。</p>
+</div>
+<p class="stop" id="result-stop">若 lim aₙ = 0，這個 test 沒有結論。換去 geometric、p-series、comparison、ratio 或其他 test。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="note-band">
+<h3>aⁿ 不是 test 本身，外形才是</h3>
+<p>「見到 aⁿ 用 Ratio」只適用於單一支配的指數因子。分子或分母同時出現多個 aⁿ 加減時，先提最大底數，再用 geometric comparison。</p>
+</div>
+<div class="work-axis-grid">
+<article>
+<h3>單一支配因子：Ratio</h3>
+<p><span class="math">aₙ = n³/5ⁿ</span> 或 <span class="math">aₙ = n/2ⁿ</span>。相鄰項相除時，指數底數直接留下來。</p>
+<span class="equation">a<sub>n+1</sub>/aₙ → 1/5 或 1/2</span>
+<p>這種外形用 Ratio Test。</p>
+</article>
+<article>
+<h3>多個 n 次方：用 geometric comparison</h3>
+<p><span class="math">aₙ = (2ⁿ + 3ⁿ)/(3ⁿ + 4ⁿ)</span>。不要把「有 aⁿ」直接當 Ratio 訊號。</p>
+<span class="equation">2ⁿ + 3ⁿ ≤ 3ⁿ + 3ⁿ = 2·3ⁿ</span>
+<span class="equation">3ⁿ + 4ⁿ ≥ 4ⁿ</span>
+<span class="equation">aₙ ≤ 2(3/4)ⁿ</span>
+<p>與收斂的 geometric series <span class="math">Σ(3/4)ⁿ</span> 比較，原 series 收斂。</p>
+</article>
+</div>
+<table class="test-key">
+<thead>
+<tr>
+<th>你見到</th>
+<th>用哪個 test</th>
+<th>寫答案前要驗證</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="saw">aₙ 不趨向 0</td>
+<td class="test">Divergence Test</td>
+<td>計算通項極限。只有「非 0」或「不存在」時可判發散。</td>
+</tr>
+<tr>
+<td class="saw">Σ arⁿ</td>
+<td class="test">Geometric Test</td>
+<td>認清首項和公比。|r| &lt; 1 收斂，總和 a/(1 − r)。</td>
+</tr>
+<tr>
+<td class="saw">相鄰項大量抵消</td>
+<td class="test">Telescoping</td>
+<td>先寫出 S<sub>N</sub>，保持未取極限部分。</td>
+</tr>
+<tr>
+<td class="saw">1/nᵖ 或同階項</td>
+<td class="test">p-series / Limit Comparison</td>
+<td>p &gt; 1 收斂，p ≤ 1 發散。比較極限要是有限正數。</td>
+</tr>
+<tr>
+<td class="saw">n!、nⁿ、單一支配因子 C·aⁿ</td>
+<td class="test">Ratio Test</td>
+<td>相鄰項能大量抵消時用。多個 aⁿ 加減時改用 geometric comparison。</td>
+</tr>
+<tr>
+<td class="saw">多個 aⁿ+bⁿ 加減相除</td>
+<td class="test">Geometric comparison</td>
+<td>多個 aⁿ 加減時，提出最大底數形成 C·rⁿ，再跟 geometric series 比較。</td>
+</tr>
+<tr>
+<td class="saw">整項共同帶 n 次方</td>
+<td class="test">Root Test</td>
+<td>開 n 次根後看主導底數，例如 [n/(2n+1)]ⁿ 得 L → 1/2。</td>
+</tr>
+<tr>
+<td class="saw">正負交替的 (−1)ⁿbₙ</td>
+<td class="test">Alternating Series Test</td>
+<td>bₙ &gt; 0、eventually decreasing、bₙ → 0，三項齊備。</td>
+</tr>
+<tr>
+<td class="saw">正項、f(n) 遞減、∫f 容易</td>
+<td class="test">Integral Test</td>
+<td>函數要在積分區間正、連續、遞減。test 不給總和。</td>
+</tr>
+</tbody>
+</table>
+<div class="note-band">
+<h3>Divergence Test 例子完整解釋：Σ n/ln n</h3>
+<p>先只算通項的極限：</p>
+<span class="equation">aₙ = n/ln n</span>
+<p>用 L’Hôpital 對 x/ln x 做極限：</p>
+<span class="equation">limₓ→∞ x/ln x = limₓ→∞ 1/(1/x) = limₓ→∞ x = ∞</span>
+<p>所以 aₙ 不是趨向 0，而是趨向 ∞。</p>
+<p>Divergence Test 的規則是：若 lim aₙ ≠ 0 或不存在，series 發散。因此 Σn/ln n diverges。</p>
+<p><strong>關鍵分別：</strong>L’Hôpital 只是幫你算通項極限。真正判 series 發散的是 Divergence Test。若 L’Hôpital 得 0，Divergence Test 便沒有結論，不能寫 converges 或 diverges。</p>
+</div>
+<div class="note-band">
+<h3>Limit Comparison Test：先定義 c 的方向</h3>
+<p>假設 aₙ &gt; 0、bₙ &gt; 0，並選 bₙ = 1/nᵖ。計算</p>
+<span class="equation">c = lim aₙ/bₙ</span>
+<p>一定要固定比值是 aₙ/bₙ。若倒轉成 bₙ/aₙ，0 和 ∞ 的結論也會倒轉。</p>
+</div>
+<div class="limit-cases">
+<article>
+<div class="case-symbol">0 &lt; c &lt; ∞</div>
+<p><strong>同收同散。</strong>aₙ 和 bₙ 是同一 order。</p>
+<ul>
+<li>Σbₙ converges ⇒ Σaₙ converges。</li>
+<li>Σbₙ diverges ⇒ Σaₙ diverges。</li>
+</ul>
+</article>
+<article>
+<div class="case-symbol">c = 0</div>
+<p><strong>aₙ 比 bₙ 小很多。</strong>只有一半結論。</p>
+<ul>
+<li>若 Σbₙ converges，則 Σaₙ converges。</li>
+<li>若 Σbₙ diverges，不能下結論。</li>
+</ul>
+</article>
+<article>
+<div class="case-symbol">c = ∞</div>
+<p><strong>aₙ 比 bₙ 大很多。</strong>只有另一半結論。</p>
+<ul>
+<li>若 Σbₙ diverges，則 Σaₙ diverges。</li>
+<li>若 Σbₙ converges，不能下結論。</li>
+</ul>
+</article>
+<article>
+<div class="case-symbol">c &lt; 0</div>
+<p><strong>Positive terms 下不會出現。</strong>aₙ/bₙ 是正數，極限不可能是負數。</p>
+<ul>
+<li>若有負項或震盪，先改用 absolute convergence、comparison 或 AST。</li>
+</ul>
+</article>
+</div>
+<h3 style="margin-top: 34px;">怎樣由最高次幂選 1/nᵖ？</h3>
+<ol class="decision-spine">
+<li>
+<strong>只保留分子和分母的 dominant terms</strong>
+<span class="math">(3n² − n)/(2n³ + 1)</span> 的主導部分約為
+              <span class="frac"><span>3n²</span><span>2n³</span></span>
+              = <span class="frac"><span>3</span><span>2n</span></span>，所以選 bₙ = 1/n。
+            </li>
+<li>
+<strong>Numerator degree r，denominator degree d</strong>
+              aₙ 約為 <span class="math">C · n<sup>r−d</sup></span> =
+              <span class="frac"><span>C</span><span>n<sup>d−r</sup></span></span>，所以 p = d − r。
+            </li>
+<li>
+<strong>Root 要把 effective exponent 算進去</strong>
+<span class="math">1/√(n²+n)</span> 約為 <span class="math">1/n</span>，所以 p = 1。
+            </li>
+<li>
+<strong>最後才查 p-series</strong>
+              p &gt; 1 converges；p ≤ 1 diverges。p = 1 是 harmonic series，會發散。
+            </li>
+</ol>
+<table class="test-key">
+<thead>
+<tr>
+<th>Example</th>
+<th>c</th>
+<th>Benchmark</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Σ (3n² − n)/(2n³ + 1)</td>
+<td>c = 3/2</td>
+<td>Σ1/n，p = 1 diverges</td>
+<td>diverges</td>
+</tr>
+<tr>
+<td>Σ 1/(n² + 1)</td>
+<td>c = 1</td>
+<td>Σ1/n²，p = 2 converges</td>
+<td>converges</td>
+</tr>
+<tr>
+<td>Σ 1/√(n² + n)</td>
+<td>c = 1</td>
+<td>Σ1/n，p = 1 diverges</td>
+<td>diverges</td>
+</tr>
+<tr>
+<td>Σ 1/(n ln n)</td>
+<td>c = 0</td>
+<td>Σ1/n diverges</td>
+<td>NO conclusion；用 Integral Test</td>
+</tr>
+<tr>
+<td>Σ ln n/n</td>
+<td>c = ∞</td>
+<td>Σ1/n diverges</td>
+<td>diverges</td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<strong>c = 0 的最大陷阱</strong>
+<p>Σ1/(n ln n) 與 Σ1/n 的比值是 1/ln n → 0。Benchmark Σ1/n 發散，但 c = 0 時「benchmark diverges」不能判原 series 發散。這題要用 Integral Test。</p>
+</div>
+<div class="note-band">
+<h3>p-test：完整規則</h3>
+<p>p-series 是</p>
+<span class="equation">Σ 1/nᵖ</span>
+<p>只看 denominator 的 exponent p：</p>
+<span class="equation">Σ1/nᵖ converges ⇔ p &gt; 1</span>
+<span class="equation">Σ1/nᵖ diverges ⇔ p ≤ 1</span>
+</div>
+<div class="limit-cases">
+<article>
+<div class="case-symbol">p &gt; 1</div>
+<p><strong>Converges.</strong>例如 p = 2、1.5、3。</p>
+<ul>
+<li>Σ1/n² converges。</li>
+<li>Σ1/n³ᐟ² converges。</li>
+</ul>
+</article>
+<article>
+<div class="case-symbol">p = 1</div>
+<p><strong>Diverges.</strong>邊界情況是 harmonic series。</p>
+<ul>
+<li>Σ1/n diverges。</li>
+<li>p = 1 不可以當作收斂。</li>
+</ul>
+</article>
+<article>
+<div class="case-symbol">0 &lt; p &lt; 1</div>
+<p><strong>Diverges.</strong>Denominator 增長太慢。</p>
+<ul>
+<li>Σ1/√n = Σ1/n¹ᐟ² diverges。</li>
+<li>Σ1/n⁰·¹ diverges。</li>
+</ul>
+</article>
+<article>
+<div class="case-symbol">p ≤ 0</div>
+<p><strong>Diverges by term test。</strong>Term 不會趨向 0。</p>
+<ul>
+<li>p = 0：Σ1/n⁰ = Σ1 diverges。</li>
+<li>p = −1：Σ1/n⁻¹ = Σn diverges。</li>
+</ul>
+</article>
+</div>
+<div class="trap">
+<strong>p 是 denominator 的 power</strong>
+<p>Σ1/n² 的 p = 2，不是 1/2；Σ1/√n = Σ1/n¹ᐟ² 的 p = 1/2。先將 root 寫成 fractional exponent，再讀 p。</p>
+</div>
+<h3 style="margin-top: 36px;">Direct Comparison：何時寫 aₙ &lt; bₙ，何時寫 aₙ &gt; bₙ？</h3>
+<p>先確保 terms 是正數。Comparison Test 的方向由你想證明 convergence 還是 divergence 決定。</p>
+<div class="axis-explainer">
+<article>
+<div class="axis-symbol">證 convergence：用 upper bound</div>
+<p>要找已知收斂的 bₙ，並證明</p>
+<span class="equation">0 ≤ aₙ ≤ bₙ</span>
+<p>「比你大的 series 收斂，所以你會收斂。」</p>
+</article>
+<article>
+<div class="axis-symbol">證 divergence：用 lower bound</div>
+<p>要找已知發散的 bₙ，並證明</p>
+<span class="equation">0 ≤ bₙ ≤ aₙ</span>
+<p>「比你小的 series 發散，所以更大的你會發散。」</p>
+</article>
+</div>
+<div class="note-band">
+<h3>放縮方向怎樣做</h3>
+<p><strong>想做 upper bound：</strong>把 numerator 放大，或把 positive denominator 縮小。</p>
+<p><strong>想做 lower bound：</strong>把 numerator 縮小，或把 positive denominator 放大。</p>
+<p>做完後要保留一個你認識的 benchmark，例如 1/nᵖ 或 geometric series。</p>
+</div>
+<div class="note-band">
+<h3>分母可否只保留主導項？</h3>
+<p>可以，但目的不是隨便近似。你要製造一個有效不等式，並保留相同的 order。</p>
+<table class="test-key">
+<thead>
+<tr>
+<th>改動</th>
+<th>是否安全</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n² + 1 換成 n²</td>
+<td>安全，但要選對不等式方向</td>
+<td>n² + 1 和 n² 只差 bounded factor，仍然都是 n² order。</td>
+</tr>
+<tr>
+<td>乘上或刪去 positive constant</td>
+<td>安全</td>
+<td>ΣC aₙ 和 Σaₙ 同收同散，只要 C &gt; 0。</td>
+</tr>
+<tr>
+<td>n² + eⁿ 換成 n²</td>
+<td>不安全</td>
+<td>eⁿ 才是 dominant term，換走它會改變整個 order。</td>
+</tr>
+<tr>
+<td>aₙ ≤ divergent benchmark</td>
+<td>沒有結論</td>
+<td>Upper bound 被一條 divergent series 壓着，不能證明 convergence。</td>
+</tr>
+</tbody>
+</table>
+<p>例如 1/(n² + 1) 與 1/n² 只差一個介於 1 和 2 的 factor，所以 convergence 行為相同。相反，1/(n² + eⁿ) 接近 e⁻ⁿ，不能當成 1/n²。</p>
+</div>
+<table class="test-key">
+<thead>
+<tr>
+<th>目標</th>
+<th>不等式</th>
+<th>Benchmark</th>
+<th>結論</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Convergence</td>
+<td>
+                  n²/(n⁴ + 1) ≤ n²/n⁴ = 1/n²
+                </td>
+<td>Σ1/n²，p = 2 &gt; 1</td>
+<td>Original converges</td>
+</tr>
+<tr>
+<td>Divergence</td>
+<td>
+                  n/(n² + 1) ≥ n/(n² + n²) = 1/(2n)
+                </td>
+<td>Σ1/(2n) = (1/2)Σ1/n</td>
+<td>Original diverges</td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<strong>不等式方向錯，test 就幫不到你</strong>
+<p>例如 n/(n² + 1) &lt; 1/n，而 Σ1/n 發散。Upper bound 被一條 divergent series 壓著，甚麼都證明不到。這題要改用 lower bound 1/(2n)。</p>
+</div>
+<article class="proof">
+<h3>Harmonic series 為何發散：完整分組證明</h3>
+<p>令 partial sum 為</p>
+<span class="equation">S<sub>N</sub> = 1 + 1/2 + 1/3 + ⋯ + 1/N</span>
+<p>把 terms 按 2 的次方分組：</p>
+<span class="equation">S₂ᵐ = 1 + 1/2 + (1/3 + 1/4) + (1/5 + 1/6 + 1/7 + 1/8) + ⋯</span>
+<h4>第一組：1/3 + 1/4</h4>
+<p>每個 term 都大於或等於 1/4：</p>
+<span class="equation">1/3 + 1/4 &gt; 1/4 + 1/4 = 1/2</span>
+<h4>第二組：1/5 + 1/6 + 1/7 + 1/8</h4>
+<p>每個 term 都大於或等於 1/8，而這組有 4 個 terms：</p>
+<span class="equation">1/5 + 1/6 + 1/7 + 1/8 &gt; 4 × 1/8 = 1/2</span>
+<h4>一般第 k 組</h4>
+<p>第 k 組有 2<sup>k−1</sup> 個 terms，每個都大於或等於 1/2<sup>k</sup>，所以整組至少是：</p>
+<span class="equation">2<sup>k−1</sup> × 1/2<sup>k</sup> = 1/2</span>
+<p>因此：</p>
+<span class="equation">S₂ᵐ &gt; 1 + 1/2 + 1/2 + ⋯ + 1/2</span>
+<p>一共有 m 個額外的 1/2，所以</p>
+<span class="equation">S₂ᵐ &gt; 1 + m/2 → ∞</span>
+<p>Partial sums 無上界，因此 harmonic series diverges。</p>
+<p><strong>為甚麼要加 1/4 + 1/4？</strong>因為把每個 denominator 換成該組最大的 denominator，可以得到容易計算的 lower bound。Lower bound 夠大，就能證明 divergence。</p>
+</article>
+</section><section aria-labelledby="flow-title">
+<div class="section-head">
+<h2 id="flow-title">Series 判斷次序</h2>
+<p>這個次序減少亂試 test。能直接求和就先求和，不能求和才進 test。</p>
+</div>
+<ol class="decision-spine">
+<li>
+<strong>先看能否直接求和</strong>
+              Geometric 或 telescoping 可以直接寫 S<sub>N</sub>，再取極限。其他 series 通常只判斂散，不求總和。
+            </li>
+<li>
+<strong>再算 lim aₙ</strong>
+              極限非 0 或不存在，直接發散。極限等於 0，只代表可以繼續檢查。
+            </li>
+<li>
+<strong>按外形選 test</strong>
+              有 n! 或單一支配因子 C·aⁿ 用 Ratio。多個 n 次方加減用 geometric comparison。整項帶共同 n 次方用 Root。交錯用 AST。多項式、根號、對數用 Limit Comparison。
+            </li>
+<li>
+<strong>Ratio 或 Root 得 L = 1 就停</strong>
+              換 p-series、comparison、integral 或 AST。L = 1 不對任何 series 作結論。
+            </li>
+<li>
+<strong>最後才寫結論</strong>
+              寫出 test 名稱、驗過的條件、計算結果，然後寫 converges 或 diverges。
+            </li>
+</ol>
+</section><section aria-labelledby="series-lab-title" id="series-lab">
+<div class="section-head">
+<h2 id="series-lab-title">三條 mock long question</h2>
+<p>Paper 1 Q18 把 Ratio、AST、Root 放在同一題。你看到的外形直接決定方法。</p>
+</div>
+<div class="lab-stack">
+<article class="lab-row">
+<div class="method">Ratio Test</div>
+<div class="work">
+<p>見到階乘，先比相鄰項。</p>
+<span class="equation">Σ (2n)! / nⁿ</span>
+<span class="equation">a<sub>n+1</sub>/aₙ = 2(2n + 1)(1 + 1/n)<sup>−n</sup> → ∞</span>
+<p>L &gt; 1，所以 series 發散。</p>
+</div>
+<div class="verdict">diverges</div>
+</article>
+<article class="lab-row">
+<div class="method">AST</div>
+<div class="work">
+<p>見到交錯符號，取正部分 <span class="math">bₙ</span>。</p>
+<span class="equation">Σ (−1)ⁿ(n + 1)/(n² + 1)</span>
+<span class="equation">bₙ = (n + 1)/(n² + 1) → 0</span>
+<p>檢查遞減後，由 Alternating Series Test 得收斂。</p>
+</div>
+<div class="verdict">converges</div>
+</article>
+<article class="lab-row">
+<div class="method">Root Test</div>
+<div class="work">
+<p>整項帶 n 次方，直接開 n 次根。</p>
+<span class="equation">Σ [n/(2n + 1)]ⁿ</span>
+<span class="equation">L = n/(2n + 1) → 1/2</span>
+<p>L &lt; 1，所以 series 收斂。</p>
+</div>
+<div class="verdict">converges</div>
+</article>
+</div>
+<article class="proof">
+<h3>Alternating Series Test 完整例：Paper 1 Q18(b)</h3>
+<span class="equation">Σ (−1)ⁿ (n + 1)/(n² + 1)</span>
+<p>Alternating Series Test 要驗三件事：正部分 bₙ &gt; 0、bₙ eventually decreasing、bₙ → 0。</p>
+<h4>Step 1：取出正部分 bₙ</h4>
+<span class="equation">bₙ = (n + 1)/(n² + 1)</span>
+<p>符號由 (−1)ⁿ 提供，bₙ 只保留大小。</p>
+<h4>Step 2：證明 bₙ → 0</h4>
+<p>分子分母同除 n²：</p>
+<span class="equation">bₙ = (1/n + 1/n²)/(1 + 1/n²)</span>
+<p>當 n → ∞，分子 → 0，分母 → 1，所以</p>
+<span class="equation">bₙ → 0</span>
+<h4>Step 3：證明 bₙ eventually decreasing</h4>
+<p>把 n 換成 x，令</p>
+<span class="equation">f(x) = (x + 1)/(x² + 1)</span>
+<p>用 quotient rule：</p>
+<span class="equation">f′(x) = [(x² + 1) − 2x(x + 1)]/(x² + 1)²</span>
+<span class="equation">= (−x² − 2x + 1)/(x² + 1)²</span>
+<p>當 x ≥ 1，分子 −x² − 2x + 1 最少在 x = 1 時已是 −2，所以 f′(x) &lt; 0。因此 bₙ decreasing。</p>
+<h4>Step 4：引用 Alternating Series Test</h4>
+<p>三件事全部成立：</p>
+<span class="equation">bₙ &gt; 0, bₙ decreasing, bₙ → 0</span>
+<p>因此</p>
+<span class="equation">Σ (−1)ⁿbₙ converges</span>
+<p>AST 只證明原 series 收斂。若題目不要求絕對或條件收斂，到這裏已足夠。</p>
+</article>
+<details>
+<summary>再拆 Paper 2 Q18 的兩個高頻陷阱</summary>
+<div>
+<p><strong>Root Test 的陷阱：</strong><span class="math">[n/(n + 1)]<sup>n²</sup></span> 開 n 次根後仍是 <span class="math">[n/(n + 1)]ⁿ</span>，極限是 <span class="math">e<sup>−1</sup></span>，不是 1。因 <span class="math">e<sup>−1</sup> &lt; 1</span>，series 收斂。</p>
+<p><strong>Ratio Test 的陷阱：</strong><span class="math">n!/(2n)ⁿ</span> 的相鄰項比是 <span class="math">½[n/(n + 1)]ⁿ</span>，極限是 <span class="math">1/(2e) &lt; 1</span>。看到 <span class="math">e</span> 時不要漏掉前面的係數。</p>
+</div>
+</details>
+</section>
+        <section aria-labelledby="absolute-title" id="absolute">
+<div class="section-head">
+<h2 id="absolute-title">Absolute 與 conditional 是收斂分類</h2>
+<p>這不是新的 series test。你先判斷絕對值 series，再判斷原 series，最後才得到分類。</p>
+</div>
+<ol class="decision-spine">
+<li>
+<strong>先測 Σ|aₙ|</strong>
+              若 Σ|aₙ| 收斂，原 series 是 absolutely convergent，亦一定 convergent。
+            </li>
+<li>
+<strong>若 Σ|aₙ| 發散，回測原 series Σaₙ</strong>
+              原 series 收斂，就是 conditionally convergent。
+            </li>
+<li>
+<strong>若原 series 也發散，分類為 divergent</strong>
+              Σ|aₙ| 發散不代表 Σaₙ 發散。一定要再測原 series。
+            </li>
+</ol>
+<div class="convergence-types">
+<article>
+<h3>Absolutely convergent</h3>
+<span class="equation">Σ|aₙ| converges</span>
+<p>這是最強的情況。原 series 自動收斂。</p>
+</article>
+<article>
+<h3>Conditionally convergent</h3>
+<span class="equation">Σaₙ converges, but Σ|aₙ| diverges</span>
+<p>原 series 靠符號抵消收斂。Alternating harmonic series 是標準例子。</p>
+</article>
+<article>
+<h3>Divergent</h3>
+<span class="equation">Σaₙ diverges</span>
+<p>這是原 series 的結論。不要因為 Σ|aₙ| 發散就立刻寫這個結論。</p>
+</article>
+</div>
+<div class="note-band">
+<h3>名稱要準確</h3>
+<p>標準分類沒有「conditionally divergent」。Series 本身只有 convergent 或 divergent。Absolute 與 conditional 是再細分 convergent series 的兩種形式。</p>
+<p>若 <span class="math">Σ|aₙ|</span> 發散，只寫「the absolute series diverges」。原 series 可能 conditionally convergent，也可能 divergent。</p>
+</div>
+<table class="test-key">
+<thead>
+<tr>
+<th>Series</th>
+<th>Σ|aₙ|</th>
+<th>原 series</th>
+<th>分類</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="saw">Σ (−1)ⁿ/n²</td>
+<td>Σ1/n²，p = 2 &gt; 1，收斂</td>
+<td>自動收斂</td>
+<td class="test">Absolutely convergent</td>
+</tr>
+<tr>
+<td class="saw">Σ (−1)ⁿ⁺¹/n</td>
+<td>Harmonic series，發散</td>
+<td>AST，收斂</td>
+<td class="test">Conditionally convergent</td>
+</tr>
+<tr>
+<td class="saw">Σ (−1)ⁿ/√n</td>
+<td>Σ1/√n，p = 1/2 ≤ 1，發散</td>
+<td>AST，收斂</td>
+<td class="test">Conditionally convergent</td>
+</tr>
+<tr>
+<td class="saw">Σ (−1)ⁿ n/(n + 1)</td>
+<td>通項不趨向 0</td>
+<td>Divergence Test，發散</td>
+<td class="test">Divergent</td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<strong>分類次序</strong>
+<p>題目寫「Classify」時，三個答案都可能出現：absolutely convergent、conditionally convergent、divergent。只寫 converges 會漏掉 absolute 與 conditional 的分別。</p>
+</div>
+</section><section aria-labelledby="sequence-title" id="sequence">
+<div class="section-head">
+<h2 id="sequence-title">Sequence convergence：只看 lim aₙ</h2>
+<p>Sequence 的 convergence 不是判斷 Σaₙ。有限極限存在就收斂，沒有有限極限就發散。</p>
+</div>
+<div class="sequence-outcomes">
+<article>
+<div class="outcome">Finite limit</div>
+<div class="formula">aₙ → L</div>
+<p><strong>Converges.</strong> L 必須是有限實數。</p>
+</article>
+<article>
+<div class="outcome">Towards ±∞</div>
+<div class="formula">aₙ → ∞ 或 −∞</div>
+<p><strong>Diverges.</strong> 無限不是 finite limit。</p>
+</article>
+<article>
+<div class="outcome">Oscillation</div>
+<div class="formula">a₂ₖ → 1, a₂ₖ₊₁ → −1</div>
+<p><strong>Diverges.</strong> 兩個 subsequences 去不同值，整體 limit 不存在。</p>
+</article>
+<article>
+<div class="outcome">Recursive proof</div>
+<div class="formula">bounded + monotone</div>
+<p>先用 MCT 證有限 limit 存在，再解方程。</p>
+</article>
+</div>
+<div aria-live="polite" class="finder sequence-finder">
+<div class="finder-question">
+<strong>你在 sequence 裡見到甚麼？</strong>
+<span>選外形，不要先寫 lim。</span>
+</div>
+<div aria-label="Sequence 外形選項" class="cue-grid" role="group">
+<button aria-pressed="true" class="cue" data-seq-cue="poly">
+<span class="cue-math">多項式相除</span>
+<span class="cue-label">同除最高次幂</span>
+</button>
+<button aria-pressed="false" class="cue" data-seq-cue="rootdiff">
+<span class="cue-math">√(n²+4n) − n</span>
+<span class="cue-label">根號相減</span>
+</button>
+<button aria-pressed="false" class="cue" data-seq-cue="standardlimit">
+<span class="cue-math">(1 + 3/n)ⁿ</span>
+<span class="cue-label">standard e limit</span>
+</button>
+<button aria-pressed="false" class="cue" data-seq-cue="basegrowth">
+<span class="cue-math">(3/2)ⁿ</span>
+<span class="cue-label">底數大於 1</span>
+</button>
+<button aria-pressed="false" class="cue" data-seq-cue="factorialgrowth">
+<span class="cue-math">n!/3ⁿ</span>
+<span class="cue-label">factorial vs exponential</span>
+</button>
+<button aria-pressed="false" class="cue" data-seq-cue="squeeze">
+<span class="cue-math">sin n / n</span>
+<span class="cue-label">有界因子除增長量</span>
+</button>
+<button aria-pressed="false" class="cue" data-seq-cue="oscillation">
+<span class="cue-math">(−1)ⁿ</span>
+<span class="cue-label">奇偶子列不同</span>
+</button>
+<button aria-pressed="false" class="cue" data-seq-cue="logs">
+<span class="cue-math">ln n / n</span>
+<span class="cue-label">log vs polynomial</span>
+</button>
+<button aria-pressed="false" class="cue" data-seq-cue="nestedradical">
+<span class="cue-math">√2, √(2√2), …</span>
+<span class="cue-label">nested radical</span>
+</button>
+<button aria-pressed="false" class="cue" data-seq-cue="recursive">
+<span class="cue-math">aₙ₊₁ = √(30 + aₙ)</span>
+<span class="cue-label">遞迴數列</span>
+</button>
+</div>
+<div class="finder-result">
+<div class="result-rail">
+<div class="result-kicker">你先用</div>
+<h3 id="seq-result-method">Divide by highest power</h3>
+<p id="seq-result-condition">aₙ 是兩個多項式相除。分子分母同除最高次幂。</p>
+</div>
+<div class="result-body">
+<h3 id="seq-result-title">多項式相除</h3>
+<div class="result-grid">
+<div>
+<h4>做法</h4>
+<ol id="seq-result-steps">
+<li>找分子分母的最高次幂。</li>
+<li>分子分母同時除 n²。</li>
+<li>取極限，得到 3/2。</li>
+</ol>
+</div>
+<div class="example-box">
+<h4>例子</h4>
+<div class="formula" id="seq-result-formula">(3n² − n)/(2n² + 5)</div>
+<p id="seq-result-example">極限是 3/2，所以 sequence converges to 3/2。</p>
+</div>
+<p class="stop" id="seq-result-stop">這是在算 lim aₙ。不要寫成 Σaₙ 的 convergence。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="trap">
+<strong>sequence 的 diverges</strong>
+<p>Sequence diverges 可以是趨向 ±∞，也可以是震盪。例如 <span class="math">(−1)ⁿ</span> 在 1 和 −1 之間跳，所以 limit 不存在。不要把所有 divergence 都寫成 goes to infinity。</p>
+</div>
+<div class="note-band">
+<h3>Odd-even subsequence theorem</h3>
+<p>完整 sequence 的 limit 存在且有限，if and only if even subsequence 和 odd subsequence 都收斂到同一個有限值 L。</p>
+<span class="equation">a<sub>2k</sub> → L and a<sub>2k+1</sub> → L</span>
+<p>若兩者同極限，<span class="math">aₙ → L</span>。若兩者極限不同，或其中一條 subsequence 沒有極限，完整 sequence diverges。</p>
+</div>
+<article class="proof">
+<h3>完整證明：a₁ = 1，aₙ₊₁ = √(30 + aₙ)</h3>
+<div class="note-band">
+<h3>先講最重要的一句</h3>
+<p>不可以一開始就寫 <span class="math">L = √(30 + L)</span>。這個等式只在「我們已經知道極限存在」時才可用。完整證明要先用 bounded + monotone 證明極限存在，之後才代入 L。</p>
+</div>
+<h4>Step 0：先猜答案，這只是草稿</h4>
+<p>假設 sequence 真的收斂到 L。因為 aₙ₊₁ 和 aₙ 最終會趨向同一個 L，所以</p>
+<span class="equation">L = √(30 + L)</span>
+<span class="equation">L² = 30 + L</span>
+<span class="equation">L² − L − 30 = 0</span>
+<span class="equation">(L − 6)(L + 5) = 0</span>
+<p>因為每一項都是正數，L 不可能是 −5，所以候選值只有 L = 6。下一步要證明 sequence 真的收斂。</p>
+<h4>Step 1：證明有界，0 &lt; aₙ &lt; 6</h4>
+<p>使用 mathematical induction。</p>
+<p><strong>Base case：</strong>a₁ = 1，而 0 &lt; 1 &lt; 6，所以 n = 1 成立。</p>
+<p><strong>Induction hypothesis：</strong>假設某個 n 有 0 &lt; aₙ &lt; 6。</p>
+<p>那麼</p>
+<span class="equation">0 &lt; 30 + aₙ &lt; 36</span>
+<p>兩邊開 square root，square-root function 保持不等式：</p>
+<span class="equation">0 &lt; √(30 + aₙ) &lt; √36 = 6</span>
+<p>因此 0 &lt; aₙ₊₁ &lt; 6。由 induction，對所有 n，0 &lt; aₙ &lt; 6。</p>
+<h4>Step 2：證明 increasing</h4>
+<p>要證 aₙ₊₁ &gt; aₙ。因為兩邊都是正數，可以比較平方：</p>
+<span class="equation">aₙ₊₁² − aₙ² = (30 + aₙ) − aₙ² = 30 + aₙ − aₙ²</span>
+<p>把二次式因式分解：</p>
+<span class="equation">30 + aₙ − aₙ² = (6 − aₙ)(5 + aₙ)</span>
+<p>由 Step 1，aₙ &lt; 6，所以 6 − aₙ &gt; 0；而 aₙ &gt; 0，所以 5 + aₙ &gt; 0。</p>
+<span class="equation">(6 − aₙ)(5 + aₙ) &gt; 0</span>
+<p>Therefore aₙ₊₁² &gt; aₙ²。兩邊為正，所以 aₙ₊₁ &gt; aₙ。Sequence increasing。</p>
+<h4>Step 3：用 Monotone Convergence Theorem</h4>
+<p><strong>Theorem：</strong>一條 increasing sequence 如果有上界，就一定有 finite limit。</p>
+<p>我們已證：</p>
+<span class="equation">a₁ &lt; a₂ &lt; a₃ &lt; ⋯</span>
+<span class="equation">aₙ &lt; 6 for every n</span>
+<p>所以 increasing and bounded above。由 Monotone Convergence Theorem，存在有限 L，使</p>
+<span class="equation">aₙ → L</span>
+<h4>Step 4：現在才可以 take limits</h4>
+<p>已知 aₙ → L。把 n 推向無限：</p>
+<span class="equation">aₙ₊₁ → L</span>
+<p>Square-root function continuous，所以</p>
+<span class="equation">√(30 + aₙ) → √(30 + L)</span>
+<p>遞迴式兩邊的極限相等：</p>
+<span class="equation">L = √(30 + L)</span>
+<p>這一步合法的原因，是 Step 3 已經保證 L 存在；不是因為「看起來可以代入」。</p>
+<h4>Step 5：解 L</h4>
+<span class="equation">L² = 30 + L</span>
+<span class="equation">L² − L − 30 = 0</span>
+<span class="equation">(L − 6)(L + 5) = 0</span>
+<p>所有 aₙ &gt; 0，所以 L ≥ 0。因此 L = −5 被排除：</p>
+<span class="equation">L = 6</span>
+<h4>為甚麼 aₙ &lt; 6，但極限可以是 6？</h4>
+<p>上界 6 不代表 sequence 會到達 6。Increasing sequence 可以一直靠近上界。</p>
+<table class="test-key">
+<thead>
+<tr><th>n</th><th>aₙ</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>√31 ≈ 5.568</td></tr>
+<tr><td>3</td><td>≈ 5.964</td></tr>
+<tr><td>4</td><td>≈ 5.997</td></tr>
+<tr><td>10</td><td>≈ 5.999999</td></tr>
+</tbody>
+</table>
+<p>數值一直增加，但每次增加的幅度變小，最後趨向 6。</p>
+</article>
+<article class="proof" style="margin-top: 30px;">
+<h3>完整例：nested radical √2, √(2√2), √(2√(2√2)), …</h3>
+<p>先把根號內的重複結構寫成 recurrence。第一個 term 是 √2；之後每一個 term 都把前一個 term 乘 2 再開根號：</p>
+<span class="equation">a₁ = √2</span>
+<span class="equation">a₂ = √(2√2) = √(2a₁)</span>
+<span class="equation">a₃ = √(2√(2√2)) = √(2a₂)</span>
+<span class="equation">aₙ₊₁ = √(2aₙ)</span>
+<h4>方法一：用 induction 找 explicit formula</h4>
+<p>先算頭幾項：</p>
+<span class="equation">a₁ = 2¹ᐟ²</span>
+<span class="equation">a₂ = √(2 · 2¹ᐟ²) = 2³ᐟ⁴</span>
+<span class="equation">a₃ = √(2 · 2³ᐟ⁴) = 2⁷ᐟ⁸</span>
+<p>指數依序是 1 − 1/2、1 − 1/4、1 − 1/8，所以猜想：</p>
+<span class="equation">aₙ = 2<sup>1−1/2ⁿ</sup></span>
+<p><strong>Base case：</strong>n = 1 時，</p>
+<span class="equation">2<sup>1−1/2</sup> = 2¹ᐟ² = √2 = a₁</span>
+<p>成立。</p>
+<p><strong>Induction step：</strong>假設</p>
+<span class="equation">aₙ = 2<sup>1−1/2ⁿ</sup></span>
+<p>那麼</p>
+<span class="equation">aₙ₊₁ = √(2aₙ)</span>
+<span class="equation">= √(2 · 2<sup>1−1/2ⁿ</sup>)</span>
+<span class="equation">= √(2<sup>2−1/2ⁿ</sup>)</span>
+<span class="equation">= 2<sup>(2−1/2ⁿ)/2</sup></span>
+<span class="equation">= 2<sup>1−1/2ⁿ⁺¹</sup></span>
+<p>所以 explicit formula 對所有 n 成立。</p>
+<p><strong>取極限：</strong>1/2ⁿ → 0，因此</p>
+<span class="equation">aₙ = 2<sup>1−1/2ⁿ</sup> → 2¹ = 2</span>
+<h4>方法二：Bounded + monotone</h4>
+<p><strong>Upper bound：</strong>用 induction 證 0 &lt; aₙ &lt; 2。</p>
+<p>Base：a₁ = √2 &lt; 2。</p>
+<p>若 0 &lt; aₙ &lt; 2，則 0 &lt; 2aₙ &lt; 4，所以</p>
+<span class="equation">0 &lt; √(2aₙ) &lt; 2</span>
+<p><strong>Increasing：</strong></p>
+<span class="equation">aₙ₊₁² − aₙ² = 2aₙ − aₙ² = aₙ(2 − aₙ)</span>
+<p>因為 0 &lt; aₙ &lt; 2，所以 aₙ &gt; 0 且 2 − aₙ &gt; 0，乘積 &gt; 0。因此 aₙ₊₁ &gt; aₙ。</p>
+<p>Increasing and bounded above，所以由 MCT，limit L 存在。</p>
+<h4>最後解 limit</h4>
+<span class="equation">L = √(2L)</span>
+<span class="equation">L² = 2L</span>
+<span class="equation">L(L − 2) = 0</span>
+<p>所以 L = 0 或 L = 2。Sequence 由 √2 開始而且 increasing，所以 L ≥ √2 &gt; 0，排除 0：</p>
+<span class="equation">L = 2</span>
+<p><strong>重點：</strong>兩種方法都合法。Explicit formula 方法靠 induction；MCT 方法靠 bounded + increasing。不要一開始只解 L = √(2L)，因為那仍然要先證明 limit 存在。</p>
+</article>
+</section>
+        <section aria-labelledby="work-title" id="work">
+<div class="section-head">
+<h2 id="work-title">Pumping work：先選軸，再寫距離</h2>
+<p>卡住時不要先寫積分。先畫一條垂直線，標出口位置和 slice 位置。抬升距離就是這兩個位置之差。</p>
+</div>
+<div class="note-band">
+<h3>策略只有一句</h3>
+<p>把水箱切成水平薄片。每一片內所有水都在同一高度，所以整片有同一個抬升距離。</p>
+<span class="equation">dW = ρg A(s) h(s) ds</span>
+<p><span class="math">s</span> 是垂直坐標，<span class="math">A(s)</span> 是該高度的截面面積，<span class="math">h(s)</span> 是該高度到出口的距離。</p>
+</div>
+<div class="work-axis-grid">
+<article>
+<h3>垂直坐標 s 或 y</h3>
+<p>用來切水平薄片。抽水方向是垂直，所以積分沿垂直方向。</p>
+<div class="axis-rule">主要積分變量：ds 或 dy</div>
+</article>
+<article>
+<h3>水平坐標 x 或 r</h3>
+<p>用來找薄片的寬度或半徑。它通常不是 pumping work 的積分變量。</p>
+<div class="axis-rule">幾何尺寸：寬度 w(s) 或半徑 r(s)</div>
+</article>
+</div>
+<div class="slice-audit">
+<figure class="work-figure">
+<img alt="Matplotlib comparison of a horizontal dy slice and a vertical dx slice for pumping work" src="assets/math1014_work_dx_vs_dy.png"/>
+<figcaption>Matplotlib 圖：水平 slice 的每一點有同一個抬升距離；垂直 slice 內不同高度的點有不同抬升距離。</figcaption>
+</figure>
+<ol class="slice-steps">
+<li><strong>抽水向上：用 dy。</strong>水平薄片內的每一點都在同一高度，所以共用同一個 h(y)。</li>
+<li><strong>垂直薄片：才用 dx。</strong>同一垂直薄片內，下面一點要抬得比上面一點遠，h 不再是單一常數。</li>
+<li><strong>決定因素是指升方向。</strong>抬升沿 y，slice 便垂直於 y，厚度用 dy。若抬升沿 x，才把角色交換。</li>
+<li><strong>題目寫 y = f(x) 不代表用 dx。</strong>可以先解成 x = g(y)，再切水平薄片。</li>
+</ol>
+</div>
+<div class="axis-explainer">
+<article>
+<div class="axis-symbol">dy：水平薄片</div>
+<p>適合 pumping work。面積 A(y) 隨高度變，抬升距離 h(y) 在整片內相同。</p>
+<span class="equation">dW = ρg A(y)h(y)dy</span>
+</article>
+<article>
+<div class="axis-symbol">dx：垂直薄片</div>
+<p>常見於 volume by shells。用在 pumping work 時，同一片內 h 會變，通常更難。</p>
+<span class="equation">h 不是整片常數</span>
+</article>
+</div>
+<div aria-live="polite" class="coordinate-lab">
+<div aria-label="坐標原點選擇" class="coordinate-modes" role="group">
+<button aria-pressed="true" class="coordinate-mode" data-coordinate="rim">原點在頂部，向下為正</button>
+<button aria-pressed="false" class="coordinate-mode" data-coordinate="bottom">原點在底部，向上為正</button>
+<button aria-pressed="false" class="coordinate-mode" data-coordinate="spout">出口高於水箱頂部</button>
+</div>
+<div class="coordinate-output">
+<h4>距離怎樣寫</h4>
+<span class="equation" id="coordinate-formula">h = s</span>
+<p id="coordinate-explanation">頂部原點向下：slice 深度是 s，出口在 0，所以 h = s。</p>
+<p id="coordinate-bounds">積分範圍：s = 0 到 H。</p>
+</div>
+</div>
+<table class="distance-table">
+<thead>
+<tr>
+<th>圖上的情況</th>
+<th>slice 位置</th>
+<th>出口位置</th>
+<th>抬升距離</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原點在頂部，向下量深度</td>
+<td>s</td>
+<td>0</td>
+<td>h = s</td>
+</tr>
+<tr>
+<td>原點在底部，水箱高 H</td>
+<td>s</td>
+<td>H</td>
+<td>h = H − s</td>
+</tr>
+<tr>
+<td>出口在水箱頂上方 a</td>
+<td>s</td>
+<td>H + a</td>
+<td>h = H + a − s</td>
+</tr>
+<tr>
+<td>只裝到高度 F</td>
+<td>0 到 F</td>
+<td>H</td>
+<td>h 不變，只改積分上限</td>
+</tr>
+</tbody>
+</table>
+<div class="slice-audit">
+<figure class="work-figure">
+<img alt="Matplotlib comparison of y measured from the bottom and y measured downward from the outlet" src="assets/math1014_work_height_distance.png"/>
+<figcaption>Matplotlib 圖：同一個 slice 的 height position y，會隨原點位置改變；lift distance h 是 slice 到出口的實際距離。</figcaption>
+</figure>
+<div>
+<h3>Height position 與 lift distance 不是同一樣</h3>
+<p><strong>y 是 slice 的位置。</strong>它從哪個 origin 量起，由你選擇。</p>
+<p><strong>h(y) 是 slice 到出口的距離。</strong>這才是 weight 要乘的 displacement。</p>
+<span class="equation">原點在底部：h(y) = H − y</span>
+<span class="equation">原點在出口向下：h(y) = y</span>
+<p>所以看到「height y」時，不要直接把它當成搬運距離；先標出 outlet level，再寫 difference。</p>
+</div>
+</div>
+<div class="slice-audit">
+<figure class="work-figure">
+<img alt="Matplotlib diagram of a horizontal slice in a semicircular trough, with depth dy, width, and lift distance" src="assets/math1014_work_slice_dy.png"/>
+<figcaption>Matplotlib 圖：半圓槽以深度 y 作垂直坐標，水平 slice 的厚度是 dy，抬升距離是 h(y) = y。</figcaption>
+</figure>
+<ol class="slice-steps">
+<li><strong>定出口：</strong>這一題的出口就是水槽頂部。</li>
+<li><strong>定 slice：</strong>深度 s 的水平薄片，厚度 ds。</li>
+<li><strong>定距離：</strong>出口在 0，slice 在 s，所以 h = s。</li>
+<li><strong>定截面：</strong>用圓方程找寬度，不用把 x 當積分變量。</li>
+<li><strong>定範圍：</strong>水槽半徑 2，所以 s 從 0 到 2。</li>
+</ol>
+</div>
+<article class="worked-work">
+<h3>半圓水槽 MC，逐步完成</h3>
+<p><strong>Step 1，選垂直軸。</strong>把原點放在頂部，令 s 向下增加。出口位置是 <span class="math">s = 0</span>。</p>
+<p><strong>Step 2，寫截面尺寸。</strong>圓的半徑是 2，截面方程是 <span class="math">x² + s² = 4</span>。所以薄片寬度是：</p>
+<span class="equation">w(s) = 2√(4 − s²)</span>
+<p><strong>Step 3，寫面積和體積。</strong>水槽長度是 3。slice 面積是 <span class="math">A(s) = 3w(s)</span>，體積是 <span class="math">dV = 3w(s)ds</span>。</p>
+<p><strong>Step 4，寫距離。</strong>出口在 0，slice 在深度 s，所以 <span class="math">h(s) = s</span>。</p>
+<p><strong>Step 5，乘重量和距離。</strong></p>
+<span class="equation">dW = ρg · 3 · 2√(4 − s²) · s · ds</span>
+<span class="equation">W = ρg(6) ∫₀² s√(4 − s²) ds</span>
+<p><strong>Step 6，積分。</strong>令 <span class="math">u = 4 − s²</span>，則 <span class="math">du = −2s ds</span>。</p>
+<span class="equation">∫₀² s√(4 − s²) ds = 8/3</span>
+<span class="equation">W = (1000)(9.8)(6)(8/3) = 156800 J</span>
+</article>
+<article class="worked-work">
+<h3>第二題：為甚麼 rotated y = x² 要用 dy</h3>
+<p>容器由 <span class="math">y = x²</span> 繞 y 軸旋轉而成。頂部是 y = 8。你想切水平圓盤，所以積分沿 y。</p>
+<p>先解出半徑：</p>
+<span class="equation">y = x² ⇒ r(y) = x = √y</span>
+<p>圓盤面積是 <span class="math">A(y) = πr² = πy</span>。出口在 y = 8，slice 在 y，所以距離是：</p>
+<span class="equation">h(y) = 8 − y</span>
+<p>最後才組成積分：</p>
+<span class="equation">dW = ρg · πy · (8 − y) dy</span>
+<p>如果你用 dx，同一個水平高度會散在一整圈 cylindrical shell 裡，抬升距離反而更難寫。這題用 dy 直接。</p>
+</article>
+<div class="work-check">
+<div>
+<h4>見到 y = f(x)，不代表用 dx</h4>
+<p>先問切片的哪一點有同一個抬升距離。水平薄片用 dy。只有垂直切片時才用 dx。</p>
+</div>
+<div>
+<h4>距離不是切片寬度</h4>
+<p>寬度 w、半徑 r 決定有多少水。抬升距離 h 決定搬多遠。三個量分開寫。</p>
+</div>
+</div>
+</section><section aria-labelledby="quiz-title" id="quiz">
+<div class="section-head">
+<h2 id="quiz-title">先選 test，再解題</h2>
+<p>每題只選最適合的第一步。答錯時看 feedback，回到上面找對應外形。</p>
+</div>
+<div class="scoreboard">
+<strong id="score">0 / 18</strong>
+<span>重新載入頁面即可重做。</span>
+</div>
+<div class="quiz" id="quiz-list"></div>
+</section>
+      </div>
+    </main>
+
+    <footer>
+      MATH1014 收斂判斷工作台 · 單頁版本
+    </footer>
+  </div>
+
+  <style>
+    body.page-monolith main {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 44px;
+      margin-top: 38px;
+    }
+    body.page-monolith main > .content {
+      min-width: 0;
+    }
+    body.page-monolith main > .content > section {
+      margin: 0 0 94px;
+      padding: 0;
+      border-top: 0;
+    }
+    @media (max-width: 1080px) {
+      body.page-monolith main {
+        display: block;
+      }
+      body.page-monolith .side-note {
+        display: none;
+      }
+    }
+  </style>
+
+  <script>
+const cueData = {
+      term: {
+        test: "Divergence Test",
+        condition: "先算 lim aₙ。若極限非 0 或不存在，series 直接發散。L’Hôpital 可以用來算通項極限。",
+        title: "通項不趨向 0",
+        steps: [
+          "找出一般項 aₙ。",
+          "計算 lim aₙ。若需要，可用 L’Hôpital 算這一步。",
+          "若極限非 0，才引用 Divergence Test 判 series 發散。"
+        ],
+        formula: "Σ n/ln n",
+        example: "lim x/ln x = lim 1/(1/x) = ∞。所以通項不趨向 0，由 Divergence Test，series 發散。",
+        stop: "若 lim aₙ = 0，這個 test 沒有結論。換去 geometric、p-series、comparison、ratio 或其他 test。"
+      },
+      geometric: {
+        test: "Geometric Test",
+        condition: "Series 可以寫成 Σarⁿ。先認首項 a 和公比 r。",
+        title: "固定比例",
+        steps: [
+          "把通項化成 arⁿ。",
+          "檢查 |r| < 1 是否成立。",
+          "收斂時用 a/(1 − r) 求和。"
+        ],
+        formula: "Σ (3/4)ⁿ",
+        example: "r = 3/4，|r| < 1，所以 series 收斂，總和是 3。",
+        stop: "若 |r| ≥ 1，series 發散。不要把比 r 和通項 aₙ 混在一起。"
+      },
+      telescoping: {
+        test: "Telescoping",
+        condition: "相鄰項可以拆成前後相差一項，令中間大量抵消。",
+        title: "部分和會塌縮",
+        steps: [
+          "用 partial fractions 或拆項寫通項。",
+          "列出 Sₙ，不要先取極限。",
+          "保留頭尾項，再令 N → ∞。"
+        ],
+        formula: "Σ 1/[(n + 1/2)(n + 3/2)]",
+        example: "拆成 1/(n + 1/2) − 1/(n + 3/2)，partial sum 收斂到 2/3。",
+        stop: "不要把 telescoping 當成 comparison。你真正要算的是 Sₙ 的極限。"
+      },
+      pseries: {
+        test: "p-series",
+        condition: "Series 是 Σ1/nᵖ，或可與 1/nᵖ 比較。",
+        title: "倒數冪次",
+        steps: [
+          "整理出分母的主導冪次 p。",
+          "檢查 p > 1。",
+          "若不是標準 p-series，用 Limit Comparison 找同階項。"
+        ],
+        formula: "Σ 1/n³",
+        example: "p = 3 > 1，所以 converges。Σ1/n 的 p = 1，diverges。",
+        stop: "p = 1 是邊界，harmonic series 發散。不要寫 p ≥ 1 收斂。"
+      },
+      factorial: {
+        test: "Ratio Test",
+        condition: "通項有 n!、nⁿ，或單一支配的指數因子 C·aⁿ。相鄰項相除會大量抵消。",
+        title: "單一支配因子",
+        steps: [
+          "令 aₙ 為通項。",
+          "算 |aₙ₊₁/aₙ|。",
+          "L < 1 收斂，L > 1 或 ∞ 發散，L = 1 換方法。"
+        ],
+        formula: "Σ (2n)!/nⁿ",
+        example: "相鄰項比約為 4n/e → ∞，L > 1，所以 diverges。",
+        stop: "若分子或分母有多個 aⁿ 加減，不要只因看到 aⁿ 就用 Ratio。先試 nth root 後的主導底數，或用 geometric comparison。"
+      },
+      nthpower: {
+        test: "Geometric comparison",
+        condition: "分子或分母有多個 aⁿ 加減。先提出最大底數，把通項壓成 C·rⁿ。",
+        title: "多個 n 次方競爭",
+        steps: [
+          "分子：2ⁿ + 3ⁿ ≤ 2·3ⁿ。",
+          "分母：3ⁿ + 4ⁿ ≥ 4ⁿ。",
+          "相除得 aₙ ≤ 2(3/4)ⁿ，再跟 geometric series 比較。"
+        ],
+        formula: "Σ (2ⁿ + 3ⁿ)/(3ⁿ + 4ⁿ)",
+        example: "aₙ = (3/4)ⁿ[(1+(2/3)ⁿ)/(1+(3/4)ⁿ)]，且 aₙ ≤ 2(3/4)ⁿ，所以 converges。",
+        stop: "單一支配因子 C·aⁿ 用 Ratio。整項有共同 n 次方才用 Root。Root Test 在這裡也可行，但 geometric comparison 直接顯示收斂原因。"
+      },
+      rational: {
+        test: "Limit Comparison",
+        condition: "通項由多項式、根號、對數混合。選 bₙ = 1/nᵖ，算 c = lim aₙ/bₙ。",
+        title: "主導項比較",
+        steps: [
+          "抓 aₙ 的主導項，選 bₙ = 1/nᵖ。",
+          "算 c = lim aₙ/bₙ。",
+          "0 < c < ∞：同斂散；c = 0 或 ∞：只可在 benchmark 的某一方向下結論。"
+        ],
+        formula: "Σ 1/√(n² + n)",
+        example: "與 1/n 比較，比值趨向 1。harmonic series 發散，所以 diverges。",
+        stop: "c = 0 且 benchmark diverges，或 c = ∞ 且 benchmark converges，都沒有結論。Positive terms 下 c 不會是負數。"
+      },
+      bounded: {
+        test: "Absolute Comparison",
+        condition: "通項有 sin n、cos n 或其他有界因子。先加絕對值。",
+        title: "有界震盪因子",
+        steps: [
+          "用 |sin(… )| ≤ 1 或 |cos(… )| ≤ 1。",
+          "把通項壓在簡單的 p-series 下面。",
+          "absolutely converged 代表原 series converged。"
+        ],
+        formula: "Σ sin(n!)/n²",
+        example: "|sin(n!)/n²| ≤ 1/n²，而 Σ1/n² 收斂，所以原 series converges。",
+        stop: "不要對 sin n 直接做 Ratio。limit 不存在，Ratio 不可用。"
+      },
+      alternating: {
+        test: "Alternating Series Test",
+        condition: "Series 是 Σ(−1)ⁿbₙ。取正部分 bₙ，驗 bₙ > 0、bₙ eventually decreasing、bₙ → 0。",
+        title: "正負交替",
+        steps: [
+          "取出 bₙ，寫明 bₙ > 0。",
+          "計算 bₙ 的極限，證明 bₙ → 0。",
+          "用 derivative 或比較法證明 bₙ eventually decreasing。",
+          "三項齊備，才引用 AST 判 converges。"
+        ],
+        formula: "Σ (−1)ⁿ(n + 1)/(n² + 1)",
+        example: "bₙ = (n + 1)/(n² + 1) → 0；其 derivative f′(x) = (−x² − 2x + 1)/(x² + 1)² < 0 for x ≥ 1，所以 decreasing。由 AST，series converges。",
+        stop: "若題目問 absolutely 或 conditionally，先測 Σ|aₙ|。AST 只判原 series 收斂。"
+      },
+      integral: {
+        test: "Integral Test",
+        condition: "aₙ = f(n)，且 f 在積分區間正、連續、遞減。",
+        title: "逐項函數可積",
+        steps: [
+          "設 f(x) 取代 n。",
+          "驗 f > 0、continuous、eventually decreasing。",
+          "比較 Σf(n) 與 ∫f(x)dx 的斂散。"
+        ],
+        formula: "Σ 1/[n(ln n)²]",
+        example: "令 u = ln x，積分收斂，所以 series converges。",
+        stop: "Integral Test 不給 series 的總和。它只回答 converges 或 diverges。"
+      }
+    };
+
+    const cues = document.querySelectorAll("#finder-section .cue");
+    const resultTest = document.getElementById("result-test");
+    const resultCondition = document.getElementById("result-condition");
+    const resultTitle = document.getElementById("result-title");
+    const resultSteps = document.getElementById("result-steps");
+    const resultFormula = document.getElementById("result-formula");
+    const resultExample = document.getElementById("result-example");
+    const resultStop = document.getElementById("result-stop");
+
+    function renderCue(id) {
+      const data = cueData[id];
+      if (!data) return;
+      resultTest.textContent = data.test;
+      resultCondition.textContent = data.condition;
+      resultTitle.textContent = data.title;
+      resultFormula.textContent = data.formula;
+      resultExample.textContent = data.example;
+      resultStop.textContent = data.stop;
+      resultSteps.replaceChildren(...data.steps.map((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        return li;
+      }));
+      cues.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.cue === id));
+      });
+    }
+
+    cues.forEach((button) => {
+      button.addEventListener("click", () => renderCue(button.dataset.cue));
+    });
+const sequenceData = {
+      poly: {
+        method: "Divide by highest power",
+        condition: "aₙ 是兩個多項式相除。分子分母同除最高次幂。",
+        title: "多項式相除",
+        steps: [
+          "找分子分母的最高次幂。",
+          "分子分母同時除 n²。",
+          "取極限，得到 3/2。"
+        ],
+        formula: "(3n² − n)/(2n² + 5)",
+        formulaHtml: '<span class="frac"><span>3n² − n</span><span>2n² + 5</span></span>',
+        example: "極限是 3/2，所以 sequence converges to 3/2。",
+        stop: "這是在算 lim aₙ。不要寫成 Σaₙ 的 convergence。"
+      },
+      rootdiff: {
+        method: "Rationalise",
+        condition: "先看原本外形：這是一個減法。乘 conjugate 後才會變成一個分數。",
+        title: "根號相減",
+        steps: [
+          "令 A = √(n² + 4n)。原式 A − n 等於 (A − n)/1。",
+          "分子分母同乘 conjugate A + n。",
+          "用 (A − n)(A + n) = A² − n² 化簡分子。",
+          "得到 4n 除以 conjugate 和，再分子分母同除 n。"
+        ],
+        formula: "√(n² + 4n) − n",
+        exampleHtml: '原本是減法，不是分數。乘 conjugate 除以同一個 conjugate：<br><span class="frac"><span>(√(n²+4n) − n)(√(n²+4n) + n)</span><span>√(n²+4n) + n</span></span> = <span class="frac"><span>4n</span><span>√(n²+4n) + n</span></span>。再分子分母同除 n，得到 4/2 = 2。Sequence converges to 2。',
+        stop: "不要直接寫 ∞ − ∞。先 conjugate。"
+      },
+      standardlimit: {
+        method: "Standard limit",
+        condition: "外形是 (1 + a/n)ⁿ。直接認得它趨向 eᵃ。",
+        title: "Standard exponential limit",
+        steps: [
+          "把 a/n 的 a 讀出來。",
+          "套 standard limit (1 + a/n)ⁿ → eᵃ。",
+          "寫出有限極限 e³。"
+        ],
+        formula: "(1 + 3/n)ⁿ",
+        example: "a = 3，所以 lim aₙ = e³。Sequence converges。",
+        stop: "這不是 1³。底數和指數同時變，極限由 e 控制。"
+      },
+      basegrowth: {
+        method: "Exponential growth",
+        condition: "固定底數 r > 1，冪次 n 增加。",
+        title: "底數大於 1",
+        steps: [
+          "認出 aₙ = rⁿ。",
+          "檢查 r > 1。",
+          "結論是 aₙ → ∞。"
+        ],
+        formula: "(3/2)ⁿ",
+        example: "3/2 > 1，所以 sequence diverges to ∞。",
+        stop: "Diverges 可以是 goes to infinity，這是一種 divergence。"
+      },
+      factorialgrowth: {
+        method: "Growth comparison",
+        condition: "n! 與固定底數 aⁿ 混合時，用增長速度或相鄰項比看主導。",
+        title: "Factorial vs exponential",
+        steps: [
+          "算 bₙ = n!/3ⁿ 的相鄰項比。",
+          "bₙ₊₁/bₙ = (n + 1)/3。",
+          "比值趨向 ∞，所以 bₙ → ∞。"
+        ],
+        formula: "n!/3ⁿ",
+        formulaHtml: '<span class="frac"><span>n!</span><span>3ⁿ</span></span>',
+        example: "Sequence diverges to ∞。",
+        stop: "相鄰項比可以幫你看 sequence 增長，但這不是 series Ratio Test 的結論。"
+      },
+      squeeze: {
+        method: "Squeeze Theorem",
+        condition: "有界 sin/cos 因子除以趨向無限的量。",
+        title: "有界因子乘細小量",
+        steps: [
+          "加絕對值：0 ≤ |sin n/n| ≤ 1/n。",
+          "1/n → 0。",
+          "由 Squeeze Theorem，sin n/n → 0。"
+        ],
+        formula: "sin n/n",
+        formulaHtml: '<span class="frac"><span>sin n</span><span>n</span></span>',
+        example: "Sequence converges to 0。",
+        stop: "sin n 本身震盪，但除以 n 後被壓到 0。"
+      },
+      oscillation: {
+        method: "Subsequence test",
+        condition: "aₙ 在固定值之間反覆跳。看奇數和偶數 subsequences。",
+        title: "奇偶子列不同",
+        steps: [
+          "Even subsequence：a₂ₖ = 1，所以極限是 1。",
+          "Odd subsequence：a₂ₖ₊₁ = −1，所以極限是 −1。",
+          "兩個極限不同，違反 odd-even theorem，所以整體 limit 不存在。"
+        ],
+        formula: "(−1)ⁿ",
+        example: "Sequence diverges。它不是趋向 ∞。",
+        stop: "有界不代表收斂。Divergence 不只是 tends to infinity。"
+      },
+      logs: {
+        method: "Function-limit comparison",
+        condition: "有 ln n 與 n 的冪次相除。多項式增長快過 logarithm。",
+        title: "Log vs polynomial",
+        steps: [
+          "把 n 換成 x，考慮 f(x)=ln x/x。",
+          "用標準極限或 L'Hôpital 得 ln x/x → 0。",
+          "所以 sequence aₙ → 0。"
+        ],
+        formula: "ln n/n",
+        formulaHtml: '<span class="frac"><span>ln n</span><span>n</span></span>',
+        example: "Sequence converges to 0。",
+        stop: "Sequence 收斂不代表 Σln n/n 收斂。這是兩條不同問題。"
+      },
+      nestedradical: {
+        method: "Induction or bounded + monotone",
+        condition: "根號內重複出現前一個 term。先寫成 recurrence aₙ₊₁ = √(2aₙ)。",
+        title: "Nested radical",
+        steps: [
+          "寫出 a₁ = √2，aₙ₊₁ = √(2aₙ)。",
+          "可用 induction 證 aₙ 等於 2 的 (1 − 1/2ⁿ) 次方。",
+          "或證 0 < aₙ < 2 和 increasing，再由 MCT 得 limit 存在。",
+          "極限存在後解 L = √(2L)，得到 L = 2。"
+        ],
+        formula: "a₁ = √2, aₙ₊₁ = √(2aₙ)",
+        formulaHtml: "a<sub>1</sub> = √2, a<sub>n+1</sub> = √(2a<sub>n</sub>)",
+        example: "aₙ = 2^(1−1/2ⁿ) → 2，所以 sequence converges to 2。",
+        exampleHtml: "a<sub>n</sub> = 2<sup>1−1/2ⁿ</sup> → 2，所以 sequence converges to 2。",
+        stop: "若直接解 L = √(2L)，會得到 L = 0 或 2；仍要證明 convergence，並用 positivity 排除 0。"
+      },
+      recursive: {
+        method: "Bounded + monotone",
+        condition: "aₙ₊₁ = g(aₙ)。你不能先假設極限存在。",
+        title: "Recursive sequence",
+        steps: [
+          "先解 fixed point，只是猜候選 L，不是完成證明。",
+          "用 induction 證明 bounded，例如 0 < aₙ < 6。",
+          "證明 increasing 或 decreasing。",
+          "由 MCT 得 finite limit 存在。",
+          "現在才可以令 L = g(L) 並解 L。"
+        ],
+        formula: "a₁ = 1, aₙ₊₁ = √(30 + aₙ)",
+        example: "Bounded and increasing，解得 L = 6。",
+        stop: "只解 L = √(30 + L) 不足以證明 limit 存在。次序是 bounded → monotone → MCT → substitute L → solve。"
+      }
+    };
+
+    const seqButtons = document.querySelectorAll("[data-seq-cue]");
+    const seqResultMethod = document.getElementById("seq-result-method");
+    const seqResultCondition = document.getElementById("seq-result-condition");
+    const seqResultTitle = document.getElementById("seq-result-title");
+    const seqResultSteps = document.getElementById("seq-result-steps");
+    const seqResultFormula = document.getElementById("seq-result-formula");
+    const seqResultExample = document.getElementById("seq-result-example");
+    const seqResultStop = document.getElementById("seq-result-stop");
+
+    function renderSequence(id) {
+      const data = sequenceData[id];
+      if (!data) return;
+      seqResultMethod.textContent = data.method;
+      seqResultCondition.textContent = data.condition;
+      seqResultTitle.textContent = data.title;
+      if (data.formulaHtml) {
+        seqResultFormula.innerHTML = data.formulaHtml;
+      } else {
+        seqResultFormula.textContent = data.formula;
+      }
+      if (data.exampleHtml) {
+        seqResultExample.innerHTML = data.exampleHtml;
+      } else {
+        seqResultExample.textContent = data.example;
+      }
+      seqResultStop.textContent = data.stop;
+      seqResultSteps.replaceChildren(...data.steps.map((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        return li;
+      }));
+      seqButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.seqCue === id));
+      });
+    }
+
+    seqButtons.forEach((button) => {
+      button.addEventListener("click", () => renderSequence(button.dataset.seqCue));
+    });
+const coordinateData = {
+      rim: {
+        formula: "h = s",
+        explanation: "頂部原點向下：slice 深度是 s，出口在 0，所以 h = s。",
+        bounds: "積分範圍：s = 0 到 H。"
+      },
+      bottom: {
+        formula: "h = H − s",
+        explanation: "底部原點向上：slice 高度是 s，出口在 H，所以 h = H − s。",
+        bounds: "積分範圍：s = 0 到 H。"
+      },
+      spout: {
+        formula: "h = H + a − s",
+        explanation: "出口在水箱頂上方 a。水箱頂是 H，出口是 H + a，slice 是 s。",
+        bounds: "積分範圍：s = 0 到 H。"
+      }
+    };
+
+    const coordinateButtons = document.querySelectorAll(".coordinate-mode");
+    const coordinateFormula = document.getElementById("coordinate-formula");
+    const coordinateExplanation = document.getElementById("coordinate-explanation");
+    const coordinateBounds = document.getElementById("coordinate-bounds");
+
+    coordinateButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const data = coordinateData[button.dataset.coordinate];
+        coordinateFormula.textContent = data.formula;
+        coordinateExplanation.textContent = data.explanation;
+        coordinateBounds.textContent = data.bounds;
+        coordinateButtons.forEach((item) => {
+          item.setAttribute(
+            "aria-pressed",
+            String(item.dataset.coordinate === button.dataset.coordinate)
+          );
+        });
+      });
+    });
+
+    const questions = [
+      {
+        prompt: "Σ (2n)! / nⁿ",
+        answer: "Ratio Test",
+        options: ["Ratio Test", "AST", "Geometric Test", "Integral Test"],
+        feedback: "階乘並排出現，優先比較相鄰項。此題 L → ∞，所以 series 發散。"
+      },
+      {
+        prompt: "Σ (−1)ⁿ / √n",
+        answer: "AST",
+        options: ["AST", "Root Test", "Limit Comparison", "Divergence Test"],
+        feedback: "交錯符號，正部分 1/√n 遞減並趨向 0，由 AST 判收斂。"
+      },
+      {
+        prompt: "Σ [n/(n + 1)]^(n²)",
+        answer: "Root Test",
+        options: ["Root Test", "Ratio Test", "Geometric Test", "Telescoping"],
+        feedback: "整項帶 n 次方。開 n 次根後，L → e⁻¹ < 1。"
+      },
+      {
+        prompt: "Σ (2ⁿ + 3ⁿ)/(3ⁿ + 4ⁿ)",
+        answer: "Geometric comparison",
+        options: ["Geometric comparison", "AST", "Telescoping", "Divergence Test"],
+        feedback: "分母由 4ⁿ 主導，分子由 3ⁿ 主導。aₙ ≤ 2(3/4)ⁿ，跟收斂的 geometric series 比較。"
+      },
+      {
+        prompt: "Σ 1 / √(n² + n)",
+        answer: "Limit Comparison",
+        options: ["Limit Comparison", "AST", "Root Test", "Telescoping"],
+        feedback: "分母主導項是 n，與 1/n 比較。比值趨向 1，所以跟 harmonic series 發散。"
+      },
+      {
+        prompt: "Σ (−1)ⁿ n / ln n",
+        answer: "Divergence Test",
+        options: ["Divergence Test", "AST", "Ratio Test", "p-series"],
+        feedback: "先看通項。n/ln n → ∞，不趨向 0，交錯外形也救不到它。"
+      },
+      {
+        prompt: "a₁ = 1，aₙ₊₁ = √(30 + aₙ)",
+        answer: "Monotone bounded",
+        options: ["Monotone bounded", "Ratio Test", "Root Test", "AST"],
+        feedback: "這是 sequence。證明 increasing and bounded above，再由 MCT 得極限，答案 L = 6。"
+      },
+      {
+        prompt: "Σ (−1)ⁿ/n²",
+        answer: "Absolutely convergent",
+        options: ["Absolutely convergent", "Conditionally convergent", "Divergent", "Cannot classify"],
+        feedback: "Σ|aₙ| = Σ1/n²，p = 2 > 1，收斂。所以原 series absolutely convergent。"
+      },
+      {
+        prompt: "Σ (−1)ⁿ⁺¹/n",
+        answer: "Conditionally convergent",
+        options: ["Absolutely convergent", "Conditionally convergent", "Divergent", "Cannot classify"],
+        feedback: "Σ1/n 是 harmonic series，發散；原 alternating series 由 AST 收斂。所以 conditionally convergent。"
+      },
+      {
+        prompt: "aₙ = (−1)ⁿ",
+        answer: "Diverges: oscillates",
+        options: ["Diverges: oscillates", "Converges to 0", "Converges to 1", "Diverges to ∞"],
+        feedback: "Odd and even subsequences 分別去 −1 和 1，limit 不存在，所以 sequence diverges。"
+      },
+      {
+        prompt: "a₁ = √2，aₙ₊₁ = √(2aₙ)",
+        answer: "Increasing + bounded above 2",
+        options: ["Increasing + bounded above 2", "Diverges to ∞", "Converges to 0", "No recurrence"],
+        feedback: "0 < aₙ < 2 且 increasing，由 MCT 得 limit 存在；解 L = √(2L) 並排除 0，得 L = 2。"
+      },
+      {
+        prompt: "Σ (3n² − n)/(2n³ + 1)，與 Σ1/n 比較",
+        answer: "diverges",
+        options: ["diverges", "converges", "comparison inconclusive", "cannot choose 1/n"],
+        feedback: "aₙ/(1/n) → 3/2，c 是有限正數。Σ1/n diverges，所以原 series diverges。"
+      },
+      {
+        prompt: "Σ 1/(n² + 1)，與 Σ1/n² 比較",
+        answer: "converges",
+        options: ["converges", "diverges", "comparison inconclusive", "needs AST"],
+        feedback: "比值 → 1，c 是有限正數。Σ1/n² 的 p = 2 > 1，所以原 series converges。"
+      },
+      {
+        prompt: "Σ 1/(n ln n)，與 Σ1/n 比較",
+        answer: "comparison inconclusive",
+        options: ["comparison inconclusive", "converges", "diverges", "absolutely convergent"],
+        feedback: "aₙ/(1/n) = 1/ln n → 0。c = 0 而 Σ1/n diverges，Limit Comparison 沒有結論；改用 Integral Test，結果 diverges。"
+      },
+      {
+        prompt: "Σ n²/(n⁴ + 1)",
+        answer: "converges by upper bound",
+        options: ["converges by upper bound", "diverges by lower bound", "comparison inconclusive", "AST"],
+        feedback: "n²/(n⁴ + 1) ≤ n²/n⁴ = 1/n²。Σ1/n² 收斂，所以原 series converges。"
+      },
+      {
+        prompt: "Σ n/(n² + 1)",
+        answer: "diverges by lower bound",
+        options: ["diverges by lower bound", "converges by upper bound", "comparison inconclusive", "Root Test"],
+        feedback: "n/(n² + 1) ≥ n/(2n²) = 1/(2n)。Σ1/(2n) 發散，所以原 series diverges。"
+      },
+      {
+        prompt: "Σ 1/n³ᐟ²",
+        answer: "converges because p > 1",
+        options: ["converges because p > 1", "diverges because p ≤ 1", "diverges because p = 1", "term test"],
+        feedback: "p = 3/2 = 1.5 > 1，所以 p-series converges。"
+      },
+      {
+        prompt: "Σ 1/√n",
+        answer: "diverges because p ≤ 1",
+        options: ["diverges because p ≤ 1", "converges because p > 1", "converges because p = 1/2", "geometric"],
+        feedback: "1/√n = 1/n¹ᐟ²，所以 p = 1/2 ≤ 1，p-series diverges。"
+      }
+    ];
+
+    const quizList = document.getElementById("quiz-list");
+    const scoreNode = document.getElementById("score");
+    let score = 0;
+    const answered = new Set();
+
+    questions.forEach((question, index) => {
+      const card = document.createElement("article");
+      card.className = "quiz-card";
+
+      const prompt = document.createElement("div");
+      prompt.className = "quiz-prompt";
+      prompt.innerHTML = `<strong>${index + 1}.</strong><div class="formula">${question.prompt}</div>`;
+
+      const answerArea = document.createElement("div");
+      answerArea.className = "answers";
+
+      question.options.forEach((option) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.textContent = option;
+        button.addEventListener("click", () => {
+          if (answered.has(index)) return;
+          answered.add(index);
+          if (option === question.answer) {
+            button.classList.add("correct");
+            score += 1;
+            scoreNode.textContent = `${score} / ${questions.length}`;
+          } else {
+            button.classList.add("wrong");
+            answerArea.querySelectorAll(".answer").forEach((item) => {
+              if (item.textContent === question.answer) item.classList.add("correct");
+            });
+          }
+          feedback.textContent = question.feedback;
+        });
+        answerArea.appendChild(button);
+      });
+
+      const feedback = document.createElement("p");
+      feedback.className = "feedback";
+      feedback.textContent = "先選 test。";
+
+      card.append(prompt, answerArea, feedback);
+      quizList.appendChild(card);
+    });
+const navToggle = document.querySelector(".nav-toggle");
+const pageNav = document.getElementById("page-nav");
+function setMenu(open) {
+  pageNav.classList.toggle("is-open", open);
+  document.body.classList.toggle("nav-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "關閉頁面導覽" : "開啟頁面導覽");
+}
+navToggle.addEventListener("click", () => {
+  setMenu(navToggle.getAttribute("aria-expanded") !== "true");
+});
+pageNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMenu(false));
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMenu(false);
+});
+  </script>
+</body>
+</html>
