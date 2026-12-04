@@ -1,0 +1,2222 @@
+<!doctype html>
+<!--
+type: note
+status: active
+topic: 溫度與熱
+number: 14
+sources:
+  - assets/L2 lecture18.pdf
+  - assets/PHYS1112_Tutorial11_English.pdf
+  - assets/PHYS1112 final sample questions.pdf
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="PHYS1112 Heat 第一章互動講義：temperature、thermal expansion、heat capacity、latent heat 與 heat transfer，附 MC 應試技巧。">
+  <meta name="theme-color" content="#eef1ed">
+  <title>Temperature &amp; Heat：PHYS1112 第一章英文 MC 互動講義</title>
+  <style>
+    :root {
+      --paper: #eef1ed;
+      --surface: #f8faf7;
+      --surface-2: #e3e9e6;
+      --ink: #17313a;
+      --muted: #5c6f74;
+      --line: #b8c5c2;
+      --line-strong: #7f9695;
+      --accent: #bf4b2d;
+      --accent-dark: #8f321d;
+      --cool: #4f7b83;
+      --ice: #c9dde0;
+      --gold: #d9ac46;
+      --display: "Songti TC", "Noto Serif CJK TC", "Iowan Old Style", Georgia, serif;
+      --body: "PingFang TC", "Noto Sans CJK TC", "Helvetica Neue", sans-serif;
+      --mono: "SFMono-Regular", "Menlo", "Consolas", monospace;
+      --shadow: 0 16px 38px rgba(23, 49, 58, 0.08);
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(23, 49, 58, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 49, 58, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-family: var(--body);
+      font-size: 18px;
+      line-height: 1.72;
+    }
+
+    a { color: var(--accent-dark); text-underline-offset: 0.18em; }
+    button, input, select { font: inherit; }
+    button, select, input[type="range"] { min-height: 44px; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.1; }
+    p { margin: 0; }
+    code, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: white;
+      background: var(--ink);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line-strong);
+      background: rgba(238, 241, 237, 0.96);
+      backdrop-filter: blur(8px);
+    }
+    .topbar__inner {
+      width: min(1480px, 100% - 48px);
+      min-height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand__tick {
+      width: 12px;
+      height: 30px;
+      background: var(--accent);
+      box-shadow: 6px 0 0 var(--ice);
+    }
+    .brand strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+    }
+    .brand span:last-child {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.2;
+    }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+    .topnav a {
+      padding: 12px 10px;
+      color: var(--muted);
+      color: var(--ink);
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+    .topnav a:hover { color: var(--accent-dark); }
+    .topbar__action {
+      padding: 10px 14px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .topbar__action:hover { color: white; background: var(--ink); }
+
+    .progress {
+      position: fixed;
+      top: 67px;
+      left: 0;
+      z-index: 21;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+    }
+    .progress__bar {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 120ms linear;
+    }
+
+    .page {
+      width: min(1480px, 100% - 48px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 64px;
+    }
+
+    .rail {
+      position: relative;
+      padding: 78px 0 64px;
+      align-self: start;
+      position: sticky;
+      top: 68px;
+      max-height: calc(100vh - 68px);
+      overflow: auto;
+    }
+    .rail__label {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .rail__list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line-strong);
+    }
+    .rail__list li { border-bottom: 1px solid var(--line); }
+    .rail__list a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      padding: 13px 4px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+    .rail__list a:hover,
+    .rail__list a[aria-current="true"] {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.38);
+    }
+    .rail__num {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .rail__meter {
+      position: relative;
+      height: 167px;
+      margin: 28px 0 24px 12px;
+      width: 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .rail__meter::before {
+      content: "";
+      position: absolute;
+      inset: 7px 5px auto;
+      height: 135px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 10px,
+        var(--line) 10px 11px
+      );
+    }
+    .rail__meter-fill {
+      position: absolute;
+      right: 4px;
+      bottom: 5px;
+      left: 4px;
+      height: 12%;
+      background: var(--accent);
+      border-radius: 6px;
+      transform-origin: bottom;
+      transition: height 120ms linear;
+    }
+    .rail__source {
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+
+    main { min-width: 0; padding-bottom: 96px; }
+    .hero,
+    .lab-section {
+      scroll-margin-top: 86px;
+    }
+    .hero {
+      min-height: calc(100svh - 68px);
+      padding: clamp(64px, 9vw, 112px) 0 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr);
+      gap: clamp(32px, 6vw, 80px);
+      align-items: center;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: var(--accent-dark);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      max-width: 8ch;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      letter-spacing: -0.045em;
+    }
+    .hero h1 span {
+      display: block;
+      color: var(--accent);
+      font-size: 0.47em;
+      letter-spacing: -0.02em;
+      margin-top: 0.18em;
+    }
+    .hero__lead {
+      max-width: 34rem;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+    }
+    .hero__facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+    .hero__facts strong {
+      display: block;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 1.1rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .time-route {
+      margin-top: 28px;
+      padding: 16px 18px;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background: rgba(248, 250, 247, 0.52);
+    }
+    .time-route strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent-dark);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+    }
+    .time-route span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .rescue-plan {
+      padding-top: 58px;
+      padding-bottom: 64px;
+    }
+    .rescue-plan__intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 0.6fr);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+    .rescue-plan__intro h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: -0.035em;
+    }
+    .rescue-plan__intro p {
+      color: var(--muted);
+    }
+    .rescue-days {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line);
+    }
+    .rescue-day {
+      padding: 22px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(248, 250, 247, 0.62);
+    }
+    .rescue-day__time {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+    .rescue-day h3 {
+      margin: 8px 0 14px;
+      font-size: 1.45rem;
+    }
+    .rescue-day p,
+    .rescue-day li {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .rescue-day ol {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+    .rescue-day li + li { margin-top: 7px; }
+    .rescue-day__check {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.86rem;
+    }
+    .rescue-day__check strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent-dark);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+    }
+    .rescue-plan__footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .button:hover {
+      transform: translateY(-1px);
+      background: var(--surface);
+    }
+    .button--primary {
+      color: white;
+      background: var(--ink);
+    }
+    .button--primary:hover {
+      color: white;
+      background: var(--accent-dark);
+    }
+    .hero__figure {
+      position: relative;
+      padding: 18px 0 0 22px;
+      border-left: 1px solid var(--line-strong);
+    }
+    .hero__figure::before {
+      content: "ENERGY IN · PHASE CHANGE · ENERGY OUT";
+      position: absolute;
+      top: 0;
+      left: 22px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+    }
+    .hero__figure img {
+      width: 100%;
+      margin-top: 22px;
+    }
+
+    .lab-section {
+      padding: 88px 0 78px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+    .section-no {
+      padding-top: 8px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      letter-spacing: -0.035em;
+    }
+    .section-head p {
+      max-width: 46rem;
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .prose {
+      max-width: 50rem;
+    }
+    .prose > * + * { margin-top: 20px; }
+    .prose h3 {
+      margin-top: 42px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .prose strong { font-weight: 700; }
+    .term { color: var(--accent-dark); }
+    .muted { color: var(--muted); }
+
+    .case {
+      margin: 30px 0;
+      padding: 24px 26px;
+      border: 1px solid var(--ink);
+      background: rgba(248, 250, 247, 0.7);
+      box-shadow: 8px 8px 0 var(--ice);
+    }
+    .case__label {
+      margin-bottom: 8px;
+      color: var(--accent-dark);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+    }
+
+    .concept-grid,
+    .trap-grid,
+    .transfer-grid,
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin: 30px 0;
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line);
+    }
+    .concept-grid > *,
+    .trap-grid > *,
+    .transfer-grid > *,
+    .formula-grid > * {
+      padding: 20px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(248, 250, 247, 0.54);
+    }
+    .concept-grid h3,
+    .trap-grid h3,
+    .transfer-grid h3,
+    .formula-grid h3 {
+      margin-bottom: 8px;
+      font-size: 1.22rem;
+    }
+    .concept-grid p,
+    .trap-grid p,
+    .transfer-grid p,
+    .formula-grid p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .concept-grid strong,
+    .trap-grid strong,
+    .transfer-grid strong,
+    .formula-grid strong {
+      color: var(--ink);
+    }
+
+    .formula {
+      margin: 30px 0;
+      padding: 22px 24px;
+      border-left: 8px solid var(--accent);
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: clamp(1.12rem, 2vw, 1.55rem);
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .formula small {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-family: var(--body);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .figure {
+      margin: 36px 0;
+      padding: 14px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .figure img {
+      width: 100%;
+      height: auto;
+    }
+
+    .note {
+      margin: 28px 0;
+      padding: 20px 22px;
+      border-top: 1px solid var(--accent);
+      border-bottom: 1px solid var(--accent);
+      background: rgba(191, 75, 45, 0.055);
+    }
+    .note__title {
+      margin-bottom: 6px;
+      color: var(--accent-dark);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+    }
+    .note p { color: var(--ink); }
+
+    .bench {
+      margin: 38px 0;
+      padding: clamp(22px, 4vw, 38px);
+      color: #f6f8f2;
+      background-color: var(--ink);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+      box-shadow: var(--shadow);
+    }
+    .bench__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+    .bench__head h3 {
+      color: white;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+    .bench__head p {
+      max-width: 34rem;
+      margin-top: 8px;
+      color: #c8d3d2;
+      font-size: 0.9rem;
+    }
+    .bench__tag {
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 28px;
+    }
+    .control {
+      display: grid;
+      gap: 8px;
+    }
+    .control label {
+      color: #d5dfdd;
+      font-size: 0.85rem;
+    }
+    .control output {
+      color: white;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+    }
+    .control input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #879a99;
+      color: white;
+      background: #213f48;
+      border-radius: 0;
+    }
+    select option { color: var(--ink); background: white; }
+    .readout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+      gap: 24px;
+      align-items: end;
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .readout__label {
+      color: #c8d3d2;
+      font-size: 0.82rem;
+    }
+    .readout__value {
+      margin-top: 4px;
+      color: white;
+      font-family: var(--mono);
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
+      line-height: 1.1;
+    }
+    .readout__formula {
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+    .meter-track {
+      position: relative;
+      height: 12px;
+      margin-top: 16px;
+      background: #41616a;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 10%;
+      background: var(--accent);
+      transition: width 160ms ease;
+    }
+
+    .thermo-bench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 30px;
+      align-items: stretch;
+    }
+    .thermo {
+      position: relative;
+      min-height: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .thermo__tube {
+      position: relative;
+      width: 54px;
+      height: 230px;
+      margin-top: 8px;
+      border: 2px solid #f5f7f2;
+      border-radius: 28px 28px 4px 4px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .thermo__fill {
+      position: absolute;
+      right: 7px;
+      bottom: 7px;
+      left: 7px;
+      height: 40%;
+      border-radius: 18px 18px 2px 2px;
+      background: var(--accent);
+      transition: height 160ms ease;
+    }
+    .thermo__scale {
+      position: absolute;
+      top: 16px;
+      left: 6px;
+      bottom: 28px;
+      width: 14px;
+      border-right: 1px solid rgba(255, 255, 255, 0.55);
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 18px,
+        rgba(255, 255, 255, 0.55) 18px 19px
+      );
+    }
+
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin: 28px 0;
+      border: 1px solid var(--line-strong);
+    }
+    .stage-tabs button {
+      padding: 14px 8px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--surface);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .stage-tabs button:last-child { border-right: 0; }
+    .stage-tabs button:hover { color: var(--ink); background: var(--surface-2); }
+    .stage-tabs button[aria-selected="true"] {
+      color: white;
+      background: var(--ink);
+    }
+    .stage-panel {
+      min-height: 150px;
+      padding: 24px;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+    }
+    .stage-panel h3 {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+    .stage-panel p + p { margin-top: 10px; }
+
+    .scenario-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .scenario-buttons button {
+      padding: 10px 12px;
+      border: 1px solid #819796;
+      color: #e8efed;
+      background: transparent;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .scenario-buttons button:hover,
+    .scenario-buttons button[aria-pressed="true"] {
+      color: var(--ink);
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .scenario-result {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .scenario-result strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+    .scenario-result p { color: #e3ece9; font-size: 0.95rem; }
+
+    .exam-rhythm {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin: 34px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .exam-rhythm > div {
+      padding: 18px 14px;
+      border-right: 1px solid var(--line);
+    }
+    .exam-rhythm > div:last-child { border-right: 0; }
+    .exam-rhythm b {
+      display: block;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      margin-bottom: 8px;
+    }
+    .exam-rhythm span {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .exam-card {
+      margin: 28px 0;
+      border: 1px solid var(--ink);
+      background: rgba(248, 250, 247, 0.7);
+    }
+    .exam-card__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .exam-card__top strong {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent-dark);
+    }
+    .exam-card__top span { color: var(--muted); font-size: 0.78rem; }
+    .exam-card__body { padding: 22px; }
+    .exam-card__body > p + * { margin-top: 14px; }
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .mc-options li {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.9rem;
+    }
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 26px 0;
+      border: 1px solid var(--line-strong);
+    }
+    .sign-grid > div {
+      padding: 18px;
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .sign-grid > div:last-child { border-right: 0; }
+    .sign-grid strong {
+      display: block;
+      margin-bottom: 5px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+    .sign-grid p { color: var(--muted); font-size: 0.9rem; }
+    details {
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    summary {
+      color: var(--accent-dark);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    summary:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+    .solution {
+      margin-top: 16px;
+      padding: 18px;
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+    }
+    .solution p + p { margin-top: 10px; }
+
+    .quiz {
+      margin-top: 34px;
+      border-top: 1px solid var(--line-strong);
+    }
+    .quiz-item {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .quiz-item__q {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .quiz-item__q span {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+    .practice-group { margin-top: 42px; }
+    .practice-group:first-of-type { margin-top: 28px; }
+    .practice-group__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .practice-group__head h3 {
+      margin: 0;
+      font-size: 1.55rem;
+    }
+    .practice-group__head span {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+    .question-tag {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 2px 6px;
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      font-weight: 500;
+      vertical-align: 0.18em;
+      white-space: nowrap;
+    }
+    .full-solution .solution {
+      font-size: 0.92rem;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .quiz-options button {
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      text-align: left;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .quiz-options button:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .quiz-options button.is-correct {
+      border-color: #2e7660;
+      background: #dcece4;
+    }
+    .quiz-options button.is-wrong {
+      border-color: var(--accent);
+      background: #f2ddd6;
+    }
+    .quiz-feedback {
+      min-height: 26px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .quiz-feedback.is-correct { color: #266c56; }
+    .quiz-feedback.is-wrong { color: var(--accent-dark); }
+    .quiz-score {
+      margin-top: 28px;
+      padding: 20px 22px;
+      background: var(--ink);
+      color: white;
+    }
+    .quiz-score strong {
+      color: var(--gold);
+      font-family: var(--mono);
+    }
+
+    .formula-table {
+      width: 100%;
+      margin: 30px 0;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .formula-table th,
+    .formula-table td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+    .formula-table th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .formula-table td:first-child {
+      font-family: var(--mono);
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .source-list {
+      margin: 26px 0 0;
+      padding-left: 1.2em;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .source-list li + li { margin-top: 8px; }
+    .source-list strong { color: var(--ink); }
+
+    .footer {
+      padding: 44px 0 28px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .footer__line {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      border-top: 1px solid var(--line-strong);
+      padding-top: 16px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1120px) {
+      .page { grid-template-columns: 210px minmax(0, 1fr); gap: 40px; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .hero__figure { border-left: 0; padding-left: 0; }
+      .hero__figure::before { left: 0; }
+      .hero h1 { max-width: none; }
+      .concept-grid, .trap-grid, .transfer-grid, .formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .topnav { display: none; }
+      .page { width: min(100% - 32px, 760px); display: block; }
+      .rail {
+        position: static;
+        max-height: none;
+        padding: 34px 0 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+      }
+      .rail__label, .rail__source { display: none; }
+      .rail__list {
+        display: flex;
+        overflow-x: auto;
+        border: 0;
+        gap: 8px;
+      }
+      .rail__list li { border: 1px solid var(--line); flex: 0 0 auto; }
+      .rail__list a { grid-template-columns: auto; padding: 10px 12px; font-size: 0.8rem; }
+      .rail__num { display: none; }
+      .rail__meter { width: 70px; height: 8px; margin: 20px 0 0; border-radius: 4px; }
+      .rail__meter::before { display: none; }
+      .rail__meter-fill { top: 1px; bottom: 1px; left: auto; width: 12%; height: auto; border-radius: 3px; }
+      main { padding-top: 24px; }
+      .hero { padding-top: 44px; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .topbar__inner { width: calc(100% - 32px); min-height: 60px; }
+      .progress { top: 59px; }
+      .topbar__action { display: none; }
+      .brand span:last-child { font-size: 0.84rem; }
+      .hero { padding: 38px 0 56px; gap: 34px; }
+      .hero h1 { font-size: clamp(2.8rem, 16vw, 4rem); }
+      .actions .button { width: 100%; }
+      .lab-section { padding: 64px 0 58px; }
+      .section-head { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; margin-bottom: 30px; }
+      .section-head h2 { font-size: clamp(1.85rem, 9vw, 2.6rem); }
+      .concept-grid, .trap-grid, .transfer-grid, .formula-grid { grid-template-columns: 1fr; }
+      .control-grid, .readout, .thermo-bench { grid-template-columns: 1fr; }
+      .rescue-plan__intro, .rescue-days { grid-template-columns: 1fr; }
+      .rescue-plan__footer { display: block; }
+      .rescue-plan__footer span { display: block; margin-top: 6px; }
+      .thermo-bench { gap: 12px; }
+      .thermo { min-height: 230px; }
+      .bench__head { display: block; }
+      .bench__tag { display: inline-block; margin-top: 12px; }
+      .exam-rhythm { grid-template-columns: 1fr; }
+      .exam-rhythm > div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .exam-rhythm > div:last-child { border-bottom: 0; }
+      .stage-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-tabs button { border-bottom: 1px solid var(--line); }
+      .stage-tabs button:nth-child(2n) { border-right: 0; }
+      .stage-tabs button:last-child { grid-column: 1 / -1; border-bottom: 0; }
+      .practice-group__head { display: block; }
+      .practice-group__head span { display: block; margin-top: 6px; }
+      .figure {
+        position: relative;
+        overflow-x: auto;
+        padding-top: 30px;
+      }
+      .figure::before {
+        content: "圖表可左右滑動";
+        position: absolute;
+        top: 8px;
+        left: 0;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.65rem;
+      }
+      .figure img { width: 560px; max-width: none; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .mc-options, .sign-grid { grid-template-columns: 1fr; }
+      .sign-grid > div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .sign-grid > div:last-child { border-bottom: 0; }
+      .formula-table { display: block; overflow-x: auto; white-space: nowrap; }
+      .formula-table td { white-space: normal; }
+      .footer__line { display: block; }
+      .footer__line span { display: block; margin-top: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳去正文</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="返回 Temperature and Heat 開頭">
+        <span class="brand__tick" aria-hidden="true"></span>
+        <span>
+          <strong>PHYS1112 / HEAT</strong>
+          <span>第一章互動講義</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="章節導覽">
+        <a href="#plan">3-Day Plan</a>
+        <a href="#temperature">Temperature</a>
+        <a href="#expansion">Expansion</a>
+        <a href="#energy">Heat</a>
+        <a href="#transfer">Transfer</a>
+        <a href="#mistakes">Mistakes</a>
+        <a href="#exam">MC 專區</a>
+      </nav>
+      <a class="topbar__action" href="#exam">開始練 MC</a>
+    </div>
+  </header>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <div class="page">
+    <aside class="rail" aria-label="本章目錄">
+      <div>
+        <p class="rail__label">Chapter map</p>
+        <ol class="rail__list">
+          <li><a href="#plan"><span class="rail__num">3D</span><span>三天急救路線</span></a></li>
+          <li><a href="#temperature"><span class="rail__num">01</span><span>Temperature 與 equilibrium</span></a></li>
+          <li><a href="#scale"><span class="rail__num">02</span><span>Kelvin 與 temperature scale</span></a></li>
+          <li><a href="#expansion"><span class="rail__num">03</span><span>Thermal expansion</span></a></li>
+          <li><a href="#energy"><span class="rail__num">04</span><span>Heat capacity</span></a></li>
+          <li><a href="#phase"><span class="rail__num">05</span><span>Latent heat</span></a></li>
+          <li><a href="#transfer"><span class="rail__num">06</span><span>Heat transfer</span></a></li>
+          <li><a href="#formulas"><span class="rail__num">07</span><span>公式總表</span></a></li>
+          <li><a href="#mistakes"><span class="rail__num">08</span><span>Common mistakes</span></a></li>
+          <li><a href="#exam"><span class="rail__num">09</span><span>Final exam practice</span></a></li>
+        </ol>
+      </div>
+      <div>
+        <div class="rail__meter" aria-hidden="true"><div class="rail__meter-fill"></div></div>
+        <p class="rail__source">Source scope：Lecture 18、Tutorial 11、Final sample questions。Reading pass：每份 PDF 一次。</p>
+      </div>
+    </aside>
+
+    <main id="content">
+      <section class="hero" id="top">
+        <div>
+          <div class="eyebrow">HEAT · CHAPTER 01</div>
+          <h1>Temperature <span>&amp; Heat</span></h1>
+          <p class="hero__lead">同一個 20°C 房間，金屬門柄摸落比木門凍。兩個都係 20°C，分別喺 heat 傳得幾快。呢一章由 thermal equilibrium 開始，教你分開 temperature、heat 同 heat transfer。</p>
+          <ul class="hero__facts" aria-label="本章資料">
+            <li><strong>5</strong>個 core concepts</li>
+            <li><strong>10</strong>題 final examples</li>
+            <li><strong>7</strong>幅自製圖示</li>
+            <li><strong>3</strong>日急救路線</li>
+          </ul>
+          <div class="actions">
+            <a class="button button--primary" href="#temperature">由零開始</a>
+            <a class="button" href="#plan">查看 3 日路線</a>
+          </div>
+          <div class="time-route">
+            <strong>FINAL-REVISION ROUTE</strong>
+            <span>用 3 日學完後，考前一粒鐘用：Core concepts 20 min · 4 interactive benches 15 min · Common mistakes 5 min · 10 final questions 20 min。</span>
+          </div>
+        </div>
+        <figure class="hero__figure">
+          <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjcxMS45Mzg3MTNwdCIgaGVpZ2h0PSIzNDMuNzMyODU5cHQiIHZpZXdCb3g9IjAgMCA3MTEuOTM4NzEzIDM0My43MzI4NTkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIj4KIDxtZXRhZGF0YT4KICA8cmRmOlJERiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOmNjPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyMiIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgIDxjYzpXb3JrPgogICAgPGRjOnR5cGUgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIvPgogICAgPGRjOmRhdGU+MjAyNi0xMi0wNFQyMjowNjoyNi40OTQ4MTc8L2RjOmRhdGU+CiAgICA8ZGM6Zm9ybWF0PmltYWdlL3N2Zyt4bWw8L2RjOmZvcm1hdD4KICAgIDxkYzpjcmVhdG9yPgogICAgIDxjYzpBZ2VudD4KICAgICAgPGRjOnRpdGxlPk1hdHBsb3RsaWIgdjMuMTEuMiwgaHR0cHM6Ly9tYXRwbG90bGliLm9yZy88L2RjOnRpdGxlPgogICAgIDwvY2M6QWdlbnQ+CiAgICA8L2RjOmNyZWF0b3I+CiAgIDwvY2M6V29yaz4KICA8L3JkZjpSREY+CiA8L21ldGFkYXRhPgogPGRlZnM+CiAgPHN0eWxlIHR5cGU9InRleHQvY3NzIj4qe3N0cm9rZS1saW5lam9pbjogcm91bmQ7IHN0cm9rZS1saW5lY2FwOiBidXR0fTwvc3R5bGU+CiA8L2RlZnM+CiA8ZyBpZD0iZmlndXJlXzEiPgogIDxnIGlkPSJwYXRjaF8xIj4KICAgPHBhdGggZD0iTSAwIDM0My43MzI4NTkgCkwgNzExLjkzODcxMyAzNDMuNzMyODU5IApMIDcxMS45Mzg3MTMgMCAKTCAwIDAgCnoKIiBzdHlsZT0iZmlsbDogI2VlZjFlZCIvPgogIDwvZz4KICA8ZyBpZD0iYXhlc18xIj4KICAgPGcgaWQ9InBhdGNoXzIiPgogICAgPHBhdGggZD0iTSA1NC45MTUxNTYgMzAxLjAzMiAKTCA2OTYuNjE1MTU2IDMwMS4wMzIgCkwgNjk2LjYxNTE1NiA3LjIgCkwgNTQuOTE1MTU2IDcuMiAKegoiIHN0eWxlPSJmaWxsOiAjZWVmMWVkIi8+CiAgIDwvZz4KICAgPGcgaWQ9IkZpbGxCZXR3ZWVuUG9seUNvbGxlY3Rpb25fMSI+CiAgICA8ZGVmcz4KICAgICA8cGF0aCBpZD0ibTA2MjYyMzNjNTYiIGQ9Ik0gNjAuOTI4ODM5IC00NC41NjA1NTYgCkwgNjAuOTI4ODM5IC01My44NTkwMzcgCkwgNjkuMzQ3OTk0IC05MS4wNTI5NjEgCkwgNjkuMzQ3OTk0IC05MS4wNTI5NjEgCkwgMTM2LjMwMDMyNCAtOTEuMDUyOTYxIApMIDEzNi4zMDAzMjQgLTkxLjA1Mjk2MSAKTCAyMjAuMjkxNDIxIC0yNzcuMDIyNTgxIApMIDIyMC4yOTE0MjEgLTI3Ny4wMjI1ODEgCkwgNjcyLjUyMDMzNiAtMjc3LjAyMjU4MSAKTCA2NzIuNTIwMzM2IC0yNzcuMDIyNTgxIApMIDY4MC41Nzg2NyAtMzE0LjIxNjUwNSAKTCA2ODAuNTc4NjcgLTQ0LjU2MDU1NiAKTCA2ODAuNTc4NjcgLTQ0LjU2MDU1NiAKTCA2NzIuNTIwMzM2IC00NC41NjA1NTYgCkwgNjcyLjUyMDMzNiAtNDQuNTYwNTU2IApMIDIyMC4yOTE0MjEgLTQ0LjU2MDU1NiAKTCAyMjAuMjkxNDIxIC00NC41NjA1NTYgCkwgMTM2LjMwMDMyNCAtNDQuNTYwNTU2IApMIDEzNi4zMDAzMjQgLTQ0LjU2MDU1NiAKTCA2OS4zNDc5OTQgLTQ0LjU2MDU1NiAKTCA2OS4zNDc5OTQgLTQ0LjU2MDU1NiAKTCA2MC45Mjg4MzkgLTQ0LjU2MDU1NiAKegoiIHN0eWxlPSJzdHJva2U6ICNjN2RjZTA7IHN0cm9rZS1vcGFjaXR5OiAwLjM4Ii8+CiAgICA8L2RlZnM+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtMDYyNjIzM2M1NiIgeD0iMCIgeT0iMzQzLjczMjg1OSIgc3R5bGU9ImZpbGw6ICNjN2RjZTA7IGZpbGwtb3BhY2l0eTogMC4zODsgc3Ryb2tlOiAjYzdkY2UwOyBzdHJva2Utb3BhY2l0eTogMC4zOCIvPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJtYXRwbG90bGliLmF4aXNfMSI+CiAgICA8ZyBpZD0ieHRpY2tfMSI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xIi8+CiAgICAgPGcgaWQ9InRleHRfMSI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjNjE3MzdhIiB4PSI2MC45Mjg4MzkiIHk9IjMxMi44ODk0MjIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDYwLjkyODgzOSAzMTIuODg5NDIyKSI+MDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfMiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8yIi8+CiAgICAgPGcgaWQ9InRleHRfMiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjNjE3MzdhIiB4PSIxNjEuMTU2ODc4IiB5PSIzMTIuODg5NDIyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxNjEuMTU2ODc4IDMxMi44ODk0MjIpIj41MDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inh0aWNrXzMiPgogICAgIDxnIGlkPSJsaW5lMmRfMyIvPgogICAgIDxnIGlkPSJ0ZXh0XzMiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzYxNzM3YSIgeD0iMjYxLjM4NDkxOCIgeT0iMzEyLjg4OTQyMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjYxLjM4NDkxOCAzMTIuODg5NDIyKSI+MTAwMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfNCI+CiAgICAgPGcgaWQ9ImxpbmUyZF80Ii8+CiAgICAgPGcgaWQ9InRleHRfNCI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjNjE3MzdhIiB4PSIzNjEuNjEyOTU3IiB5PSIzMTIuODg5NDIyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAzNjEuNjEyOTU3IDMxMi44ODk0MjIpIj4xNTAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja181Ij4KICAgICA8ZyBpZD0ibGluZTJkXzUiLz4KICAgICA8ZyBpZD0idGV4dF81Ij4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICM2MTczN2EiIHg9IjQ2MS44NDA5OTciIHk9IjMxMi44ODk0MjIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDQ2MS44NDA5OTcgMzEyLjg4OTQyMikiPjIwMDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inh0aWNrXzYiPgogICAgIDxnIGlkPSJsaW5lMmRfNiIvPgogICAgIDxnIGlkPSJ0ZXh0XzYiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzYxNzM3YSIgeD0iNTYyLjA2OTAzNiIgeT0iMzEyLjg4OTQyMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTYyLjA2OTAzNiAzMTIuODg5NDIyKSI+MjUwMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfNyI+CiAgICAgPGcgaWQ9ImxpbmUyZF83Ii8+CiAgICAgPGcgaWQ9InRleHRfNyI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjNjE3MzdhIiB4PSI2NjIuMjk3MDc2IiB5PSIzMTIuODg5NDIyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA2NjIuMjk3MDc2IDMxMi44ODk0MjIpIj4zMDAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ0ZXh0XzgiPgogICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMTczMTNhIiB4PSIzNzUuNzY1MTU2IiB5PSIzMzMuODkwMjgxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAzNzUuNzY1MTU2IDMzMy44OTAyODEpIj5oZWF0IHN1cHBsaWVkIFEgKGtKIHBlciBrZyk8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9Im1hdHBsb3RsaWIuYXhpc18yIj4KICAgIDxnIGlkPSJ5dGlja18xIj4KICAgICA8ZyBpZD0ibGluZTJkXzgiPgogICAgICA8cGF0aCBkPSJNIDU0LjkxNTE1NiAyODkuODczODIzIApMIDY5Ni42MTUxNTYgMjg5Ljg3MzgyMyAKIiBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utb3BhY2l0eTogMC40NTsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF85Ii8+CiAgICAgPGcgaWQ9InRleHRfOSI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kOyBmaWxsOiAjNjE3MzdhIiB4PSI1MS40MTUxNTYiIHk9IjI5NC4wNTI1MzQiIHRyYW5zZm9ybT0icm90YXRlKC0wIDUxLjQxNTE1NiAyOTQuMDUyNTM0KSI+4oiSMjA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzIiPgogICAgIDxnIGlkPSJsaW5lMmRfMTAiPgogICAgICA8cGF0aCBkPSJNIDU0LjkxNTE1NiAyNTIuNjc5ODk5IApMIDY5Ni42MTUxNTYgMjUyLjY3OTg5OSAKIiBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utb3BhY2l0eTogMC40NTsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMSIvPgogICAgIDxnIGlkPSJ0ZXh0XzEwIj4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBlbmQ7IGZpbGw6ICM2MTczN2EiIHg9IjUxLjQxNTE1NiIgeT0iMjU2Ljg1ODYxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA1MS40MTUxNTYgMjU2Ljg1ODYxKSI+MDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfMyI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMiI+CiAgICAgIDxwYXRoIGQ9Ik0gNTQuOTE1MTU2IDIxNS40ODU5NzUgCkwgNjk2LjYxNTE1NiAyMTUuNDg1OTc1IAoiIGNsaXAtcGF0aD0idXJsKCNwMDk1MGM4MzgyNSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNhZWJkYmI7IHN0cm9rZS1vcGFjaXR5OiAwLjQ1OyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzEzIi8+CiAgICAgPGcgaWQ9InRleHRfMTEiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZDsgZmlsbDogIzYxNzM3YSIgeD0iNTEuNDE1MTU2IiB5PSIyMTkuNjY0Njg2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA1MS40MTUxNTYgMjE5LjY2NDY4NikiPjIwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja180Ij4KICAgICA8ZyBpZD0ibGluZTJkXzE0Ij4KICAgICAgPHBhdGggZD0iTSA1NC45MTUxNTYgMTc4LjI5MjA1MSAKTCA2OTYuNjE1MTU2IDE3OC4yOTIwNTEgCiIgY2xpcC1wYXRoPSJ1cmwoI3AwOTUwYzgzODI1KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2FlYmRiYjsgc3Ryb2tlLW9wYWNpdHk6IDAuNDU7IHN0cm9rZS13aWR0aDogMC43OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMTUiLz4KICAgICA8ZyBpZD0idGV4dF8xMiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kOyBmaWxsOiAjNjE3MzdhIiB4PSI1MS40MTUxNTYiIHk9IjE4Mi40NzA3NjIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDUxLjQxNTE1NiAxODIuNDcwNzYyKSI+NDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzUiPgogICAgIDxnIGlkPSJsaW5lMmRfMTYiPgogICAgICA8cGF0aCBkPSJNIDU0LjkxNTE1NiAxNDEuMDk4MTI3IApMIDY5Ni42MTUxNTYgMTQxLjA5ODEyNyAKIiBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utb3BhY2l0eTogMC40NTsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xNyIvPgogICAgIDxnIGlkPSJ0ZXh0XzEzIj4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBlbmQ7IGZpbGw6ICM2MTczN2EiIHg9IjUxLjQxNTE1NiIgeT0iMTQ1LjI3NjgzOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTEuNDE1MTU2IDE0NS4yNzY4MzgpIj42MDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfNiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xOCI+CiAgICAgIDxwYXRoIGQ9Ik0gNTQuOTE1MTU2IDEwMy45MDQyMDMgCkwgNjk2LjYxNTE1NiAxMDMuOTA0MjAzIAoiIGNsaXAtcGF0aD0idXJsKCNwMDk1MGM4MzgyNSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNhZWJkYmI7IHN0cm9rZS1vcGFjaXR5OiAwLjQ1OyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzE5Ii8+CiAgICAgPGcgaWQ9InRleHRfMTQiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZDsgZmlsbDogIzYxNzM3YSIgeD0iNTEuNDE1MTU2IiB5PSIxMDguMDgyOTEzIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA1MS40MTUxNTYgMTA4LjA4MjkxMykiPjgwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja183Ij4KICAgICA8ZyBpZD0ibGluZTJkXzIwIj4KICAgICAgPHBhdGggZD0iTSA1NC45MTUxNTYgNjYuNzEwMjc4IApMIDY5Ni42MTUxNTYgNjYuNzEwMjc4IAoiIGNsaXAtcGF0aD0idXJsKCNwMDk1MGM4MzgyNSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNhZWJkYmI7IHN0cm9rZS1vcGFjaXR5OiAwLjQ1OyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzIxIi8+CiAgICAgPGcgaWQ9InRleHRfMTUiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZDsgZmlsbDogIzYxNzM3YSIgeD0iNTEuNDE1MTU2IiB5PSI3MC44ODg5ODkiIHRyYW5zZm9ybT0icm90YXRlKC0wIDUxLjQxNTE1NiA3MC44ODg5ODkpIj4xMDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzgiPgogICAgIDxnIGlkPSJsaW5lMmRfMjIiPgogICAgICA8cGF0aCBkPSJNIDU0LjkxNTE1NiAyOS41MTYzNTQgCkwgNjk2LjYxNTE1NiAyOS41MTYzNTQgCiIgY2xpcC1wYXRoPSJ1cmwoI3AwOTUwYzgzODI1KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2FlYmRiYjsgc3Ryb2tlLW9wYWNpdHk6IDAuNDU7IHN0cm9rZS13aWR0aDogMC43OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMjMiLz4KICAgICA8ZyBpZD0idGV4dF8xNiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kOyBmaWxsOiAjNjE3MzdhIiB4PSI1MS40MTUxNTYiIHk9IjMzLjY5NTA2NSIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTEuNDE1MTU2IDMzLjY5NTA2NSkiPjEyMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0idGV4dF8xNyI+CiAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNzMxM2EiIHg9IjE1LjU1NzQyMiIgeT0iMTU0LjExNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDE1LjU1NzQyMiAxNTQuMTE2KSI+dGVtcGVyYXR1cmUgKMKwQyk8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9ImxpbmUyZF8yNCI+CiAgICA8cGF0aCBkPSJNIDYwLjkyODgzOSAyODkuODczODIzIApMIDY5LjM0Nzk5NCAyNTIuNjc5ODk5IApMIDY5LjM0Nzk5NCAyNTIuNjc5ODk5IApMIDEzNi4zMDAzMjQgMjUyLjY3OTg5OSAKTCAxMzYuMzAwMzI0IDI1Mi42Nzk4OTkgCkwgMjIwLjI5MTQyMSA2Ni43MTAyNzggCkwgMjIwLjI5MTQyMSA2Ni43MTAyNzggCkwgNjcyLjUyMDMzNiA2Ni43MTAyNzggCkwgNjcyLjUyMDMzNiA2Ni43MTAyNzggCkwgNjgwLjU3ODY3IDI5LjUxNjM1NCAKIiBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDIuNTsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzMiPgogICAgPHBhdGggZD0iTSA1NC45MTUxNTYgMzAxLjAzMiAKTCA1NC45MTUxNTYgNy4yIAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNhZWJkYmI7IHN0cm9rZS13aWR0aDogMC44OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzQiPgogICAgPHBhdGggZD0iTSA1NC45MTUxNTYgMzAxLjAzMiAKTCA2OTYuNjE1MTU2IDMwMS4wMzIgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2FlYmRiYjsgc3Ryb2tlLXdpZHRoOiAwLjg7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfNSI+CiAgICA8cGF0aCBkPSJNIDEwMi40MjEwODQgMTk0LjAzMjggClEgODQuMjE0OTUgMjMxLjc1MzE2MiA2Ni4wMDg4MTUgMjY5LjQ3MzUyNSAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNGY3YjgzOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xOCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IHN0YXJ0OyBmaWxsOiAjNGY3YjgzIiB4PSI3OC45Njk4ODYiIHk9IjE4Ny41OTA1MzIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDc4Ljk2OTg4NiAxODcuNTkwNTMyKSI+aWNlIHdhcm1zPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF82Ij4KICAgIDxwYXRoIGQ9Ik0gMTE4LjY4MDU3NyAyNjAuNjAwNzI5IApRIDExMS42NDg1NSAyNTcuMDg3OTg3IDEwNC42MTY1MjMgMjUzLjU3NTI0NiAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xOSI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2JmNGIyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA3LjQzNDY0OSAyNzIuOTUyMjgyKSI+bWVsdGluZyBwbGF0ZWF1PC90ZXh0PgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNiZjRiMmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNy40MzQ2NDkgMjg2LjE1NDQzKSI+MCDCsEM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzciPgogICAgPHBhdGggZD0iTSAyMDUuMjg1NDEgMTUyLjU1OTA3MSAKUSAxOTIuNzgzOTcgMTU0LjE0MTYzNyAxODAuMjgyNTI5IDE1NS43MjQyMDQgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMjAiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydDsgZmlsbDogIzRmN2I4MyIgeD0iMjA5LjI2NjMzNyIgeT0iMTUwLjM5NjYwOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjA5LjI2NjMzNyAxNTAuMzk2NjA4KSI+d2F0ZXIgd2FybXM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzgiPgogICAgPHBhdGggZD0iTSA0MDAuMzk1NzQ4IDM5Ljk4MzA1MiAKUSA0MjIuNTM3MjgxIDUyLjg0NTA0IDQ0NC42Nzg4MTQgNjUuNzA3MDI5IAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNiZjRiMmQ7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzIxIj4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjYmY0YjJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzEuNTQ0NTQ1IDIwLjAzMzU5OCkiPmJvaWxpbmcgcGxhdGVhdTwvdGV4dD4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjYmY0YjJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzEuNTQ0NTQ1IDMzLjIzNTc0NykiPjEwMCDCsEM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzkiPgogICAgPHBhdGggZD0iTSA2NjguNzMwMDIxIDExMy44NzM5NjcgClEgNjcyLjUyMTYzOSA4MS45ODcwMzUgNjc2LjMxMzI1NyA1MC4xMDAxMDQgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMjIiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydDsgZmlsbDogIzRmN2I4MyIgeD0iNjMwLjQ2NDY1IiB5PSIxMjYuMjIwNTU3IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA2MzAuNDY0NjUgMTI2LjIyMDU1NykiPnN0ZWFtIHdhcm1zPC90ZXh0PgogICA8L2c+CiAgPC9nPgogPC9nPgogPGRlZnM+CiAgPGNsaXBQYXRoIGlkPSJwMDk1MGM4MzgyNSI+CiAgIDxyZWN0IHg9IjU0LjkxNTE1NiIgeT0iNy4yIiB3aWR0aD0iNjQxLjciIGhlaWdodD0iMjkzLjgzMiIvPgogIDwvY2xpcFBhdGg+CiA8L2RlZnM+Cjwvc3ZnPgo=" alt="Matplotlib heating curve: temperature rises through ice, stays at 0 °C while melting, rises through water, stays at 100 °C while boiling, then rises for steam.">
+        </figure>
+      </section>
+
+      <section class="lab-section rescue-plan" id="plan">
+        <div class="rescue-plan__intro">
+          <div>
+            <div class="eyebrow">BEGINNER · 3-DAY RESCUE</div>
+            <h2>三日學完 Heat 第一章</h2>
+          </div>
+          <p>每日 90 至 120 分鐘。先理解，再用互動題檢查，最後做英文 MC。Work done 放最後，因為佢唔係 Lecture 18 的核心 learning outcome。</p>
+        </div>
+        <div class="rescue-days">
+          <article class="rescue-day">
+            <div class="rescue-day__time">DAY 1 · 90–120 MIN</div>
+            <h3>基礎與 expansion</h3>
+            <ol>
+              <li>讀 01 Temperature、02 Kelvin、03 Expansion。</li>
+              <li>玩 Thermometer station 和 Expansion bench。</li>
+              <li>做 <a href="#beginner-sample">Beginner Q03–Q05</a>。</li>
+            </ol>
+            <div class="rescue-day__check"><strong>DAY 1 CHECK</strong>可以講出 temperature 和 heat 的分別；27°C 識轉 300.15 K；識用 ΔL = αL₀ΔT。</div>
+          </article>
+          <article class="rescue-day">
+            <div class="rescue-day__time">DAY 2 · 100–120 MIN</div>
+            <h3>Energy、phase、transfer</h3>
+            <ol>
+              <li>讀 04 Heat capacity、05 Latent heat、06 Heat transfer。</li>
+              <li>玩 Heat energy bench、heating-stage tabs 和 Transfer detective。</li>
+              <li>做 <a href="#beginner-sample">Beginner Q06–Q07</a>。</li>
+            </ol>
+            <div class="rescue-day__check"><strong>DAY 2 CHECK</strong>可以由 memory 寫出 Q = mcΔT、Q = mL、H = kAΔT/L；radiation 識先用 Kelvin。</div>
+          </article>
+          <article class="rescue-day">
+            <div class="rescue-day__time">DAY 3 · 120–150 MIN</div>
+            <h3>真題與錯題</h3>
+            <ol>
+              <li>先掃 Common mistakes 九個 trap。</li>
+              <li>限時做 10 題 Final practice，目標 8/10。</li>
+              <li>只重讀答錯題對應 concept，再做第二次。</li>
+              <li>有時間才讀 Work done，當作下一章預習。</li>
+            </ol>
+            <div class="rescue-day__check"><strong>DAY 3 CHECK</strong>Beginner 5 題要全對；Real exam 和 Exam-level 要至少答啱一半，並講得出每題錯喺邊。</div>
+          </article>
+        </div>
+        <div class="rescue-plan__footer">
+          <span>每日完結前，合上網頁，用空白紙寫一次公式和三個今日學過的陷阱。</span>
+          <span>第三日完成後，用上面的 FINAL-REVISION ROUTE 作最後一小時複習。</span>
+        </div>
+      </section>
+
+      <section class="lab-section" id="temperature">
+        <div class="section-head">
+          <div class="section-no">01</div>
+          <div>
+            <h2>Temperature 唔等於 heat</h2>
+            <p>先拆開三個名。MC 最常靠呢一步排除錯誤選項。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <div class="case">
+            <div class="case__label">START WITH THIS</div>
+            <p>你摸一塊 20°C 金屬同一個 20°C 木箱。金屬感覺更凍。你感覺到嘅唔係 temperature difference，而係 heat 離開手掌嘅 rate。</p>
+          </div>
+
+          <div class="concept-grid">
+            <article>
+              <h3>Temperature</h3>
+              <p>判斷兩個系統有冇 <span class="term">thermal equilibrium</span> 的狀態量。Temperature 相同，兩者接觸後冇 net heat flow。</p>
+            </article>
+            <article>
+              <h3>Heat</h3>
+              <p>Heat 係 <strong>energy in transit</strong>。Heat 只會因 temperature difference 而由高溫區流向低溫區。</p>
+            </article>
+            <article>
+              <h3>Internal energy</h3>
+              <p>物體內部粒子的總能量。物件本身持有 internal energy；heat 係傳遞中的 energy，唔係物件「內置」的本體。</p>
+            </article>
+          </div>
+
+          <h3>Thermal contact 與 thermal equilibrium</h3>
+          <p>兩個系統可以傳 heat 時，就叫在 thermal contact。兩邊互相傳 heat，但 net heat flow 係零，狀態唔再改變，就叫 thermal equilibrium。</p>
+          <figure class="figure" tabindex="0" aria-label="可左右捲動的圖表：thermal equilibrium">
+            <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjYzOS4zNnB0IiBoZWlnaHQ9IjI0Ny4yNDhwdCIgdmlld0JveD0iMCAwIDYzOS4zNiAyNDcuMjQ4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIDxkYzpkYXRlPjIwMjYtMTItMDRUMjI6MDY6MjYuMzA2MTk4PC9kYzpkYXRlPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCAyNDcuMjQ4IApMIDYzOS4zNiAyNDcuMjQ4IApMIDYzOS4zNiAwIApMIDAgMCAKegoiIHN0eWxlPSJmaWxsOiAjZWVmMWVkIi8+CiAgPC9nPgogIDxnIGlkPSJheGVzXzEiPgogICA8ZyBpZD0icGF0Y2hfMiI+CiAgICA8cGF0aCBkPSJNIDM1Ljg2Nzg5IDE3NC4xODUyOCAKTCAxMTAuNDA0NDA0IDE3NC4xODUyOCAKUSAxMTMuODQ0NTUgMTc0LjE4NTI4IDExMy44NDQ1NSAxNzAuMTkzNiAKTCAxMTMuODQ0NTUgNzcuMDU0NCAKUSAxMTMuODQ0NTUgNzMuMDYyNzIgMTEwLjQwNDQwNCA3My4wNjI3MiAKTCAzNS44Njc4OSA3My4wNjI3MiAKUSAzMi40Mjc3NDMgNzMuMDYyNzIgMzIuNDI3NzQzIDc3LjA1NDQgCkwgMzIuNDI3NzQzIDE3MC4xOTM2IApRIDMyLjQyNzc0MyAxNzQuMTg1MjggMzUuODY3ODkgMTc0LjE4NTI4IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A3YTk3ZmY5MDNjKSIgc3R5bGU9ImZpbGw6ICNjN2RjZTA7IHN0cm9rZTogIzE3MzEzYTsgc3Ryb2tlLXdpZHRoOiAxLjU7IHN0cm9rZS1saW5lam9pbjogbWl0ZXIiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMyI+CiAgICA8cGF0aCBkPSJNIDE5MC42NzQ0OTUgMTc0LjE4NTI4IApMIDI2NS4yMTEwMDkgMTc0LjE4NTI4IApRIDI2OC42NTExNTYgMTc0LjE4NTI4IDI2OC42NTExNTYgMTcwLjE5MzYgCkwgMjY4LjY1MTE1NiA3Ny4wNTQ0IApRIDI2OC42NTExNTYgNzMuMDYyNzIgMjY1LjIxMTAwOSA3My4wNjI3MiAKTCAxOTAuNjc0NDk1IDczLjA2MjcyIApRIDE4Ny4yMzQzNDkgNzMuMDYyNzIgMTg3LjIzNDM0OSA3Ny4wNTQ0IApMIDE4Ny4yMzQzNDkgMTcwLjE5MzYgClEgMTg3LjIzNDM0OSAxNzQuMTg1MjggMTkwLjY3NDQ5NSAxNzQuMTg1MjggCnoKIiBjbGlwLXBhdGg9InVybCgjcDdhOTdmZjkwM2MpIiBzdHlsZT0iZmlsbDogI2Y4ZmFmNzsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuNTsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF80Ij4KICAgIDxwYXRoIGQ9Ik0gMTE2LjEzNzk4MiAxMTguNjM0NCAKUSAxNTAuNTM5NDUgMTE4LjYzNDQgMTgyLjQ4MTI0MyAxMTguNjM0NCAKIiBjbGlwLXBhdGg9InVybCgjcDdhOTdmZjkwM2MpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNGY3YjgzOyBzdHJva2Utd2lkdGg6IDIuMjsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDE3Ny42ODEyNDMgMTE2LjIzNDQgCkwgMTgyLjQ4MTI0MyAxMTguNjM0NCAKTCAxNzcuNjgxMjQzIDEyMS4wMzQ0IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A3YTk3ZmY5MDNjKSIgc3R5bGU9ImZpbGw6ICM0ZjdiODM7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLXdpZHRoOiAyLjI7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF81Ij4KICAgIDxwYXRoIGQ9Ik0gMTg0Ljk0MDkxNyAxMzUuMjY2NCAKUSAxNTAuNTM5NDUgMTM1LjI2NjQgMTE4LjU5NzY1NiAxMzUuMjY2NCAKIiBjbGlwLXBhdGg9InVybCgjcDdhOTdmZjkwM2MpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2Utd2lkdGg6IDIuMjsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDEyMy4zOTc2NTYgMTM3LjY2NjQgCkwgMTE4LjU5NzY1NiAxMzUuMjY2NCAKTCAxMjMuMzk3NjU2IDEzMi44NjY0IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A3YTk3ZmY5MDNjKSIgc3R5bGU9ImZpbGw6ICNiZjRiMmQ7IHN0cm9rZTogI2JmNGIyZDsgc3Ryb2tlLXdpZHRoOiAyLjI7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzEiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMjhweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNzMxM2EiIHg9IjczLjEzNjE0NyIgeT0iMTMwLjg5NzQzOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNzMuMTM2MTQ3IDEzMC44OTc0MzgpIj5BPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzIiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMjhweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNzMxM2EiIHg9IjIyNy45NDI3NTIiIHk9IjEzMC44OTc0MzgiIHRyYW5zZm9ybT0icm90YXRlKC0wIDIyNy45NDI3NTIgMTMwLjg5NzQzOCkiPkI8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMyI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzRmN2I4MyIgeD0iMTUwLjUzOTQ1IiB5PSIxMDIuMDAyNCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTUwLjUzOTQ1IDEwMi4wMDI0KSI+aGVhdCBmbG93IEEg4oaSIEI8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogI2JmNGIyZCIgeD0iMTUwLjUzOTQ1IiB5PSIxNTMuNTYxNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTUwLjUzOTQ1IDE1My41NjE2KSI+aGVhdCBmbG93IEIg4oaSIEE8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNSI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxM3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzE3MzEzYSIgeD0iMTUwLjUzOTQ1IiB5PSIyMTAuMTEwNCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTUwLjUzOTQ1IDIxMC4xMTA0KSI+TkVUIEhFQVQgRkxPVyA9IDA8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNiI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxNXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzE3MzEzYSIgeD0iMTUwLjUzOTQ1IiB5PSIzMC40ODQ4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxNTAuNTM5NDUgMzAuNDg0OCkiPlRIRVJNQUwgRVFVSUxJQlJJVU08L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNyI+CiAgICA8IS0tICRUX0EgPSBUX0IkIC0tPgogICAgPGcgc3R5bGU9ImZpbGw6ICM2MTczN2EiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNy45ODQ0NSAyMjguNDA1NikiPgogICAgIDx0ZXh0PgogICAgICA8dHNwYW4geD0iMCIgeT0iLTAuNTE1NjI1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxM3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzYxNzM3YSI+VDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIzMC40Nzk1NDEiIHk9Ii0wLjUxNTYyNSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMTNweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM2MTczN2EiPlQ8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNy45NDA5MTgiIHk9IjEuNDM0MzY5IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiA5LjFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM2MTczN2EiPkE8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzguNDIwNDU5IiB5PSIxLjQzNDM2OSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogOS4xcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjNjE3MzdhIj5CPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjE3LjA1NDI0OCIgeT0iLTAuNTE1NjI1IiBzdHlsZT0iZm9udC1zaXplOiAxM3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzYxNzM3YSI+PTwvdHNwYW4+CiAgICAgPC90ZXh0PgogICAgPC9nPgogICA8L2c+CiAgPC9nPgogIDxnIGlkPSJheGVzXzIiPgogICA8ZyBpZD0icGF0Y2hfNiI+CiAgICA8cGF0aCBkPSJNIDM2Mi42ODE4MzUgMTc2Ljg0NjQgCkwgNDI1Ljc1MTE5MyAxNzYuODQ2NCAKUSA0MjguNjE3OTgyIDE3Ni44NDY0IDQyOC42MTc5ODIgMTczLjUyIApMIDQyOC42MTc5ODIgODMuNzA3MiAKUSA0MjguNjE3OTgyIDgwLjM4MDggNDI1Ljc1MTE5MyA4MC4zODA4IApMIDM2Mi42ODE4MzUgODAuMzgwOCAKUSAzNTkuODE1MDQ2IDgwLjM4MDggMzU5LjgxNTA0NiA4My43MDcyIApMIDM1OS44MTUwNDYgMTczLjUyIApRIDM1OS44MTUwNDYgMTc2Ljg0NjQgMzYyLjY4MTgzNSAxNzYuODQ2NCAKegoiIGNsaXAtcGF0aD0idXJsKCNwNTBkYzRiNjg1MikiIHN0eWxlPSJmaWxsOiAjYzdkY2UwOyBzdHJva2U6ICMxNzMxM2E7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzciPgogICAgPHBhdGggZD0iTSA1NTEuODg5OTA4IDE3Ni44NDY0IApMIDYxNC45NTkyNjYgMTc2Ljg0NjQgClEgNjE3LjgyNjA1NSAxNzYuODQ2NCA2MTcuODI2MDU1IDE3My41MiAKTCA2MTcuODI2MDU1IDgzLjcwNzIgClEgNjE3LjgyNjA1NSA4MC4zODA4IDYxNC45NTkyNjYgODAuMzgwOCAKTCA1NTEuODg5OTA4IDgwLjM4MDggClEgNTQ5LjAyMzExOSA4MC4zODA4IDU0OS4wMjMxMTkgODMuNzA3MiAKTCA1NDkuMDIzMTE5IDE3My41MiAKUSA1NDkuMDIzMTE5IDE3Ni44NDY0IDU1MS44ODk5MDggMTc2Ljg0NjQgCnoKIiBjbGlwLXBhdGg9InVybCgjcDUwZGM0YjY4NTIpIiBzdHlsZT0iZmlsbDogI2Y4ZmFmNzsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF84Ij4KICAgIDxwYXRoIGQ9Ik0gNDczLjA1MzIxMSAxOTMuNDc4NCAKTCA1MDQuNTg3ODkgMTkzLjQ3ODQgCkwgNTA0LjU4Nzg5IDUzLjc2OTYgCkwgNDczLjA1MzIxMSA1My43Njk2IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A1MGRjNGI2ODUyKSIgc3R5bGU9ImZpbGw6ICNmZGZjZjg7IHN0cm9rZTogIzE3MzEzYTsgc3Ryb2tlLXdpZHRoOiAxLjQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXIiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfOSI+CiAgICA8cGF0aCBkPSJNIDQ4Mi41MTM2MTUgMTgwLjE3MjggCkwgNDk1LjEyNzQ4NiAxODAuMTcyOCAKTCA0OTUuMTI3NDg2IDczLjcyOCAKTCA0ODIuNTEzNjE1IDczLjcyOCAKegoiIGNsaXAtcGF0aD0idXJsKCNwNTBkYzRiNjg1MikiIHN0eWxlPSJmaWxsOiAjYmY0YjJkOyBvcGFjaXR5OiAwLjgyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzEwIj4KICAgIDxwYXRoIGQ9Ik0gNDg4LjgyMDU1IDY2LjQwOTkyIApDIDQ5MS43MDk2MiA2Ni40MDk5MiA0OTQuNDgwNzQ5IDY1LjA3ODA1NiA0OTYuNTIzNjI5IDYyLjcwNzY1NiAKQyA0OTguNTY2NTA5IDYwLjMzNzI1NiA0OTkuNzE0MzQ5IDU3LjEyMTg1MiA0OTkuNzE0MzQ5IDUzLjc2OTYgCkMgNDk5LjcxNDM0OSA1MC40MTczNDggNDk4LjU2NjUwOSA0Ny4yMDE5NDQgNDk2LjUyMzYyOSA0NC44MzE1NDQgCkMgNDk0LjQ4MDc0OSA0Mi40NjExNDQgNDkxLjcwOTYyIDQxLjEyOTI4IDQ4OC44MjA1NSA0MS4xMjkyOCAKQyA0ODUuOTMxNDgxIDQxLjEyOTI4IDQ4My4xNjAzNTIgNDIuNDYxMTQ0IDQ4MS4xMTc0NzIgNDQuODMxNTQ0IApDIDQ3OS4wNzQ1OTIgNDcuMjAxOTQ0IDQ3Ny45MjY3NTIgNTAuNDE3MzQ4IDQ3Ny45MjY3NTIgNTMuNzY5NiAKQyA0NzcuOTI2NzUyIDU3LjEyMTg1MiA0NzkuMDc0NTkyIDYwLjMzNzI1NiA0ODEuMTE3NDcyIDYyLjcwNzY1NiAKQyA0ODMuMTYwMzUyIDY1LjA3ODA1NiA0ODUuOTMxNDgxIDY2LjQwOTkyIDQ4OC44MjA1NSA2Ni40MDk5MiAKegoiIGNsaXAtcGF0aD0idXJsKCNwNTBkYzRiNjg1MikiIHN0eWxlPSJmaWxsOiAjZmRmY2Y4OyBzdHJva2U6ICMxNzMxM2E7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9ImxpbmUyZF8xIj4KICAgIDxwYXRoIGQ9Ik0gNDczLjA1MzIxMSAxNzMuNTIgCkwgNTA0LjU4Nzg5IDE3My41MiAKIiBjbGlwLXBhdGg9InVybCgjcDUwZGM0YjY4NTIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utd2lkdGg6IDAuODsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJsaW5lMmRfMiI+CiAgICA8cGF0aCBkPSJNIDQ3My4wNTMyMTEgMTQwLjI1NiAKTCA1MDQuNTg3ODkgMTQwLjI1NiAKIiBjbGlwLXBhdGg9InVybCgjcDUwZGM0YjY4NTIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utd2lkdGg6IDAuODsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJsaW5lMmRfMyI+CiAgICA8cGF0aCBkPSJNIDQ3My4wNTMyMTEgMTA2Ljk5MiAKTCA1MDQuNTg3ODkgMTA2Ljk5MiAKIiBjbGlwLXBhdGg9InVybCgjcDUwZGM0YjY4NTIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utd2lkdGg6IDAuODsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzgiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMjZweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNzMxM2EiIHg9IjM5NC4yMTY1MTQiIHk9IjEzNS4zNjc1MDYiIHRyYW5zZm9ybT0icm90YXRlKC0wIDM5NC4yMTY1MTQgMTM1LjM2NzUwNikiPkE8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfOSI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAyNnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzE3MzEzYSIgeD0iNTgzLjQyNDU4NyIgeT0iMTM1LjM2NzUwNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTgzLjQyNDU4NyAxMzUuMzY3NTA2KSI+QjwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzE3MzEzYSIgeD0iNDg4LjgyMDU1IiB5PSIzNS40NzQ0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA0ODguODIwNTUgMzUuNDc0NCkiPlRIRVJNT01FVEVSIEM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzExIj4KICAgIDxwYXRoIGQ9Ik0gNDY4LjE4ODAzNCAxMjYuOTUwNCAKUSA0NTAuODM3NzY3IDEyNi45NTA0IDQzMy40ODc1IDEyNi45NTA0IAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNhZWJkYmI7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMTIiPgogICAgPHBhdGggZD0iTSA1NDcuMDIxMzE5IDEyNi45NTA0IApRIDUyOC4yNDAyMDYgMTI2Ljk1MDQgNTA5LjQ1OTA5MiAxMjYuOTUwNCAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMTEiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNzMxM2EiIHg9IjQ4OC44MjA1NSIgeT0iMjE2Ljc2MzIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDQ4OC44MjA1NSAyMTYuNzYzMikiPklmIEEgPSBDIGFuZCBCID0gQywgdGhlbiBBID0gQjwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMiI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzYxNzM3YSIgeD0iNDg4LjgyMDU1IiB5PSIyMzQuMDYwNDgiIHRyYW5zZm9ybT0icm90YXRlKC0wIDQ4OC44MjA1NSAyMzQuMDYwNDgpIj5aZXJvdGggbGF3IG1ha2VzIGEgdGhlcm1vbWV0ZXIgdXNlZnVsPC90ZXh0PgogICA8L2c+CiAgPC9nPgogPC9nPgogPGRlZnM+CiAgPGNsaXBQYXRoIGlkPSJwN2E5N2ZmOTAzYyI+CiAgIDxyZWN0IHg9IjcuMiIgeT0iNy4yIiB3aWR0aD0iMjg2LjY3ODg5OSIgaGVpZ2h0PSIyMzIuODQ4Ii8+CiAgPC9jbGlwUGF0aD4KICA8Y2xpcFBhdGggaWQ9InA1MGRjNGI2ODUyIj4KICAgPHJlY3QgeD0iMzQ1LjQ4MTEwMSIgeT0iNy4yIiB3aWR0aD0iMjg2LjY3ODg5OSIgaGVpZ2h0PSIyMzIuODQ4Ii8+CiAgPC9jbGlwUGF0aD4KIDwvZGVmcz4KPC9zdmc+Cg==" alt="Matplotlib 圖顯示兩個系統 A 和 B thermal contact，net heat flow 為零；thermometer C 分別與 A、B equilibrium，說明 zeroth law。">
+          </figure>
+          <div class="formula">
+            A = C 且 B = C → A = B
+            <small>Zeroth law of thermodynamics：如果 A 與 C equilibrium，B 與 C 亦 equilibrium，A 與 B 接觸後也會 equilibrium。</small>
+          </div>
+          <p>Thermometer 就係利用 zeroth law。溫度計同物件 equilibrium 後，溫度計讀數代表物件溫度。</p>
+          <div class="note">
+            <div class="note__title">MC TRAP</div>
+            <p>Heat 增加，temperature 唔一定上升。冰熔化時吸 heat，但 temperature 可以維持 0°C。Temperature 上升亦唔一定代表 heat 入得更多，mass 同 material 都會影響 Q。</p>
+          </div>
+          <div class="trap-grid">
+            <article>
+              <h3>唔好講「物件有很多 heat」</h3>
+              <p>講「物件有很多 internal energy」。Heat 係傳遞過程的名稱。</p>
+            </article>
+            <article>
+              <h3>0°C 唔代表零 energy</h3>
+              <p>0°C 只係 Celsius scale 的參考點。Absolute zero 係 0 K。</p>
+            </article>
+            <article>
+              <h3>Same temperature 唔等於 same heat</h3>
+              <p>Same T 只表示 equilibrium。兩件物件的 mass、material、phase 可以完全不同。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="scale">
+        <div class="section-head">
+          <div class="section-no">02</div>
+          <div>
+            <h2>Kelvin 係 absolute scale</h2>
+            <p>Radiation、ideal gas 同「temperature 加倍」題目，一律先用 K。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>Celsius scale 用水的 freezing point 0°C 和 boiling point 100°C 作日常參考。Kelvin scale 以 absolute zero 為 0 K，理論上係 thermodynamics 的 absolute temperature scale。</p>
+          <figure class="figure" tabindex="0" aria-label="可左右捲動的圖表：temperature scales">
+            <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjYxNy4wNHB0IiBoZWlnaHQ9IjMwMi42ODhwdCIgdmlld0JveD0iMCAwIDYxNy4wNCAzMDIuNjg4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIDxkYzpkYXRlPjIwMjYtMTItMDRUMjI6MDY6MjYuMzYzNDQ0PC9kYzpkYXRlPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCAzMDIuNjg4IApMIDYxNy4wNCAzMDIuNjg4IApMIDYxNy4wNCAwIApMIDAgMCAKegoiIHN0eWxlPSJmaWxsOiAjZWVmMWVkIi8+CiAgPC9nPgogIDxnIGlkPSJheGVzXzEiPgogICA8ZyBpZD0ibGluZTJkXzEiPgogICAgPHBhdGggZD0iTSAxMDcuNjQgMjE1LjQwOCAKTCA1NTQuNTk4IDIxNS40MDggCiIgY2xpcC1wYXRoPSJ1cmwoI3A5YTUwYWZhMzg5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2FlYmRiYjsgc3Ryb2tlLXdpZHRoOiAxLjI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0ibGluZTJkXzIiPgogICAgPHBhdGggZD0iTSAxMDcuNjQgMTQ4LjE0MDggCkwgNTU0LjU5OCAxNDguMTQwOCAKIiBjbGlwLXBhdGg9InVybCgjcDlhNTBhZmEzODkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utd2lkdGg6IDEuMjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJsaW5lMmRfMyI+CiAgICA8cGF0aCBkPSJNIDEwNy42NCA2OC4wNjA4IApMIDU1NC41OTggNjguMDYwOCAKIiBjbGlwLXBhdGg9InVybCgjcDlhNTBhZmEzODkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utd2lkdGg6IDEuMjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzEiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTAuNXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzYxNzM3YSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTcuMjQ0IDIxMS44MzQ5MjQpIj5GcmVlemluZyB3YXRlcjwvdGV4dD4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwLjVweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM2MTczN2EiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3LjI0NCAyMjQuNDM2OTc1KSI+YXQgMSBhdG08L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9IlBhdGhDb2xsZWN0aW9uXzEiPgogICAgPGRlZnM+CiAgICAgPHBhdGggaWQ9Im1iZDUwYzdmYjNjIiBkPSJNIDAgNC40NzIxMzYgCkMgMS4xODYwMjQgNC40NzIxMzYgMi4zMjM2MzIgNC4wMDA5MjMgMy4xNjIyNzggMy4xNjIyNzggCkMgNC4wMDA5MjMgMi4zMjM2MzIgNC40NzIxMzYgMS4xODYwMjQgNC40NzIxMzYgMCAKQyA0LjQ3MjEzNiAtMS4xODYwMjQgNC4wMDA5MjMgLTIuMzIzNjMyIDMuMTYyMjc4IC0zLjE2MjI3OCAKQyAyLjMyMzYzMiAtNC4wMDA5MjMgMS4xODYwMjQgLTQuNDcyMTM2IDAgLTQuNDcyMTM2IApDIC0xLjE4NjAyNCAtNC40NzIxMzYgLTIuMzIzNjMyIC00LjAwMDkyMyAtMy4xNjIyNzggLTMuMTYyMjc4IApDIC00LjAwMDkyMyAtMi4zMjM2MzIgLTQuNDcyMTM2IC0xLjE4NjAyNCAtNC40NzIxMzYgMCAKQyAtNC40NzIxMzYgMS4xODYwMjQgLTQuMDAwOTIzIDIuMzIzNjMyIC0zLjE2MjI3OCAzLjE2MjI3OCAKQyAtMi4zMjM2MzIgNC4wMDA5MjMgLTEuMTg2MDI0IDQuNDcyMTM2IDAgNC40NzIxMzYgCnoKIiBzdHlsZT0ic3Ryb2tlOiAjNGY3YjgzIi8+CiAgICA8L2RlZnM+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDlhNTBhZmEzODkpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtYmQ1MGM3ZmIzYyIgeD0iMTU3Ljg2IiB5PSIyMTUuNDA4IiBzdHlsZT0iZmlsbDogIzRmN2I4Mzsgc3Ryb2tlOiAjNGY3YjgzIi8+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMiI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzRmN2I4MyIgeD0iMTU3Ljg2IiB5PSIyMDAuOTkzNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTU3Ljg2IDIwMC45OTM2KSI+MCDCsEM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9IlBhdGhDb2xsZWN0aW9uXzIiPgogICAgPGRlZnM+CiAgICAgPHBhdGggaWQ9Im1kNWUzYjY4MDM3IiBkPSJNIDAgNC40NzIxMzYgCkMgMS4xODYwMjQgNC40NzIxMzYgMi4zMjM2MzIgNC4wMDA5MjMgMy4xNjIyNzggMy4xNjIyNzggCkMgNC4wMDA5MjMgMi4zMjM2MzIgNC40NzIxMzYgMS4xODYwMjQgNC40NzIxMzYgMCAKQyA0LjQ3MjEzNiAtMS4xODYwMjQgNC4wMDA5MjMgLTIuMzIzNjMyIDMuMTYyMjc4IC0zLjE2MjI3OCAKQyAyLjMyMzYzMiAtNC4wMDA5MjMgMS4xODYwMjQgLTQuNDcyMTM2IDAgLTQuNDcyMTM2IApDIC0xLjE4NjAyNCAtNC40NzIxMzYgLTIuMzIzNjMyIC00LjAwMDkyMyAtMy4xNjIyNzggLTMuMTYyMjc4IApDIC00LjAwMDkyMyAtMi4zMjM2MzIgLTQuNDcyMTM2IC0xLjE4NjAyNCAtNC40NzIxMzYgMCAKQyAtNC40NzIxMzYgMS4xODYwMjQgLTQuMDAwOTIzIDIuMzIzNjMyIC0zLjE2MjI3OCAzLjE2MjI3OCAKQyAtMi4zMjM2MzIgNC4wMDA5MjMgLTEuMTg2MDI0IDQuNDcyMTM2IDAgNC40NzIxMzYgCnoKIiBzdHlsZT0ic3Ryb2tlOiAjMTczMTNhIi8+CiAgICA8L2RlZnM+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDlhNTBhZmEzODkpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtZDVlM2I2ODAzNyIgeD0iMzIxLjA3NSIgeT0iMjE1LjQwOCIgc3R5bGU9ImZpbGw6ICMxNzMxM2E7IHN0cm9rZTogIzE3MzEzYSIvPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzMiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNzMxM2EiIHg9IjMyMS4wNzUiIHk9IjIwMC45OTM2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAzMjEuMDc1IDIwMC45OTM2KSI+MjczLjE1IEs8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9IlBhdGhDb2xsZWN0aW9uXzMiPgogICAgPGRlZnM+CiAgICAgPHBhdGggaWQ9Im03OTEyNjYwZDkwIiBkPSJNIDAgNC40NzIxMzYgCkMgMS4xODYwMjQgNC40NzIxMzYgMi4zMjM2MzIgNC4wMDA5MjMgMy4xNjIyNzggMy4xNjIyNzggCkMgNC4wMDA5MjMgMi4zMjM2MzIgNC40NzIxMzYgMS4xODYwMjQgNC40NzIxMzYgMCAKQyA0LjQ3MjEzNiAtMS4xODYwMjQgNC4wMDA5MjMgLTIuMzIzNjMyIDMuMTYyMjc4IC0zLjE2MjI3OCAKQyAyLjMyMzYzMiAtNC4wMDA5MjMgMS4xODYwMjQgLTQuNDcyMTM2IDAgLTQuNDcyMTM2IApDIC0xLjE4NjAyNCAtNC40NzIxMzYgLTIuMzIzNjMyIC00LjAwMDkyMyAtMy4xNjIyNzggLTMuMTYyMjc4IApDIC00LjAwMDkyMyAtMi4zMjM2MzIgLTQuNDcyMTM2IC0xLjE4NjAyNCAtNC40NzIxMzYgMCAKQyAtNC40NzIxMzYgMS4xODYwMjQgLTQuMDAwOTIzIDIuMzIzNjMyIC0zLjE2MjI3OCAzLjE2MjI3OCAKQyAtMi4zMjM2MzIgNC4wMDA5MjMgLTEuMTg2MDI0IDQuNDcyMTM2IDAgNC40NzIxMzYgCnoKIiBzdHlsZT0ic3Ryb2tlOiAjYmY0YjJkIi8+CiAgICA8L2RlZnM+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDlhNTBhZmEzODkpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNzkxMjY2MGQ5MCIgeD0iNDc2Ljc1NyIgeT0iMjE1LjQwOCIgc3R5bGU9ImZpbGw6ICNiZjRiMmQ7IHN0cm9rZTogI2JmNGIyZCIvPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzQiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNiZjRiMmQiIHg9IjQ3Ni43NTciIHk9IjIwMC45OTM2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA0NzYuNzU3IDIwMC45OTM2KSI+MzIgwrBGPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzUiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTAuNXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzYxNzM3YSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTcuMjQ0IDE0NC41NjczMTQpIj5UcmlwbGUgcG9pbnQ8L3RleHQ+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMC41cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjNjE3MzdhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNy4yNDQgMTU3LjE3MDE4NSkiPm9mIHdhdGVyPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJQYXRoQ29sbGVjdGlvbl80Ij4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNwOWE1MGFmYTM4OSkiPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI21iZDUwYzdmYjNjIiB4PSIxNTcuODYiIHk9IjE0OC4xNDA4IiBzdHlsZT0iZmlsbDogIzRmN2I4Mzsgc3Ryb2tlOiAjNGY3YjgzIi8+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNiI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzRmN2I4MyIgeD0iMTU3Ljg2IiB5PSIxMzMuNzI2NCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTU3Ljg2IDEzMy43MjY0KSI+MC4wMSDCsEM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9IlBhdGhDb2xsZWN0aW9uXzUiPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI3A5YTUwYWZhMzg5KSI+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbWQ1ZTNiNjgwMzciIHg9IjMyMS4wNzUiIHk9IjE0OC4xNDA4IiBzdHlsZT0iZmlsbDogIzE3MzEzYTsgc3Ryb2tlOiAjMTczMTNhIi8+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNyI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzE3MzEzYSIgeD0iMzIxLjA3NSIgeT0iMTMzLjcyNjQiIHRyYW5zZm9ybT0icm90YXRlKC0wIDMyMS4wNzUgMTMzLjcyNjQpIj4yNzMuMTYgSyBleGFjdDwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0iUGF0aENvbGxlY3Rpb25fNiI+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDlhNTBhZmEzODkpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNzkxMjY2MGQ5MCIgeD0iNDc2Ljc1NyIgeT0iMTQ4LjE0MDgiIHN0eWxlPSJmaWxsOiAjYmY0YjJkOyBzdHJva2U6ICNiZjRiMmQiLz4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF84Ij4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjYmY0YjJkIiB4PSI0NzYuNzU3IiB5PSIxMzMuNzI2NCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNDc2Ljc1NyAxMzMuNzI2NCkiPjMyLjAyIMKwRjwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF85Ij4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwLjVweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM2MTczN2EiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3LjI0NCA2NC40ODc3MjQpIj5Cb2lsaW5nIHdhdGVyPC90ZXh0PgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTAuNXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzYxNzM3YSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTcuMjQ0IDc3LjA4OTc3NSkiPmF0IDEgYXRtPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJQYXRoQ29sbGVjdGlvbl83Ij4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNwOWE1MGFmYTM4OSkiPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI21iZDUwYzdmYjNjIiB4PSIxNTcuODYiIHk9IjY4LjA2MDgiIHN0eWxlPSJmaWxsOiAjNGY3YjgzOyBzdHJva2U6ICM0ZjdiODMiLz4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzRmN2I4MyIgeD0iMTU3Ljg2IiB5PSI1My42NDY0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxNTcuODYgNTMuNjQ2NCkiPjEwMCDCsEM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9IlBhdGhDb2xsZWN0aW9uXzgiPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI3A5YTUwYWZhMzg5KSI+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbWQ1ZTNiNjgwMzciIHg9IjMyMS4wNzUiIHk9IjY4LjA2MDgiIHN0eWxlPSJmaWxsOiAjMTczMTNhOyBzdHJva2U6ICMxNzMxM2EiLz4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMSI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzE3MzEzYSIgeD0iMzIxLjA3NSIgeT0iNTMuNjQ2NCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMzIxLjA3NSA1My42NDY0KSI+MzczLjE1IEs8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9IlBhdGhDb2xsZWN0aW9uXzkiPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI3A5YTUwYWZhMzg5KSI+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTc5MTI2NjBkOTAiIHg9IjQ3Ni43NTciIHk9IjY4LjA2MDgiIHN0eWxlPSJmaWxsOiAjYmY0YjJkOyBzdHJva2U6ICNiZjRiMmQiLz4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMiI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogI2JmNGIyZCIgeD0iNDc2Ljc1NyIgeT0iNTMuNjQ2NCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNDc2Ljc1NyA1My42NDY0KSI+MjEyIMKwRjwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMyI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxM3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzRmN2I4MyIgeD0iMTU3Ljg2IiB5PSIyMS42MTQ0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxNTcuODYgMjEuNjE0NCkiPkNFTFNJVVMgIFRfQzwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xNCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxM3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzE3MzEzYSIgeD0iMzIxLjA3NSIgeT0iMjEuNjE0NCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMzIxLjA3NSAyMS42MTQ0KSI+S0VMVklOICBUPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzE1Ij4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDEzcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjYmY0YjJkIiB4PSI0NzYuNzU3IiB5PSIyMS42MTQ0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA0NzYuNzU3IDIxLjYxNDQpIj5GQUhSRU5IRUlUICBUX0Y8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMTYiPgogICAgPCEtLSAkVF9DPVQtMjczLjE1JCAgICAgJFRfRj1cZnJhY3s5fXs1fVRfQyszMiQgLS0+CiAgICA8ZyBzdHlsZT0iZmlsbDogIzE3MzEzYSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTk4LjI3IDI3MS40NjQpIj4KICAgICA8dGV4dD4KICAgICAgPHRzcGFuIHg9IjAiIHk9Ii0wLjc3MTg3NSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMTRweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPlQ8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzIuOTYyODkxIiB5PSItMC43NzE4NzUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5UPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjEyOS45Mzc1IiB5PSItMC43NzE4NzUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5UPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjE2OS42Nzk1OSIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+VDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI4LjU1MTc1OCIgeT0iMS4zMjgxMTgiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDkuOHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+QzwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxMzguNDg5MjU4IiB5PSIxLjMyODExOCIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogOS44cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5GPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjE3OC4yMzEzNDgiIHk9IjEuMzI4MTE4IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiA5LjhweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPkM8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTguNTA0ODgzIiB5PSItMC43NzE4NzUiIHN0eWxlPSJmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj49PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjQ0LjI0MjE4OCIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+4oiSPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjU4LjcwMDE5NSIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+MjwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI2Ny42MDc0MjIiIHk9Ii0wLjc3MTg3NSIgc3R5bGU9ImZvbnQtc2l6ZTogMTRweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPjc8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNzYuNTE0NjQ4IiB5PSItMC43NzE4NzUiIHN0eWxlPSJmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj4zPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9Ijg1LjQyMTg3NSIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+LjwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI4OS44NzIwNyIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+MTwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI5OC43NzkyOTciIHk9Ii0wLjc3MTg3NSIgc3R5bGU9ImZvbnQtc2l6ZTogMTRweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPjU8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTA3LjY4NjUyMyIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+wqA8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTEyLjEzNjcxOSIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+wqA8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTE2LjU4NjkxNCIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+wqA8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTIxLjAzNzEwOSIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+wqA8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTI1LjQ4NzMwNSIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+wqA8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTQ3LjIzNjUyMyIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+PTwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxODguMTg0NDczIiB5PSItMC43NzE4NzUiIHN0eWxlPSJmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj4rPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjIwMi42NDI0OCIgeT0iLTAuNzcxODc1IiBzdHlsZT0iZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+MzwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIyMTEuNTQ5NzA3IiB5PSItMC43NzE4NzUiIHN0eWxlPSJmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj4yPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjE2Mi41Njk1MzEiIHk9Ii01LjcyNjU2MyIgc3R5bGU9ImZvbnQtc2l6ZTogOS44cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj45PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjE2Mi41Njk1MzEiIHk9IjQuMTgyODEyIiBzdHlsZT0iZm9udC1zaXplOiA5LjhweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPjU8L3RzcGFuPgogICAgIDwvdGV4dD4KICAgICA8cmVjdCB4PSIxNjIuNTY5NTMxIiB5PSItNC44MzQzNzUiIHdpZHRoPSI2LjIzNTA1OSIgaGVpZ2h0PSIwLjg3NSIvPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzE3Ij4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjNjE3MzdhIiB4PSIzMDguNTIiIHk9IjI0NS44Mzg0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAzMDguNTIgMjQ1LjgzODQpIj5LZWx2aW4gaXMgdGhlIGFic29sdXRlIHNjYWxlIHVzZWQgYnkgcmFkaWF0aW9uIGxhd3M8L3RleHQ+CiAgIDwvZz4KICA8L2c+CiA8L2c+CiA8ZGVmcz4KICA8Y2xpcFBhdGggaWQ9InA5YTUwYWZhMzg5Ij4KICAgPHJlY3QgeD0iNy4yIiB5PSI3LjIiIHdpZHRoPSI2MDIuNjQiIGhlaWdodD0iMjg4LjI4OCIvPgogIDwvY2xpcFBhdGg+CiA8L2RlZnM+Cjwvc3ZnPgo=" alt="Matplotlib 圖比較 Celsius、Kelvin、Fahrenheit：freezing water 0°C、273.15 K、32°F；water triple point 273.16 K；boiling water 100°C、373.15 K、212°F。">
+          </figure>
+          <div class="formula">
+            T<sub>C</sub> = T − 273.15<br>
+            T<sub>F</sub> = 9/5 · T<sub>C</sub> + 32
+            <small>T 係 Kelvin，T<sub>C</sub> 係 Celsius，T<sub>F</sub> 係 Fahrenheit。Temperature difference 用 K 或 °C 計算時，數值大小相同。</small>
+          </div>
+
+          <div class="bench" aria-labelledby="thermo-title">
+            <div class="bench__head">
+              <div>
+                <h3 id="thermo-title">Thermometer station</h3>
+                <p>拖動 Celsius 溫度，同步看 Kelvin 與 Fahrenheit。把 -273.15°C 拖到最低，就是 0 K。</p>
+              </div>
+              <div class="bench__tag">INTERACTIVE 01</div>
+            </div>
+            <div class="thermo-bench">
+              <div class="control-grid">
+                <div class="control">
+                  <label for="celsius-slider">Celsius temperature</label>
+                  <input id="celsius-slider" type="range" min="-273.15" max="500" step="0.01" value="20">
+                  <output id="celsius-output" for="celsius-slider">20.00 °C</output>
+                </div>
+                <div class="control">
+                  <span class="readout__label">Absolute temperature</span>
+                  <div class="readout__value" id="kelvin-output" aria-live="polite">293.15 K</div>
+                  <div class="readout__formula" id="fahrenheit-output">68.00 °F</div>
+                </div>
+              </div>
+              <div class="thermo" aria-hidden="true">
+                <div class="thermo__tube">
+                  <div class="thermo__scale"></div>
+                  <div class="thermo__fill" id="thermo-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            <div class="note__title">MC QUICK CHECK</div>
+            <p>「27°C 升到 54°C，absolute temperature 加倍？」錯。27°C = 300.15 K；54°C = 327.15 K，只係 327.15 / 300.15 ≈ 1.09 倍。Absolute temperature 要變兩倍，Celsius 要由 27°C 升到 327.15°C。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="expansion">
+        <div class="section-head">
+          <div class="section-no">03</div>
+          <div>
+            <h2>Thermal expansion：長、闊、高、洞一齊變</h2>
+            <p>Temperature 上升，粒子熱運動加劇，平均距離增加，材料尺寸變大。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>當 ΔT 很小，長度變化可以寫成 <span class="term">coefficient of linear expansion</span> α 的線性關係。</p>
+          <div class="formula">
+            ΔL = α L₀ ΔT<br>
+            L = L₀(1 + α ΔT)
+            <small>α 的單位係 K⁻¹；L₀ 係原本長度；ΔT 係 temperature change。Volume expansion 同樣寫成 ΔV = βV₀ΔT，立方體近似有 β ≈ 3α。</small>
+          </div>
+          <figure class="figure" tabindex="0" aria-label="可左右捲動的圖表：thermal expansion">
+            <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjYzOS4zNnB0IiBoZWlnaHQ9IjI0Ny4yNDhwdCIgdmlld0JveD0iMCAwIDYzOS4zNiAyNDcuMjQ4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIDxkYzpkYXRlPjIwMjYtMTItMDRUMjI6MDY6MjYuNDMxMTI1PC9kYzpkYXRlPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCAyNDcuMjQ4IApMIDYzOS4zNiAyNDcuMjQ4IApMIDYzOS4zNiAwIApMIDAgMCAKegoiIHN0eWxlPSJmaWxsOiAjZWVmMWVkIi8+CiAgPC9nPgogIDxnIGlkPSJheGVzXzEiPgogICA8ZyBpZD0icGF0Y2hfMiI+CiAgICA8cGF0aCBkPSJNIDM4LjQ0OCAxMTcuMDI2NjQgCkwgMjM3LjI5ODkwOSAxMTcuMDI2NjQgClEgMjM4LjE1MTEyNyAxMTcuMDI2NjQgMjM4LjE1MTEyNyAxMTUuODYyNCAKTCAyMzguMTUxMTI3IDkwLjYzNzIgClEgMjM4LjE1MTEyNyA4OS40NzI5NiAyMzcuMjk4OTA5IDg5LjQ3Mjk2IApMIDM4LjQ0OCA4OS40NzI5NiAKUSAzNy41OTU3ODIgODkuNDcyOTYgMzcuNTk1NzgyIDkwLjYzNzIgCkwgMzcuNTk1NzgyIDExNS44NjI0IApRIDM3LjU5NTc4MiAxMTcuMDI2NjQgMzguNDQ4IDExNy4wMjY2NCAKegoiIGNsaXAtcGF0aD0idXJsKCNwN2MxYWEwMWJkYikiIHN0eWxlPSJmaWxsOiAjNGY3YjgzOyBzdHJva2U6ICMxNzMxM2E7IHN0cm9rZS13aWR0aDogMS4yOyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzMiPgogICAgPHBhdGggZD0iTSAzOC40NDggMTc3LjE3OTA0IApMIDI2MC4wMjQ3MjcgMTc3LjE3OTA0IApRIDI2MC44NzY5NDUgMTc3LjE3OTA0IDI2MC44NzY5NDUgMTc2LjAxNDggCkwgMjYwLjg3Njk0NSAxNDYuOTA4OCAKUSAyNjAuODc2OTQ1IDE0NS43NDQ1NiAyNjAuMDI0NzI3IDE0NS43NDQ1NiAKTCAzOC40NDggMTQ1Ljc0NDU2IApRIDM3LjU5NTc4MiAxNDUuNzQ0NTYgMzcuNTk1NzgyIDE0Ni45MDg4IApMIDM3LjU5NTc4MiAxNzYuMDE0OCAKUSAzNy41OTU3ODIgMTc3LjE3OTA0IDM4LjQ0OCAxNzcuMTc5MDQgCnoKIiBjbGlwLXBhdGg9InVybCgjcDdjMWFhMDFiZGIpIiBzdHlsZT0iZmlsbDogI2JmNGIyZDsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuMjsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzEiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTRweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNzMxM2EiIHg9IjE0OS4yMzYzNjQiIHk9IjI2LjYwNCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTQ5LjIzNjM2NCAyNi42MDQpIj5MSU5FQVIgRVhQQU5TSU9OPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzIiPgogICAgPCEtLSAkTF8wJCBhdCAkVF8wJCAtLT4KICAgIDxnIHN0eWxlPSJmaWxsOiAjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTYuMDM4NDU1IDEwNS45MTMxODIpIj4KICAgICA8dGV4dD4KICAgICAgPHRzcGFuIHg9IjAiIHk9Ii0wLjk4NDM3NSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNmZmZmZmYiPkw8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzEuNjY4NTA2IiB5PSItMC45ODQzNzUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjZmZmZmZmIj5UPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjYuMTI4NDE4IiB5PSIwLjY2NTYyIiBzdHlsZT0iZm9udC1zaXplOiA3LjdweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNmZmZmZmYiPjA8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzguMzg3NzQ0IiB5PSIwLjY2NTYyIiBzdHlsZT0iZm9udC1zaXplOiA3LjdweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNmZmZmZmYiPjA8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTEuMzI4MTc0IiB5PSItMC45ODQzNzUiIHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjZmZmZmZmIj7CoDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxNS4xNTc3NjQiIHk9Ii0wLjk4NDM3NSIgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNmZmZmZmYiPmE8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMjIuNTgwNjE1IiB5PSItMC45ODQzNzUiIHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjZmZmZmZmIj50PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjI3LjgzODkxNiIgeT0iLTAuOTg0Mzc1IiBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2ZmZmZmZiI+wqA8L3RzcGFuPgogICAgIDwvdGV4dD4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8zIj4KICAgIDwhLS0gJExfMCtcRGVsdGEgTCQgYXQgJFRfMCtcRGVsdGEgVCQgLS0+CiAgICA8ZyBzdHlsZT0iZmlsbDogI2ZmZmZmZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTkuOTU2MzY0IDE2NC41MTMyNjIpIj4KICAgICA8dGV4dD4KICAgICAgPHRzcGFuIHg9IjAiIHk9Ii0wLjk4NDM3NSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNmZmZmZmYiPkw8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzIuMzU2MDA2IiB5PSItMC45ODQzNzUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjZmZmZmZmIj5MPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjU4LjgyNDc1NiIgeT0iLTAuOTg0Mzc1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2ZmZmZmZiI+VDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI5MS43NzE1ODIiIHk9Ii0wLjk4NDM3NSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNmZmZmZmYiPlQ8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNi4xMjg0MTgiIHk9IjAuNjY1NjIiIHN0eWxlPSJmb250LXNpemU6IDcuN3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2ZmZmZmZiI+MDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI2NS41NDM5OTQiIHk9IjAuNjY1NjIiIHN0eWxlPSJmb250LXNpemU6IDcuN3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2ZmZmZmZiI+MDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxMy40NzEyNCIgeT0iLTAuOTg0Mzc1IiBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2ZmZmZmZiI+KzwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIyNC44MzExMDQiIHk9Ii0wLjk4NDM3NSIgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNmZmZmZmYiPs6UPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjcyLjg4NjgxNiIgeT0iLTAuOTg0Mzc1IiBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2ZmZmZmZiI+KzwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI4NC4yNDY2OCIgeT0iLTAuOTg0Mzc1IiBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2ZmZmZmZiI+zpQ8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzguNDg0NDI0IiB5PSItMC45ODQzNzUiIHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjZmZmZmZmIj7CoDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI0Mi4zMTQwMTQiIHk9Ii0wLjk4NDM3NSIgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNmZmZmZmYiPmE8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNDkuNzM2ODY1IiB5PSItMC45ODQzNzUiIHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjZmZmZmZmIj50PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjU0Ljk5NTE2NiIgeT0iLTAuOTg0Mzc1IiBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2ZmZmZmZiI+wqA8L3RzcGFuPgogICAgIDwvdGV4dD4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfNCI+CiAgICA8cGF0aCBkPSJNIDIzOS4yOTkwNyAxOTIuNzAyMjQgClEgMjQ4LjY2MTI4OCAxOTIuNzAyMjQgMjU2LjQ1ODI2IDE5Mi43MDIyNCAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDI1Mi4wNTgyNiAxOTAuNTAyMjQgCkwgMjU2LjQ1ODI2IDE5Mi43MDIyNCAKTCAyNTIuMDU4MjYgMTk0LjkwMjI0IAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxNzMxM2E7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF80Ij4KICAgIDwhLS0gJFxEZWx0YSBMJCAtLT4KICAgIDxnIHN0eWxlPSJmaWxsOiAjMTczMTNhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDEuMTYxODE4IDIwOS4wMDE2KSI+CiAgICAgPHRleHQ+CiAgICAgIDx0c3BhbiB4PSIwIiB5PSItMC4yNSIgc3R5bGU9ImZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPs6UPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjguMjA4OTg0IiB5PSItMC4yNSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPkw8L3RzcGFuPgogICAgIDwvdGV4dD4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF81Ij4KICAgIDwhLS0gJFxEZWx0YSBMPVxhbHBoYSBMXzBcRGVsdGEgVCQgLS0+CiAgICA8ZyBzdHlsZT0iZmlsbDogIzE3MzEzYSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTExLjAxNjM2NCAyMzAuMzQ2KSI+CiAgICAgPHRleHQ+CiAgICAgIDx0c3BhbiB4PSIwIiB5PSItMC43OTY4NzUiIHN0eWxlPSJmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj7OlDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIyMC4xMDQ0OTIiIHk9Ii0wLjc5Njg3NSIgc3R5bGU9ImZvbnQtc2l6ZTogMTRweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPj08L3RzcGFuPgogICAgICA8dHNwYW4geD0iNTguMjA4NjkxIiB5PSItMC43OTY4NzUiIHN0eWxlPSJmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj7OlDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI5LjU3NzE0OCIgeT0iLTAuNzk2ODc1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxNHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+TDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIzNC41NjI1IiB5PSItMC43OTY4NzUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj7OsTwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI0My43OTEwMTYiIHk9Ii0wLjc5Njg3NSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMTRweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPkw8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNjcuNzg1ODQiIHk9Ii0wLjc5Njg3NSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMTRweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPlQ8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNTEuNTkwODIiIHk9IjEuMzAzMTE4IiBzdHlsZT0iZm9udC1zaXplOiA5LjhweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPjA8L3RzcGFuPgogICAgIDwvdGV4dD4KICAgIDwvZz4KICAgPC9nPgogIDwvZz4KICA8ZyBpZD0iYXhlc18yIj4KICAgPGcgaWQ9InBhdGNoXzUiPgogICAgPHBhdGggZD0iTSAzNzYuNDk0NTQ1IDE1Mi43MyAKTCA0NjEuNzE2MzY0IDE1Mi43MyAKTCA0NjEuNzE2MzY0IDY1LjQxMiAKTCAzNzYuNDk0NTQ1IDY1LjQxMiAKegoiIGNsaXAtcGF0aD0idXJsKCNwOTgyYjI0NmRlNCkiIHN0eWxlPSJmaWxsOiAjNGY3YjgzOyBzdHJva2U6ICMxNzMxM2E7IHN0cm9rZS13aWR0aDogMS4zOyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzYiPgogICAgPHBhdGggZD0iTSA0MTkuMTA1NDU1IDE0MC4xMTc0IApDIDQyNS4xMzI0MTIgMTQwLjExNzQgNDMwLjkxMzMzMiAxMzYuODQ2MTU1IDQzNS4xNzUwMzUgMTMxLjAyNDEyIApDIDQzOS40MzY3MzcgMTI1LjIwMjA4NSA0NDEuODMxMjczIDExNy4zMDQ2MDIgNDQxLjgzMTI3MyAxMDkuMDcxIApDIDQ0MS44MzEyNzMgMTAwLjgzNzM5OCA0MzkuNDM2NzM3IDkyLjkzOTkxNSA0MzUuMTc1MDM1IDg3LjExNzg4IApDIDQzMC45MTMzMzIgODEuMjk1ODQ1IDQyNS4xMzI0MTIgNzguMDI0NiA0MTkuMTA1NDU1IDc4LjAyNDYgCkMgNDEzLjA3ODQ5NyA3OC4wMjQ2IDQwNy4yOTc1NzcgODEuMjk1ODQ1IDQwMy4wMzU4NzQgODcuMTE3ODggCkMgMzk4Ljc3NDE3MiA5Mi45Mzk5MTUgMzk2LjM3OTYzNiAxMDAuODM3Mzk4IDM5Ni4zNzk2MzYgMTA5LjA3MSAKQyAzOTYuMzc5NjM2IDExNy4zMDQ2MDIgMzk4Ljc3NDE3MiAxMjUuMjAyMDg1IDQwMy4wMzU4NzQgMTMxLjAyNDEyIApDIDQwNy4yOTc1NzcgMTM2Ljg0NjE1NSA0MTMuMDc4NDk3IDE0MC4xMTc0IDQxOS4xMDU0NTUgMTQwLjExNzQgCnoKIiBjbGlwLXBhdGg9InVybCgjcDk4MmIyNDZkZTQpIiBzdHlsZT0iZmlsbDogI2VlZjFlZDsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuMjsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF83Ij4KICAgIDxwYXRoIGQ9Ik0gNTEyLjg0OTQ1NSAxNjAuNDkxNiAKTCA2MDYuNTkzNDU1IDE2MC40OTE2IApMIDYwNi41OTM0NTUgNTkuNTkwOCAKTCA1MTIuODQ5NDU1IDU5LjU5MDggCnoKIiBjbGlwLXBhdGg9InVybCgjcDk4MmIyNDZkZTQpIiBzdHlsZT0iZmlsbDogI2JmNGIyZDsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuMzsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF84Ij4KICAgIDxwYXRoIGQ9Ik0gNTU5LjcyMTQ1NSAxNDYuOTA4OCAKQyA1NjYuODc4NDY2IDE0Ni45MDg4IDU3My43NDMzMDkgMTQzLjAyNDE5NyA1NzguODA0MDgxIDEzNi4xMTA1MyAKQyA1ODMuODY0ODUzIDEyOS4xOTY4NjMgNTg2LjcwODM2NCAxMTkuODE4NjAyIDU4Ni43MDgzNjQgMTEwLjA0MTIgCkMgNTg2LjcwODM2NCAxMDAuMjYzNzk4IDU4My44NjQ4NTMgOTAuODg1NTM3IDU3OC44MDQwODEgODMuOTcxODcgCkMgNTczLjc0MzMwOSA3Ny4wNTgyMDMgNTY2Ljg3ODQ2NiA3My4xNzM2IDU1OS43MjE0NTUgNzMuMTczNiAKQyA1NTIuNTY0NDQzIDczLjE3MzYgNTQ1LjY5OTYgNzcuMDU4MjAzIDU0MC42Mzg4MjggODMuOTcxODcgCkMgNTM1LjU3ODA1NiA5MC44ODU1MzcgNTMyLjczNDU0NSAxMDAuMjYzNzk4IDUzMi43MzQ1NDUgMTEwLjA0MTIgCkMgNTMyLjczNDU0NSAxMTkuODE4NjAyIDUzNS41NzgwNTYgMTI5LjE5Njg2MyA1NDAuNjM4ODI4IDEzNi4xMTA1MyAKQyA1NDUuNjk5NiAxNDMuMDI0MTk3IDU1Mi41NjQ0NDMgMTQ2LjkwODggNTU5LjcyMTQ1NSAxNDYuOTA4OCAKegoiIGNsaXAtcGF0aD0idXJsKCNwOTgyYjI0NmRlNCkiIHN0eWxlPSJmaWxsOiAjZWVmMWVkOyBzdHJva2U6ICMxNzMxM2E7IHN0cm9rZS13aWR0aDogMS4yOyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzkiPgogICAgPHBhdGggZD0iTSA0NjguODE4MTgyIDEwNi4xNjA0IApRIDQ4Ny4yODI5MDkgMTA2LjE2MDQgNTA0LjE4MjM4OSAxMDYuMTYwNCAKIiBjbGlwLXBhdGg9InVybCgjcDk4MmIyNDZkZTQpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNjE3MzdhOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDQ5OS4zODIzODkgMTAzLjc2MDQgCkwgNTA0LjE4MjM4OSAxMDYuMTYwNCAKTCA0OTkuMzgyMzg5IDEwOC41NjA0IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A5ODJiMjQ2ZGU0KSIgc3R5bGU9ImZpbGw6ICM2MTczN2E7IHN0cm9rZTogIzYxNzM3YTsgc3Ryb2tlLXdpZHRoOiAxLjQ7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzYiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTRweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNzMxM2EiIHg9IjQ5MC4xMjM2MzYiIHk9IjI2LjYwNCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNDkwLjEyMzYzNiAyNi42MDQpIj5USEUgSE9MRSBBTFNPIEVYUEFORFM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNyI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzRmN2I4MyIgeD0iNDE5LjEwNTQ1NSIgeT0iMTY5LjQxNzQ0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA0MTkuMTA1NDU1IDE2OS40MTc0NCkiPmNvbGQ8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfOCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogI2JmNGIyZCIgeD0iNTU5LjcyMTQ1NSIgeT0iMTc3LjE3OTA0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA1NTkuNzIxNDU1IDE3Ny4xNzkwNCkiPmhvdDwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF85Ij4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOTEuNDE3NTQzIDIwNy40NDA5OTIpIj5FYWNoIHNtYWxsIHBpZWNlIGdldHMgZmFydGhlciBhcGFydCw8L3RleHQ+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE1LjcyODQwMiAyMjAuNjQ0KSI+c28gdGhlIGhvbGUgZ2V0cyBsYXJnZXIgdG9vLjwvdGV4dD4KICAgPC9nPgogIDwvZz4KIDwvZz4KIDxkZWZzPgogIDxjbGlwUGF0aCBpZD0icDdjMWFhMDFiZGIiPgogICA8cmVjdCB4PSI3LjIiIHk9IjcuMiIgd2lkdGg9IjI4NC4wNzI3MjciIGhlaWdodD0iMjMyLjg0OCIvPgogIDwvY2xpcFBhdGg+CiAgPGNsaXBQYXRoIGlkPSJwOTgyYjI0NmRlNCI+CiAgIDxyZWN0IHg9IjM0OC4wODcyNzMiIHk9IjcuMiIgd2lkdGg9IjI4NC4wNzI3MjciIGhlaWdodD0iMjMyLjg0OCIvPgogIDwvY2xpcFBhdGg+CiA8L2RlZnM+Cjwvc3ZnPgo=" alt="Matplotlib 圖顯示金屬棒受熱伸長 ΔL，以及金屬板上的圓洞受熱變大。">
+          </figure>
+          <div class="note">
+            <div class="note__title">最容易錯的洞</div>
+            <p>金屬板中間有個洞。整塊板升溫，洞會變大。你可以把洞想成同一種材料的一小塊：每一段都膨脹，洞的邊界自然向外移。</p>
+          </div>
+
+          <div class="bench" aria-labelledby="expansion-title">
+            <div class="bench__head">
+              <div>
+                <h3 id="expansion-title">Expansion bench</h3>
+                <p>下面 α 只係示範值，不是材料常數。先拖動長度與 ΔT，觀察 ΔL 與哪個變量成正比。</p>
+              </div>
+              <div class="bench__tag">INTERACTIVE 02</div>
+            </div>
+            <div class="control-grid">
+              <div class="control">
+                <label for="alpha-select">α（示範值）</label>
+                <select id="alpha-select">
+                  <option value="0.00001">1.0 × 10⁻⁵ K⁻¹</option>
+                  <option value="0.00002" selected>2.0 × 10⁻⁵ K⁻¹</option>
+                  <option value="0.00004">4.0 × 10⁻⁵ K⁻¹</option>
+                </select>
+              </div>
+              <div class="control">
+                <label for="length-slider">Original length L₀</label>
+                <input id="length-slider" type="range" min="0.2" max="10" step="0.1" value="2">
+                <output id="length-output" for="length-slider">2.0 m</output>
+              </div>
+              <div class="control">
+                <label for="delta-t-slider">Temperature change ΔT</label>
+                <input id="delta-t-slider" type="range" min="0" max="200" step="1" value="50">
+                <output id="delta-t-output" for="delta-t-slider">50 K</output>
+              </div>
+            </div>
+            <div class="readout">
+              <div>
+                <div class="readout__label">Change in length</div>
+                <div class="readout__value" id="expansion-output" aria-live="polite">2.00 mm</div>
+                <div class="meter-track"><div class="meter-fill" id="expansion-meter"></div></div>
+              </div>
+              <div class="readout__formula" id="expansion-formula">ΔL = (2.0 × 10⁻⁵)(2.0)(50) m</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="energy">
+        <div class="section-head">
+          <div class="section-no">04</div>
+          <div>
+            <h2>Heat capacity：同一份 energy，會升幾多度？</h2>
+            <p>Mass 越大、specific heat 越大、ΔT 越大，所需 heat 越多。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <div class="formula">
+            Q = mcΔT<br>
+            Q = nCΔT　　C = Mc
+            <small>Q 係 heat gained 或 lost（J）；m 係 mass（kg）；c 係 specific heat（J kg⁻¹ K⁻¹）；ΔT 係 temperature change（K）；n 係 moles；C 係 molar heat capacity（J mol⁻¹ K⁻¹）。</small>
+          </div>
+          <p>Specific heat c 描述每 1 kg 材料升高 1 K 需要多少 energy。水的 c 約 4190 J/kg·K，比很多金屬大，所以同一 mass 的水升溫較慢。</p>
+          <table class="formula-table">
+            <thead>
+              <tr><th>Material</th><th>Specific heat c / J kg⁻¹ K⁻¹</th><th>用嚟理解</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Water</td><td>4190</td><td>升溫慢，適合做 heat reservoir</td></tr>
+              <tr><td>Aluminium</td><td>910</td><td>比水容易升溫</td></tr>
+              <tr><td>Iron</td><td>470</td><td>同樣 Q 下，ΔT 更大</td></tr>
+              <tr><td>Copper</td><td>390</td><td>比 iron 更容易升溫</td></tr>
+            </tbody>
+          </table>
+
+          <div class="bench" aria-labelledby="energy-title">
+            <div class="bench__head">
+              <div>
+                <h3 id="energy-title">Heat energy bench</h3>
+                <p>選 material、mass 和 ΔT。你看的是 Q，不是 temperature。想更了解 c 的影響，固定 mass 和 ΔT，再切換材料。</p>
+              </div>
+              <div class="bench__tag">INTERACTIVE 03</div>
+            </div>
+            <div class="control-grid">
+              <div class="control">
+                <label for="material-select">Material</label>
+                <select id="material-select">
+                  <option value="4190" selected>Water · 4190</option>
+                  <option value="910">Aluminium · 910</option>
+                  <option value="470">Iron · 470</option>
+                  <option value="390">Copper · 390</option>
+                </select>
+              </div>
+              <div class="control">
+                <label for="mass-slider">Mass m</label>
+                <input id="mass-slider" type="range" min="0.05" max="5" step="0.05" value="0.5">
+                <output id="mass-output" for="mass-slider">0.50 kg</output>
+              </div>
+              <div class="control">
+                <label for="temp-delta-slider">Temperature change ΔT</label>
+                <input id="temp-delta-slider" type="range" min="1" max="100" step="1" value="20">
+                <output id="temp-delta-output" for="temp-delta-slider">20 K</output>
+              </div>
+            </div>
+            <div class="readout">
+              <div>
+                <div class="readout__label">Heat required Q</div>
+                <div class="readout__value" id="energy-output" aria-live="polite">41.9 kJ</div>
+                <div class="meter-track"><div class="meter-fill" id="energy-meter"></div></div>
+              </div>
+              <div class="readout__formula" id="energy-formula">Q = (0.50)(4190)(20) J</div>
+            </div>
+          </div>
+
+          <div class="note">
+            <div class="note__title">Written answer 的符號</div>
+            <p>如果物件吸 heat，Q 取正；放 heat，Q 取負。混合題常用 <strong>total heat change = 0</strong>：一邊寫得正，另一邊寫得負，或者寫成「heat lost = heat gained」。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="phase">
+        <div class="section-head">
+          <div class="section-no">05</div>
+          <div>
+            <h2>Latent heat：溫度停住，energy 去咗改變 phase</h2>
+            <p>熔化與沸騰期間，Q 持續增加，temperature 可以恒定。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <div class="formula">
+            Q = ±mL
+            <small>m 係 mass（kg）；L 係 latent heat（J/kg）。吸熱用正號，放熱用負號。Fusion 係 solid ↔ liquid；vaporization 係 liquid ↔ gas。</small>
+          </div>
+          <p>水在 0°C 熔化，L<sub>f</sub> = 334 kJ/kg。水在 100°C 沸騰，L<sub>v</sub> = 2256 kJ/kg。同一 mass 下，汽化比熔化需要更多 energy。</p>
+
+          <div class="stage-tabs" role="tablist" aria-label="Heating curve stages">
+            <button role="tab" aria-selected="false" data-stage="0">Ice warms</button>
+            <button role="tab" aria-selected="true" data-stage="1">Melts</button>
+            <button role="tab" aria-selected="false" data-stage="2">Water warms</button>
+            <button role="tab" aria-selected="false" data-stage="3">Boils</button>
+            <button role="tab" aria-selected="false" data-stage="4">Steam warms</button>
+          </div>
+          <div class="stage-panel" id="stage-panel" aria-live="polite">
+            <h3 data-stage-title>Melting at 0°C</h3>
+            <p data-stage-text>Temperature 停留在 0°C。Heat 用嚟打破粒子之間的排列，令 solid 變成 liquid。</p>
+            <p data-stage-formula><span class="num">Q = m · 334 kJ/kg</span></p>
+          </div>
+
+          <figure class="figure" tabindex="0" aria-label="可左右捲動的圖表：heating curve">
+            <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjcxMS45Mzg3MTNwdCIgaGVpZ2h0PSIzNDMuNzMyODU5cHQiIHZpZXdCb3g9IjAgMCA3MTEuOTM4NzEzIDM0My43MzI4NTkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIj4KIDxtZXRhZGF0YT4KICA8cmRmOlJERiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOmNjPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyMiIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgIDxjYzpXb3JrPgogICAgPGRjOnR5cGUgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIvPgogICAgPGRjOmRhdGU+MjAyNi0xMi0wNFQyMjowNjoyNi40OTQ4MTc8L2RjOmRhdGU+CiAgICA8ZGM6Zm9ybWF0PmltYWdlL3N2Zyt4bWw8L2RjOmZvcm1hdD4KICAgIDxkYzpjcmVhdG9yPgogICAgIDxjYzpBZ2VudD4KICAgICAgPGRjOnRpdGxlPk1hdHBsb3RsaWIgdjMuMTEuMiwgaHR0cHM6Ly9tYXRwbG90bGliLm9yZy88L2RjOnRpdGxlPgogICAgIDwvY2M6QWdlbnQ+CiAgICA8L2RjOmNyZWF0b3I+CiAgIDwvY2M6V29yaz4KICA8L3JkZjpSREY+CiA8L21ldGFkYXRhPgogPGRlZnM+CiAgPHN0eWxlIHR5cGU9InRleHQvY3NzIj4qe3N0cm9rZS1saW5lam9pbjogcm91bmQ7IHN0cm9rZS1saW5lY2FwOiBidXR0fTwvc3R5bGU+CiA8L2RlZnM+CiA8ZyBpZD0iZmlndXJlXzEiPgogIDxnIGlkPSJwYXRjaF8xIj4KICAgPHBhdGggZD0iTSAwIDM0My43MzI4NTkgCkwgNzExLjkzODcxMyAzNDMuNzMyODU5IApMIDcxMS45Mzg3MTMgMCAKTCAwIDAgCnoKIiBzdHlsZT0iZmlsbDogI2VlZjFlZCIvPgogIDwvZz4KICA8ZyBpZD0iYXhlc18xIj4KICAgPGcgaWQ9InBhdGNoXzIiPgogICAgPHBhdGggZD0iTSA1NC45MTUxNTYgMzAxLjAzMiAKTCA2OTYuNjE1MTU2IDMwMS4wMzIgCkwgNjk2LjYxNTE1NiA3LjIgCkwgNTQuOTE1MTU2IDcuMiAKegoiIHN0eWxlPSJmaWxsOiAjZWVmMWVkIi8+CiAgIDwvZz4KICAgPGcgaWQ9IkZpbGxCZXR3ZWVuUG9seUNvbGxlY3Rpb25fMSI+CiAgICA8ZGVmcz4KICAgICA8cGF0aCBpZD0ibTA2MjYyMzNjNTYiIGQ9Ik0gNjAuOTI4ODM5IC00NC41NjA1NTYgCkwgNjAuOTI4ODM5IC01My44NTkwMzcgCkwgNjkuMzQ3OTk0IC05MS4wNTI5NjEgCkwgNjkuMzQ3OTk0IC05MS4wNTI5NjEgCkwgMTM2LjMwMDMyNCAtOTEuMDUyOTYxIApMIDEzNi4zMDAzMjQgLTkxLjA1Mjk2MSAKTCAyMjAuMjkxNDIxIC0yNzcuMDIyNTgxIApMIDIyMC4yOTE0MjEgLTI3Ny4wMjI1ODEgCkwgNjcyLjUyMDMzNiAtMjc3LjAyMjU4MSAKTCA2NzIuNTIwMzM2IC0yNzcuMDIyNTgxIApMIDY4MC41Nzg2NyAtMzE0LjIxNjUwNSAKTCA2ODAuNTc4NjcgLTQ0LjU2MDU1NiAKTCA2ODAuNTc4NjcgLTQ0LjU2MDU1NiAKTCA2NzIuNTIwMzM2IC00NC41NjA1NTYgCkwgNjcyLjUyMDMzNiAtNDQuNTYwNTU2IApMIDIyMC4yOTE0MjEgLTQ0LjU2MDU1NiAKTCAyMjAuMjkxNDIxIC00NC41NjA1NTYgCkwgMTM2LjMwMDMyNCAtNDQuNTYwNTU2IApMIDEzNi4zMDAzMjQgLTQ0LjU2MDU1NiAKTCA2OS4zNDc5OTQgLTQ0LjU2MDU1NiAKTCA2OS4zNDc5OTQgLTQ0LjU2MDU1NiAKTCA2MC45Mjg4MzkgLTQ0LjU2MDU1NiAKegoiIHN0eWxlPSJzdHJva2U6ICNjN2RjZTA7IHN0cm9rZS1vcGFjaXR5OiAwLjM4Ii8+CiAgICA8L2RlZnM+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtMDYyNjIzM2M1NiIgeD0iMCIgeT0iMzQzLjczMjg1OSIgc3R5bGU9ImZpbGw6ICNjN2RjZTA7IGZpbGwtb3BhY2l0eTogMC4zODsgc3Ryb2tlOiAjYzdkY2UwOyBzdHJva2Utb3BhY2l0eTogMC4zOCIvPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJtYXRwbG90bGliLmF4aXNfMSI+CiAgICA8ZyBpZD0ieHRpY2tfMSI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xIi8+CiAgICAgPGcgaWQ9InRleHRfMSI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjNjE3MzdhIiB4PSI2MC45Mjg4MzkiIHk9IjMxMi44ODk0MjIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDYwLjkyODgzOSAzMTIuODg5NDIyKSI+MDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfMiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8yIi8+CiAgICAgPGcgaWQ9InRleHRfMiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjNjE3MzdhIiB4PSIxNjEuMTU2ODc4IiB5PSIzMTIuODg5NDIyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxNjEuMTU2ODc4IDMxMi44ODk0MjIpIj41MDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inh0aWNrXzMiPgogICAgIDxnIGlkPSJsaW5lMmRfMyIvPgogICAgIDxnIGlkPSJ0ZXh0XzMiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzYxNzM3YSIgeD0iMjYxLjM4NDkxOCIgeT0iMzEyLjg4OTQyMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjYxLjM4NDkxOCAzMTIuODg5NDIyKSI+MTAwMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfNCI+CiAgICAgPGcgaWQ9ImxpbmUyZF80Ii8+CiAgICAgPGcgaWQ9InRleHRfNCI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjNjE3MzdhIiB4PSIzNjEuNjEyOTU3IiB5PSIzMTIuODg5NDIyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAzNjEuNjEyOTU3IDMxMi44ODk0MjIpIj4xNTAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja181Ij4KICAgICA8ZyBpZD0ibGluZTJkXzUiLz4KICAgICA8ZyBpZD0idGV4dF81Ij4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICM2MTczN2EiIHg9IjQ2MS44NDA5OTciIHk9IjMxMi44ODk0MjIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDQ2MS44NDA5OTcgMzEyLjg4OTQyMikiPjIwMDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inh0aWNrXzYiPgogICAgIDxnIGlkPSJsaW5lMmRfNiIvPgogICAgIDxnIGlkPSJ0ZXh0XzYiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzYxNzM3YSIgeD0iNTYyLjA2OTAzNiIgeT0iMzEyLjg4OTQyMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTYyLjA2OTAzNiAzMTIuODg5NDIyKSI+MjUwMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfNyI+CiAgICAgPGcgaWQ9ImxpbmUyZF83Ii8+CiAgICAgPGcgaWQ9InRleHRfNyI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjNjE3MzdhIiB4PSI2NjIuMjk3MDc2IiB5PSIzMTIuODg5NDIyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA2NjIuMjk3MDc2IDMxMi44ODk0MjIpIj4zMDAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ0ZXh0XzgiPgogICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMTczMTNhIiB4PSIzNzUuNzY1MTU2IiB5PSIzMzMuODkwMjgxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAzNzUuNzY1MTU2IDMzMy44OTAyODEpIj5oZWF0IHN1cHBsaWVkIFEgKGtKIHBlciBrZyk8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9Im1hdHBsb3RsaWIuYXhpc18yIj4KICAgIDxnIGlkPSJ5dGlja18xIj4KICAgICA8ZyBpZD0ibGluZTJkXzgiPgogICAgICA8cGF0aCBkPSJNIDU0LjkxNTE1NiAyODkuODczODIzIApMIDY5Ni42MTUxNTYgMjg5Ljg3MzgyMyAKIiBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utb3BhY2l0eTogMC40NTsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF85Ii8+CiAgICAgPGcgaWQ9InRleHRfOSI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kOyBmaWxsOiAjNjE3MzdhIiB4PSI1MS40MTUxNTYiIHk9IjI5NC4wNTI1MzQiIHRyYW5zZm9ybT0icm90YXRlKC0wIDUxLjQxNTE1NiAyOTQuMDUyNTM0KSI+4oiSMjA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzIiPgogICAgIDxnIGlkPSJsaW5lMmRfMTAiPgogICAgICA8cGF0aCBkPSJNIDU0LjkxNTE1NiAyNTIuNjc5ODk5IApMIDY5Ni42MTUxNTYgMjUyLjY3OTg5OSAKIiBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utb3BhY2l0eTogMC40NTsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMSIvPgogICAgIDxnIGlkPSJ0ZXh0XzEwIj4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBlbmQ7IGZpbGw6ICM2MTczN2EiIHg9IjUxLjQxNTE1NiIgeT0iMjU2Ljg1ODYxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA1MS40MTUxNTYgMjU2Ljg1ODYxKSI+MDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfMyI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMiI+CiAgICAgIDxwYXRoIGQ9Ik0gNTQuOTE1MTU2IDIxNS40ODU5NzUgCkwgNjk2LjYxNTE1NiAyMTUuNDg1OTc1IAoiIGNsaXAtcGF0aD0idXJsKCNwMDk1MGM4MzgyNSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNhZWJkYmI7IHN0cm9rZS1vcGFjaXR5OiAwLjQ1OyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzEzIi8+CiAgICAgPGcgaWQ9InRleHRfMTEiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZDsgZmlsbDogIzYxNzM3YSIgeD0iNTEuNDE1MTU2IiB5PSIyMTkuNjY0Njg2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA1MS40MTUxNTYgMjE5LjY2NDY4NikiPjIwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja180Ij4KICAgICA8ZyBpZD0ibGluZTJkXzE0Ij4KICAgICAgPHBhdGggZD0iTSA1NC45MTUxNTYgMTc4LjI5MjA1MSAKTCA2OTYuNjE1MTU2IDE3OC4yOTIwNTEgCiIgY2xpcC1wYXRoPSJ1cmwoI3AwOTUwYzgzODI1KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2FlYmRiYjsgc3Ryb2tlLW9wYWNpdHk6IDAuNDU7IHN0cm9rZS13aWR0aDogMC43OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMTUiLz4KICAgICA8ZyBpZD0idGV4dF8xMiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kOyBmaWxsOiAjNjE3MzdhIiB4PSI1MS40MTUxNTYiIHk9IjE4Mi40NzA3NjIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDUxLjQxNTE1NiAxODIuNDcwNzYyKSI+NDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzUiPgogICAgIDxnIGlkPSJsaW5lMmRfMTYiPgogICAgICA8cGF0aCBkPSJNIDU0LjkxNTE1NiAxNDEuMDk4MTI3IApMIDY5Ni42MTUxNTYgMTQxLjA5ODEyNyAKIiBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYWViZGJiOyBzdHJva2Utb3BhY2l0eTogMC40NTsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xNyIvPgogICAgIDxnIGlkPSJ0ZXh0XzEzIj4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBlbmQ7IGZpbGw6ICM2MTczN2EiIHg9IjUxLjQxNTE1NiIgeT0iMTQ1LjI3NjgzOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTEuNDE1MTU2IDE0NS4yNzY4MzgpIj42MDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfNiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xOCI+CiAgICAgIDxwYXRoIGQ9Ik0gNTQuOTE1MTU2IDEwMy45MDQyMDMgCkwgNjk2LjYxNTE1NiAxMDMuOTA0MjAzIAoiIGNsaXAtcGF0aD0idXJsKCNwMDk1MGM4MzgyNSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNhZWJkYmI7IHN0cm9rZS1vcGFjaXR5OiAwLjQ1OyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzE5Ii8+CiAgICAgPGcgaWQ9InRleHRfMTQiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZDsgZmlsbDogIzYxNzM3YSIgeD0iNTEuNDE1MTU2IiB5PSIxMDguMDgyOTEzIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA1MS40MTUxNTYgMTA4LjA4MjkxMykiPjgwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja183Ij4KICAgICA8ZyBpZD0ibGluZTJkXzIwIj4KICAgICAgPHBhdGggZD0iTSA1NC45MTUxNTYgNjYuNzEwMjc4IApMIDY5Ni42MTUxNTYgNjYuNzEwMjc4IAoiIGNsaXAtcGF0aD0idXJsKCNwMDk1MGM4MzgyNSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNhZWJkYmI7IHN0cm9rZS1vcGFjaXR5OiAwLjQ1OyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzIxIi8+CiAgICAgPGcgaWQ9InRleHRfMTUiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZDsgZmlsbDogIzYxNzM3YSIgeD0iNTEuNDE1MTU2IiB5PSI3MC44ODg5ODkiIHRyYW5zZm9ybT0icm90YXRlKC0wIDUxLjQxNTE1NiA3MC44ODg5ODkpIj4xMDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzgiPgogICAgIDxnIGlkPSJsaW5lMmRfMjIiPgogICAgICA8cGF0aCBkPSJNIDU0LjkxNTE1NiAyOS41MTYzNTQgCkwgNjk2LjYxNTE1NiAyOS41MTYzNTQgCiIgY2xpcC1wYXRoPSJ1cmwoI3AwOTUwYzgzODI1KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2FlYmRiYjsgc3Ryb2tlLW9wYWNpdHk6IDAuNDU7IHN0cm9rZS13aWR0aDogMC43OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMjMiLz4KICAgICA8ZyBpZD0idGV4dF8xNiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kOyBmaWxsOiAjNjE3MzdhIiB4PSI1MS40MTUxNTYiIHk9IjMzLjY5NTA2NSIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTEuNDE1MTU2IDMzLjY5NTA2NSkiPjEyMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0idGV4dF8xNyI+CiAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNzMxM2EiIHg9IjE1LjU1NzQyMiIgeT0iMTU0LjExNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDE1LjU1NzQyMiAxNTQuMTE2KSI+dGVtcGVyYXR1cmUgKMKwQyk8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9ImxpbmUyZF8yNCI+CiAgICA8cGF0aCBkPSJNIDYwLjkyODgzOSAyODkuODczODIzIApMIDY5LjM0Nzk5NCAyNTIuNjc5ODk5IApMIDY5LjM0Nzk5NCAyNTIuNjc5ODk5IApMIDEzNi4zMDAzMjQgMjUyLjY3OTg5OSAKTCAxMzYuMzAwMzI0IDI1Mi42Nzk4OTkgCkwgMjIwLjI5MTQyMSA2Ni43MTAyNzggCkwgMjIwLjI5MTQyMSA2Ni43MTAyNzggCkwgNjcyLjUyMDMzNiA2Ni43MTAyNzggCkwgNjcyLjUyMDMzNiA2Ni43MTAyNzggCkwgNjgwLjU3ODY3IDI5LjUxNjM1NCAKIiBjbGlwLXBhdGg9InVybCgjcDA5NTBjODM4MjUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDIuNTsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzMiPgogICAgPHBhdGggZD0iTSA1NC45MTUxNTYgMzAxLjAzMiAKTCA1NC45MTUxNTYgNy4yIAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNhZWJkYmI7IHN0cm9rZS13aWR0aDogMC44OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzQiPgogICAgPHBhdGggZD0iTSA1NC45MTUxNTYgMzAxLjAzMiAKTCA2OTYuNjE1MTU2IDMwMS4wMzIgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2FlYmRiYjsgc3Ryb2tlLXdpZHRoOiAwLjg7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfNSI+CiAgICA8cGF0aCBkPSJNIDEwMi40MjEwODQgMTk0LjAzMjggClEgODQuMjE0OTUgMjMxLjc1MzE2MiA2Ni4wMDg4MTUgMjY5LjQ3MzUyNSAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNGY3YjgzOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xOCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IHN0YXJ0OyBmaWxsOiAjNGY3YjgzIiB4PSI3OC45Njk4ODYiIHk9IjE4Ny41OTA1MzIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDc4Ljk2OTg4NiAxODcuNTkwNTMyKSI+aWNlIHdhcm1zPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF82Ij4KICAgIDxwYXRoIGQ9Ik0gMTE4LjY4MDU3NyAyNjAuNjAwNzI5IApRIDExMS42NDg1NSAyNTcuMDg3OTg3IDEwNC42MTY1MjMgMjUzLjU3NTI0NiAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xOSI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2JmNGIyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA3LjQzNDY0OSAyNzIuOTUyMjgyKSI+bWVsdGluZyBwbGF0ZWF1PC90ZXh0PgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICNiZjRiMmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNy40MzQ2NDkgMjg2LjE1NDQzKSI+MCDCsEM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzciPgogICAgPHBhdGggZD0iTSAyMDUuMjg1NDEgMTUyLjU1OTA3MSAKUSAxOTIuNzgzOTcgMTU0LjE0MTYzNyAxODAuMjgyNTI5IDE1NS43MjQyMDQgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMjAiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydDsgZmlsbDogIzRmN2I4MyIgeD0iMjA5LjI2NjMzNyIgeT0iMTUwLjM5NjYwOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjA5LjI2NjMzNyAxNTAuMzk2NjA4KSI+d2F0ZXIgd2FybXM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzgiPgogICAgPHBhdGggZD0iTSA0MDAuMzk1NzQ4IDM5Ljk4MzA1MiAKUSA0MjIuNTM3MjgxIDUyLjg0NTA0IDQ0NC42Nzg4MTQgNjUuNzA3MDI5IAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNiZjRiMmQ7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzIxIj4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjYmY0YjJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzEuNTQ0NTQ1IDIwLjAzMzU5OCkiPmJvaWxpbmcgcGxhdGVhdTwvdGV4dD4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDExcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjYmY0YjJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzEuNTQ0NTQ1IDMzLjIzNTc0NykiPjEwMCDCsEM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzkiPgogICAgPHBhdGggZD0iTSA2NjguNzMwMDIxIDExMy44NzM5NjcgClEgNjcyLjUyMTYzOSA4MS45ODcwMzUgNjc2LjMxMzI1NyA1MC4xMDAxMDQgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMjIiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTFweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydDsgZmlsbDogIzRmN2I4MyIgeD0iNjMwLjQ2NDY1IiB5PSIxMjYuMjIwNTU3IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA2MzAuNDY0NjUgMTI2LjIyMDU1NykiPnN0ZWFtIHdhcm1zPC90ZXh0PgogICA8L2c+CiAgPC9nPgogPC9nPgogPGRlZnM+CiAgPGNsaXBQYXRoIGlkPSJwMDk1MGM4MzgyNSI+CiAgIDxyZWN0IHg9IjU0LjkxNTE1NiIgeT0iNy4yIiB3aWR0aD0iNjQxLjciIGhlaWdodD0iMjkzLjgzMiIvPgogIDwvY2xpcFBhdGg+CiA8L2RlZnM+Cjwvc3ZnPgo=" alt="Matplotlib heating curve，顯示兩個 plateau：0°C 熔化與 100°C 汽化；plateau 上加熱但溫度不變。">
+          </figure>
+
+          <h3>Lecture 的 t/2 題</h3>
+          <p>由 0°C 的冰，加熱到 100°C 的 steam，總 heat 以固定 rate 加入，需時 t。到了 t/2，氣化已經開始但未完成，所以系統係 100°C 的水與 steam 混合物。</p>
+          <div class="formula">
+            Q<sub>total</sub> = 334 + 4.190 × 100 + 2256 = 3009 kJ/kg
+            <small>總 heat 的一半是 1504.5 kJ/kg。熔化用 334 kJ/kg，水升溫用 419 kJ/kg，其後仍處於汽化平台。</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="transfer">
+        <div class="section-head">
+          <div class="section-no">06</div>
+          <div>
+            <h2>Heat transfer：conduction、convection、radiation</h2>
+            <p>三種 mechanism 傳 energy 的方式不同。MC 經常考「主要原因」。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <div class="concept-grid">
+            <article>
+              <h3>Conduction</h3>
+              <p><strong>靠物質接觸</strong>，能量經粒子傳遞。金屬通常導熱快。</p>
+            </article>
+            <article>
+              <h3>Convection</h3>
+              <p><strong>流體整體移動</strong>，暖流體上升，冷流體下沉。</p>
+            </article>
+            <article>
+              <h3>Radiation</h3>
+              <p><strong>電磁波</strong>傳 energy，不需要 medium。任何 T &gt; 0 K 的物件都輻射。</p>
+            </article>
+          </div>
+
+          <h3>Conduction</h3>
+          <p>Uniform slab、steady state 下，heat current H 係單位時間流過的 energy。</p>
+          <div class="formula">
+            H = Q / t = kA(T<sub>H</sub> − T<sub>C</sub>) / L
+            <small>H 單位 W = J/s；k 係 thermal conductivity（W m⁻¹ K⁻¹）；A 係 cross-sectional area（m²）；L 係 heat 行經的 thickness（m）。</small>
+          </div>
+          <figure class="figure" tabindex="0" aria-label="可左右捲動的圖表：conduction">
+            <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjYxNy4wNHB0IiBoZWlnaHQ9IjI4MC41MTJwdCIgdmlld0JveD0iMCAwIDYxNy4wNCAyODAuNTEyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIDxkYzpkYXRlPjIwMjYtMTItMDRUMjI6MDY6MjYuNTcxOTcyPC9kYzpkYXRlPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCAyODAuNTEyIApMIDYxNy4wNCAyODAuNTEyIApMIDYxNy4wNCAwIApMIDAgMCAKegoiIHN0eWxlPSJmaWxsOiAjZWVmMWVkIi8+CiAgPC9nPgogIDxnIGlkPSJheGVzXzEiPgogICA8ZyBpZD0icGF0Y2hfMiI+CiAgICA8cGF0aCBkPSJNIDE1Ny44NiAxODIuMDczNiAKTCA0NTkuMTggMTgyLjA3MzYgCkwgNDU5LjE4IDkwLjgzNTIgCkwgMTU3Ljg2IDkwLjgzNTIgCnoKIiBjbGlwLXBhdGg9InVybCgjcDYwOWU3Mjg5YjkpIiBzdHlsZT0iZmlsbDogIzRmN2I4Mzsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuNTsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8zIj4KICAgIDxwYXRoIGQ9Ik0gMTU3Ljg2IDE4Mi4wNzM2IApMIDIxOC4xMjQgMTgyLjA3MzYgCkwgMjE4LjEyNCA5MC44MzUyIApMIDE1Ny44NiA5MC44MzUyIAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A2MDllNzI4OWI5KSIgc3R5bGU9ImZpbGw6ICNiZjRiMmQ7IG9wYWNpdHk6IDAuMjgiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xIj4KICAgIDwhLS0gJFRfSCQgLS0+CiAgICA8ZyBzdHlsZT0iZmlsbDogI2JmNGIyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODYuOTIyIDE0Mi4xNjkyNDQpIj4KICAgICA8dGV4dD4KICAgICAgPHRzcGFuIHg9IjAiIHk9Ii0wLjk2ODc1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAyMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogI2JmNGIyZCI+VDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxMy40Mzg0NzciIHk9IjIuMzMxMjM5IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxNS40cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjYmY0YjJkIj5IPC90c3Bhbj4KICAgICA8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMiI+CiAgICA8IS0tICRUX0MkIC0tPgogICAgPGcgc3R5bGU9ImZpbGw6ICM0ZjdiODMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwNC4zNzggMTQyLjE2OTI0NCkiPgogICAgIDx0ZXh0PgogICAgICA8dHNwYW4geD0iMCIgeT0iLTAuOTY4NzUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDIycHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjNGY3YjgzIj5UPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjEzLjQzODQ3NyIgeT0iMi4zMzEyMzkiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDE1LjRweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM0ZjdiODMiPkM8L3RzcGFuPgogICAgIDwvdGV4dD4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8zIj4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDEzcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjZmZmZmZmIiB4PSIzMDguNTIiIHk9IjE2NS42ODI3NDEiIHRyYW5zZm9ybT0icm90YXRlKC0wIDMwOC41MiAxNjUuNjgyNzQxKSI+bWF0ZXJpYWw8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzQiPgogICAgPHBhdGggZD0iTSAyNDUuMjMwMzU1IDEzNi40NTQ0IApRIDMwOC41MTk1NjYgMTM2LjQ1NDQgMzY4LjQ1NDY3NSAxMzYuNDU0NCAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2Utd2lkdGg6IDM7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICAgPHBhdGggZD0iTSAzNjQuMDU0Njc1IDEzNC4yNTQ0IApMIDM2OC40NTQ2NzUgMTM2LjQ1NDQgCkwgMzY0LjA1NDY3NSAxMzguNjU0NCAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2Utd2lkdGg6IDM7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzQiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNiZjRiMmQiIHg9IjMwOC41MiIgeT0iMTA3Ljk0MjQiIHRyYW5zZm9ybT0icm90YXRlKC0wIDMwOC41MiAxMDcuOTQyNCkiPmhlYXQgY3VycmVudCBIPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF81Ij4KICAgIDxwYXRoIGQ9Ik0gNDU1LjgzODMyNiAxOTUuMzc5MiAKUSAzMDguNTE3OTMgMTk1LjM3OTIgMTYxLjE5NzUzNCAxOTUuMzc5MiAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuMjsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDQ1MS40MzgzMjYgMTkzLjE3OTIgCkwgNDU1LjgzODMyNiAxOTUuMzc5MiAKTCA0NTEuNDM4MzI2IDE5Ny41NzkyIAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxNzMxM2E7IHN0cm9rZS13aWR0aDogMS4yOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0gMTY1LjU5NzUzNCAxOTcuNTc5MiAKTCAxNjEuMTk3NTM0IDE5NS4zNzkyIApMIDE2NS41OTc1MzQgMTkzLjE3OTIgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzE3MzEzYTsgc3Ryb2tlLXdpZHRoOiAxLjI7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzUiPgogICAgPCEtLSAkTCQgLS0+CiAgICA8ZyBzdHlsZT0iZmlsbDogIzE3MzEzYSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzA0LjMyIDIxOC4xODg4KSI+CiAgICAgPHRleHQ+CiAgICAgIDx0c3BhbiB4PSIwIiB5PSItMC4wNjI1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxNXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+TDwvdHNwYW4+CiAgICAgPC90ZXh0PgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF82Ij4KICAgIDxwYXRoIGQ9Ik0gNTIxLjk1NSA5NC4xNzg4MDYgClEgNTIxLjk1NSAxMzYuNDU0NTc3IDUyMS45NTUgMTc4LjczMDM0OSAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuMjsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDUxOS43NTUgOTguNTc4ODA2IApMIDUyMS45NTUgOTQuMTc4ODA2IApMIDUyNC4xNTUgOTguNTc4ODA2IAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxNzMxM2E7IHN0cm9rZS13aWR0aDogMS4yOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0gNTI0LjE1NSAxNzQuMzMwMzQ5IApMIDUyMS45NTUgMTc4LjczMDM0OSAKTCA1MTkuNzU1IDE3NC4zMzAzNDkgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzE3MzEzYTsgc3Ryb2tlLXdpZHRoOiAxLjI7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzYiPgogICAgPCEtLSBhcmVhICRBJCAtLT4KICAgIDxnIHN0eWxlPSJmaWxsOiAjMTczMTNhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzcuMDIxIDEzOS41NzE1ODcpIj4KICAgICA8dGV4dD4KICAgICAgPHRzcGFuIHg9IjAiIHk9Ii0wLjI1IiBzdHlsZT0iZm9udC1zaXplOiAxMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+YTwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI3LjM1MzUxNiIgeT0iLTAuMjUiIHN0eWxlPSJmb250LXNpemU6IDEycHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5yPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjEyLjI4NzEwOSIgeT0iLTAuMjUiIHN0eWxlPSJmb250LXNpemU6IDEycHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5lPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjE5LjY2OTkyMiIgeT0iLTAuMjUiIHN0eWxlPSJmb250LXNpemU6IDEycHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5hPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjI3LjAyMzQzOCIgeT0iLTAuMjUiIHN0eWxlPSJmb250LXNpemU6IDEycHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj7CoDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIzMC44Mzc4OTEiIHk9Ii0wLjI1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+QTwvdHNwYW4+CiAgICAgPC90ZXh0PgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzciPgogICAgPCEtLSAkSCA9IFxkZnJhY3trQShUX0gtVF9DKX17TH0kIC0tPgogICAgPGcgc3R5bGU9ImZpbGw6ICMxNzMxM2EiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzOS40OSA1OC41MjE2KSI+CiAgICAgPHRleHQ+CiAgICAgIDx0c3BhbiB4PSIwIiB5PSItMC44ODIwOSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMThweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPkg8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzYuNzU1ODU5IiB5PSItMTQuMzI4MTI1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxOHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+azwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI0Ny4xNzk2ODgiIHk9Ii0xNC4zMjgxMjUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDE4cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5BPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjY2LjUxNTYyNSIgeT0iLTE0LjMyODEyNSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMThweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPlQ8L3RzcGFuPgogICAgICA8dHNwYW4geD0iODEuNzU1ODU5IiB5PSIxMi43MjU5MjgiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDE4cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5MPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjEwOS41NzMyNDIiIHk9Ii0xNC4zMjgxMjUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDE4cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5UPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjE3LjA0MTk5MiIgeT0iLTAuODgyMDkiIHN0eWxlPSJmb250LXNpemU6IDE4cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj49PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjU5LjQ5MzE2NCIgeT0iLTE0LjMyODEyNSIgc3R5bGU9ImZvbnQtc2l6ZTogMThweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPig8L3RzcGFuPgogICAgICA8dHNwYW4geD0iOTAuOTg0Mzc1IiB5PSItMTQuMzI4MTI1IiBzdHlsZT0iZm9udC1zaXplOiAxOHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+4oiSPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjEyOS44NTgzOTgiIHk9Ii0xNC4zMjgxMjUiIHN0eWxlPSJmb250LXNpemU6IDE4cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj4pPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9Ijc3LjUxMDc0MiIgeT0iLTExLjYyODEzNCIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMTIuNnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+SDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxMjAuNTY4MzU5IiB5PSItMTEuNjI4MTM0IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxMi42cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5DPC90c3Bhbj4KICAgICA8L3RleHQ+CiAgICAgPHJlY3QgeD0iMzYuNzU1ODU5IiB5PSItNS44MTk1OSIgd2lkdGg9IjEwMC4xMjUiIGhlaWdodD0iMS4xMjUiLz4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF84Ij4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwLjVweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICM2MTczN2EiIHg9IjMwOC41MiIgeT0iMjUyLjQwMzIiIHRyYW5zZm9ybT0icm90YXRlKC0wIDMwOC41MiAyNTIuNDAzMikiPlRoaWNrZXIgd2FsbDogc21hbGxlciBILiBMYXJnZXIgYXJlYSBvciDOlFQ6IGxhcmdlciBILjwvdGV4dD4KICAgPC9nPgogIDwvZz4KIDwvZz4KIDxkZWZzPgogIDxjbGlwUGF0aCBpZD0icDYwOWU3Mjg5YjkiPgogICA8cmVjdCB4PSI3LjIiIHk9IjcuMiIgd2lkdGg9IjYwMi42NCIgaGVpZ2h0PSIyNjYuMTEyIi8+CiAgPC9jbGlwUGF0aD4KIDwvZGVmcz4KPC9zdmc+Cg==" alt="Matplotlib conduction 圖：熱端 T_H、冷端 T_C、面積 A、厚度 L，heat current H 由高溫流向低溫。">
+          </figure>
+          <div class="trap-grid">
+            <article>
+              <h3>L 越厚</h3>
+              <p>在 same temperature difference 下，L 越大，H 越小。分母變大。</p>
+            </article>
+            <article>
+              <h3>A 越大</h3>
+              <p>Contact area 越大，H 越大。散熱片就係增加 A。</p>
+            </article>
+            <article>
+              <h3>ΔT 越大</h3>
+              <p>H 越大。但唔好把 L 同物體 edge length 搞混。</p>
+            </article>
+          </div>
+          <div class="note">
+            <div class="note__title">Same temperature, different feeling</div>
+            <p>Room 入面 copper、steel、concrete 都同一溫度。Copper 導熱最快，所以手掌的 heat 最快被帶走，摸落最凍。唔係 copper 的 temperature 最低。</p>
+          </div>
+
+          <h3>Convection</h3>
+          <p>Convection 靠 fluid 移動，將 energy 由一區帶到另一區。煲水時的 circulation、熱空氣上升、風吹走體熱，都涉及 bulk fluid motion。</p>
+          <figure class="figure" tabindex="0" aria-label="可左右捲動的圖表：convection">
+            <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjQ4My4xMnB0IiBoZWlnaHQ9IjI4MC41MTJwdCIgdmlld0JveD0iMCAwIDQ4My4xMiAyODAuNTEyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIDxkYzpkYXRlPjIwMjYtMTItMDRUMjI6MDY6MjYuNjE3OTY4PC9kYzpkYXRlPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCAyODAuNTEyIApMIDQ4My4xMiAyODAuNTEyIApMIDQ4My4xMiAwIApMIDAgMCAKegoiIHN0eWxlPSJmaWxsOiAjZWVmMWVkIi8+CiAgPC9nPgogIDxnIGlkPSJheGVzXzEiPgogICA8ZyBpZD0icGF0Y2hfMiI+CiAgICA8cGF0aCBkPSJNIDY5LjY5NiAyNTAuNTAyNCAKTCA0MTMuNDI0IDI1MC41MDI0IApRIDQxOC42MzIgMjUwLjUwMjQgNDE4LjYzMiAyNDYuNzAwOCAKTCA0MTguNjMyIDcxLjgyNzIgClEgNDE4LjYzMiA2OC4wMjU2IDQxMy40MjQgNjguMDI1NiAKTCA2OS42OTYgNjguMDI1NiAKUSA2NC40ODggNjguMDI1NiA2NC40ODggNzEuODI3MiAKTCA2NC40ODggMjQ2LjcwMDggClEgNjQuNDg4IDI1MC41MDI0IDY5LjY5NiAyNTAuNTAyNCAKegoiIGNsaXAtcGF0aD0idXJsKCNwNDA1YWY0NGVlYykiIHN0eWxlPSJmaWxsOiAjZDllNGU1OyBzdHJva2U6ICMxNzMxM2E7IHN0cm9rZS13aWR0aDogMS41OyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzMiPgogICAgPHBhdGggZD0iTSA5NS43MzYgMjM3LjE5NjggCkwgMzg3LjM4NCAyMzcuMTk2OCAKTCAzODcuMzg0IDE2NC45NjY0IApMIDk1LjczNiAxNjQuOTY2NCAKegoiIGNsaXAtcGF0aD0idXJsKCNwNDA1YWY0NGVlYykiIHN0eWxlPSJmaWxsOiAjNGY3YjgzOyBvcGFjaXR5OiAwLjciLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfNCI+CiAgICA8cGF0aCBkPSJNIDEzNy40IDI2MC4wMDY0IApMIDM0NS43MiAyNjAuMDA2NCAKTCAzNDUuNzIgMjQ1LjU2MDMyIApMIDEzNy40IDI0NS41NjAzMiAKegoiIGNsaXAtcGF0aD0idXJsKCNwNDA1YWY0NGVlYykiIHN0eWxlPSJmaWxsOiAjYmY0YjJkIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzUiPgogICAgPHBhdGggZD0iTSAxMTYuNTY4IDIxNC4zODcyIApRIDExNi41NjggMTcxLjYxOTIgMTE2LjU2OCAxMzEuMzEwODc1IAoiIGNsaXAtcGF0aD0idXJsKCNwNDA1YWY0NGVlYykiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNiZjRiMmQ7IHN0cm9rZS13aWR0aDogMi4yOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0gMTEzLjc2OCAxMzYuOTEwODc1IApMIDExNi41NjggMTMxLjMxMDg3NSAKTCAxMTkuMzY4IDEzNi45MTA4NzUgCnoKIiBjbGlwLXBhdGg9InVybCgjcDQwNWFmNDRlZWMpIiBzdHlsZT0iZmlsbDogI2JmNGIyZDsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2Utd2lkdGg6IDIuMjsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzYiPgogICAgPHBhdGggZD0iTSAxMTYuNTY4IDEyOC44NTEyIApRIDE3MS4yNTIgMTI4Ljg1MTIgMjIzLjQ3NjMyNSAxMjguODUxMiAKIiBjbGlwLXBhdGg9InVybCgjcDQwNWFmNDRlZWMpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2Utd2lkdGg6IDIuMjsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDIxNy44NzYzMjUgMTI2LjA1MTIgCkwgMjIzLjQ3NjMyNSAxMjguODUxMiAKTCAyMTcuODc2MzI1IDEzMS42NTEyIAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A0MDVhZjQ0ZWVjKSIgc3R5bGU9ImZpbGw6ICNiZjRiMmQ7IHN0cm9rZTogI2JmNGIyZDsgc3Ryb2tlLXdpZHRoOiAyLjI7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF83Ij4KICAgIDxwYXRoIGQ9Ik0gMzYxLjM0NCAxMjUuMDQ5NiAKUSAzNjEuMzQ0IDE2Ni44NjcyIDM2MS4zNDQgMjA2LjIyNTEyNSAKIiBjbGlwLXBhdGg9InVybCgjcDQwNWFmNDRlZWMpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNGY3YjgzOyBzdHJva2Utd2lkdGg6IDIuMjsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDM2NC4xNDQgMjAwLjYyNTEyNSAKTCAzNjEuMzQ0IDIwNi4yMjUxMjUgCkwgMzU4LjU0NCAyMDAuNjI1MTI1IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A0MDVhZjQ0ZWVjKSIgc3R5bGU9ImZpbGw6ICM0ZjdiODM7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLXdpZHRoOiAyLjI7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF84Ij4KICAgIDxwYXRoIGQ9Ik0gMjYyLjM5MiAxMjguODUxMiAKUSAzMTEuODY4IDEyOC44NTEyIDM1OC44ODQzMjUgMTI4Ljg1MTIgCiIgY2xpcC1wYXRoPSJ1cmwoI3A0MDVhZjQ0ZWVjKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLXdpZHRoOiAyLjI7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICAgPHBhdGggZD0iTSAzNTMuMjg0MzI1IDEyNi4wNTEyIApMIDM1OC44ODQzMjUgMTI4Ljg1MTIgCkwgMzUzLjI4NDMyNSAxMzEuNjUxMiAKegoiIGNsaXAtcGF0aD0idXJsKCNwNDA1YWY0NGVlYykiIHN0eWxlPSJmaWxsOiAjNGY3YjgzOyBzdHJva2U6ICM0ZjdiODM7IHN0cm9rZS13aWR0aDogMi4yOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0ibGluZTJkXzEiPgogICAgPHBhdGggZD0iTSAxNDcuODE2IDI0NS41NjAzMiAKTCAxNzkuMDY0IDI0NS41NjAzMiAKIiBjbGlwLXBhdGg9InVybCgjcDQwNWFmNDRlZWMpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZDlhYzQ2OyBzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0ibGluZTJkXzIiPgogICAgPHBhdGggZD0iTSAxOTkuODk2IDI0NS41NjAzMiAKTCAyMzEuMTQ0IDI0NS41NjAzMiAKIiBjbGlwLXBhdGg9InVybCgjcDQwNWFmNDRlZWMpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZDlhYzQ2OyBzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0ibGluZTJkXzMiPgogICAgPHBhdGggZD0iTSAyNTEuOTc2IDI0NS41NjAzMiAKTCAyODMuMjI0IDI0NS41NjAzMiAKIiBjbGlwLXBhdGg9InVybCgjcDQwNWFmNDRlZWMpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZDlhYzQ2OyBzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0ibGluZTJkXzQiPgogICAgPHBhdGggZD0iTSAzMDQuMDU2IDI0NS41NjAzMiAKTCAzMzUuMzA0IDI0NS41NjAzMiAKIiBjbGlwLXBhdGg9InVybCgjcDQwNWFmNDRlZWMpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZDlhYzQ2OyBzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xIj4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogc3RhcnQ7IGZpbGw6ICNiZjRiMmQiIHg9IjExMS4zNiIgeT0iMTExLjc0NCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTExLjM2IDExMS43NDQpIj53YXJtIGZsdWlkIHJpc2VzPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzIiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTBweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM0ZjdiODMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwMC40MDQgMTc0Ljg2ODY4KSI+Y29vbCBmbHVpZDwvdGV4dD4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjNGY3YjgzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MDAuNDA0IDE4Ni44NzE0MTQpIj5zaW5rczwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8zIj4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDE1cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMTczMTNhIiB4PSIyNTEuOTc2IiB5PSI0MS40MTQ0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAyNTEuOTc2IDQxLjQxNDQpIj5DT05WRUNUSU9OPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzQiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTAuNXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzYxNzM3YSIgeD0iMjUxLjk3NiIgeT0iNjYuMTI0OCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjUxLjk3NiA2Ni4xMjQ4KSI+YnVsayBtb3Rpb24gb2YgYSBmbHVpZCBjYXJyaWVzIGVuZXJneTwvdGV4dD4KICAgPC9nPgogIDwvZz4KIDwvZz4KIDxkZWZzPgogIDxjbGlwUGF0aCBpZD0icDQwNWFmNDRlZWMiPgogICA8cmVjdCB4PSI3LjIiIHk9IjcuMiIgd2lkdGg9IjQ2OC43MiIgaGVpZ2h0PSIyNjYuMTEyIi8+CiAgPC9jbGlwUGF0aD4KIDwvZGVmcz4KPC9zdmc+Cg==" alt="Matplotlib convection 圖：煲內暖流體上升、冷流體下沉，形成 circulation。">
+          </figure>
+
+          <h3>Radiation</h3>
+          <p>任何物件只要 absolute temperature T &gt; 0 K，都會發射 thermal radiation。Radiation 可在真空傳播，例如 Sun 到 Earth。</p>
+          <div class="formula">
+            H<sub>net</sub> = A e σ (T⁴ − T<sub>s</sub>⁴)<br>
+            σ = 5.6704 × 10⁻⁸ W m⁻² K⁻⁴
+            <small>A 係 surface area（m²）；e 係 emissivity，0 ≤ e ≤ 1；T 與 T<sub>s</sub> 必須用 Kelvin。T &gt; T<sub>s</sub> 時 net emission；T &lt; T<sub>s</sub> 時 net absorption。</small>
+          </div>
+          <figure class="figure" tabindex="0" aria-label="可左右捲動的圖表：radiation">
+            <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjU4My41NnB0IiBoZWlnaHQ9IjI4MC41MTJwdCIgdmlld0JveD0iMCAwIDU4My41NiAyODAuNTEyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIDxkYzpkYXRlPjIwMjYtMTItMDRUMjI6MDY6MjYuNjQ2MDc1PC9kYzpkYXRlPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCAyODAuNTEyIApMIDU4My41NiAyODAuNTEyIApMIDU4My41NiAwIApMIDAgMCAKegoiIHN0eWxlPSJmaWxsOiAjZWVmMWVkIi8+CiAgPC9nPgogIDxnIGlkPSJheGVzXzEiPgogICA8ZyBpZD0icGF0Y2hfMiI+CiAgICA8cGF0aCBkPSJNIDI5MS43OCAxODcuNzc2IApDIDMwNi4yNDUzNyAxODcuNzc2IDMyMC4xMjAyMjQgMTgzLjE2OTU1NCAzMzAuMzQ4Nzg2IDE3NC45NzExNzcgCkMgMzQwLjU3NzM0NyAxNjYuNzcyODAxIDM0Ni4zMjQ1IDE1NS42NTE4NTUgMzQ2LjMyNDUgMTQ0LjA1NzYgCkMgMzQ2LjMyNDUgMTMyLjQ2MzM0NSAzNDAuNTc3MzQ3IDEyMS4zNDIzOTkgMzMwLjM0ODc4NiAxMTMuMTQ0MDIzIApDIDMyMC4xMjAyMjQgMTA0Ljk0NTY0NiAzMDYuMjQ1MzcgMTAwLjMzOTIgMjkxLjc4IDEwMC4zMzkyIApDIDI3Ny4zMTQ2MyAxMDAuMzM5MiAyNjMuNDM5Nzc2IDEwNC45NDU2NDYgMjUzLjIxMTIxNCAxMTMuMTQ0MDIzIApDIDI0Mi45ODI2NTMgMTIxLjM0MjM5OSAyMzcuMjM1NSAxMzIuNDYzMzQ1IDIzNy4yMzU1IDE0NC4wNTc2IApDIDIzNy4yMzU1IDE1NS42NTE4NTUgMjQyLjk4MjY1MyAxNjYuNzcyODAxIDI1My4yMTEyMTQgMTc0Ljk3MTE3NyAKQyAyNjMuNDM5Nzc2IDE4My4xNjk1NTQgMjc3LjMxNDYzIDE4Ny43NzYgMjkxLjc4IDE4Ny43NzYgCnoKIiBjbGlwLXBhdGg9InVybCgjcDBjZmVmZjZlZjApIiBzdHlsZT0iZmlsbDogI2JmNGIyZDsgc3Ryb2tlOiAjMTczMTNhOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8zIj4KICAgIDxwYXRoIGQ9Ik0gMzU0LjE3NzQ2OSAxMjUuODU0NDY3IApRIDM3OS44MDUwMDEgMTE4LjM3ODE4IDQwMy45Mjk5MjEgMTExLjM0MDI0OSAKIiBjbGlwLXBhdGg9InVybCgjcDBjZmVmZjZlZjApIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDM5OS45Njk4OCAxMTAuNjIwNDc1IApMIDQwMy45Mjk5MjEgMTExLjM0MDI0OSAKTCA0MDAuOTc4MDc3IDExNC4wNzY0MTggCnoKIiBjbGlwLXBhdGg9InVybCgjcDBjZmVmZjZlZjApIiBzdHlsZT0iZmlsbDogI2JmNGIyZDsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzQiPgogICAgPHBhdGggZD0iTSAzMTQuNDkwODIyIDk0LjA0NDkwMyAKUSAzMjMuODE4NDggNzMuNTAzOTc1IDMzMi40OTg5NiA1NC4zODgyMzMgCiIgY2xpcC1wYXRoPSJ1cmwoI3AwY2ZlZmY2ZWYwKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2JmNGIyZDsgc3Ryb2tlLXdpZHRoOiAxLjQ7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICAgPHBhdGggZD0iTSAzMjkuMzcxNTQzIDU2LjkyMTg1OSAKTCAzMzIuNDk4OTYgNTQuMzg4MjMzIApMIDMzMi42NDk0MTEgNTguNDEwMzQyIAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3AwY2ZlZmY2ZWYwKSIgc3R5bGU9ImZpbGw6ICNiZjRiMmQ7IHN0cm9rZTogI2JmNGIyZDsgc3Ryb2tlLXdpZHRoOiAxLjQ7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF81Ij4KICAgIDxwYXRoIGQ9Ik0gMjY5LjA2OTE3OCA5NC4wNDQ5MDMgClEgMjU5Ljc0MTUyIDczLjUwMzk3NSAyNTEuMDYxMDQgNTQuMzg4MjMzIAoiIGNsaXAtcGF0aD0idXJsKCNwMGNmZWZmNmVmMCkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNiZjRiMmQ7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0gMjUwLjkxMDU4OSA1OC40MTAzNDIgCkwgMjUxLjA2MTA0IDU0LjM4ODIzMyAKTCAyNTQuMTg4NDU3IDU2LjkyMTg1OSAKegoiIGNsaXAtcGF0aD0idXJsKCNwMGNmZWZmNmVmMCkiIHN0eWxlPSJmaWxsOiAjYmY0YjJkOyBzdHJva2U6ICNiZjRiMmQ7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfNiI+CiAgICA8cGF0aCBkPSJNIDIyOS4zODI1MzEgMTI1Ljg1NDQ2NyAKUSAyMDMuNzU0OTk5IDExOC4zNzgxOCAxNzkuNjMwMDc5IDExMS4zNDAyNDkgCiIgY2xpcC1wYXRoPSJ1cmwoI3AwY2ZlZmY2ZWYwKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2JmNGIyZDsgc3Ryb2tlLXdpZHRoOiAxLjQ7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICAgPHBhdGggZD0iTSAxODIuNTgxOTIzIDExNC4wNzY0MTggCkwgMTc5LjYzMDA3OSAxMTEuMzQwMjQ5IApMIDE4My41OTAxMiAxMTAuNjIwNDc1IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3AwY2ZlZmY2ZWYwKSIgc3R5bGU9ImZpbGw6ICNiZjRiMmQ7IHN0cm9rZTogI2JmNGIyZDsgc3Ryb2tlLXdpZHRoOiAxLjQ7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF83Ij4KICAgIDxwYXRoIGQ9Ik0gMjI5LjM4MjUzMSAxNjIuMjYwNzMzIApRIDIwMy43NTQ5OTkgMTY5LjczNzAyIDE3OS42MzAwNzkgMTc2Ljc3NDk1MSAKIiBjbGlwLXBhdGg9InVybCgjcDBjZmVmZjZlZjApIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDE4My41OTAxMiAxNzcuNDk0NzI1IApMIDE3OS42MzAwNzkgMTc2Ljc3NDk1MSAKTCAxODIuNTgxOTIzIDE3NC4wMzg3ODIgCnoKIiBjbGlwLXBhdGg9InVybCgjcDBjZmVmZjZlZjApIiBzdHlsZT0iZmlsbDogI2JmNGIyZDsgc3Ryb2tlOiAjYmY0YjJkOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzgiPgogICAgPHBhdGggZD0iTSAyNjkuMDY5MTc4IDE5NC4wNzAyOTcgClEgMjU5Ljc0MTUyIDIxNC42MTEyMjUgMjUxLjA2MTA0IDIzMy43MjY5NjcgCiIgY2xpcC1wYXRoPSJ1cmwoI3AwY2ZlZmY2ZWYwKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2JmNGIyZDsgc3Ryb2tlLXdpZHRoOiAxLjQ7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICAgPHBhdGggZD0iTSAyNTQuMTg4NDU3IDIzMS4xOTMzNDEgCkwgMjUxLjA2MTA0IDIzMy43MjY5NjcgCkwgMjUwLjkxMDU4OSAyMjkuNzA0ODU4IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3AwY2ZlZmY2ZWYwKSIgc3R5bGU9ImZpbGw6ICNiZjRiMmQ7IHN0cm9rZTogI2JmNGIyZDsgc3Ryb2tlLXdpZHRoOiAxLjQ7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF85Ij4KICAgIDxwYXRoIGQ9Ik0gMzE0LjQ5MDgyMiAxOTQuMDcwMjk3IApRIDMyMy44MTg0OCAyMTQuNjExMjI1IDMzMi40OTg5NiAyMzMuNzI2OTY3IAoiIGNsaXAtcGF0aD0idXJsKCNwMGNmZWZmNmVmMCkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNiZjRiMmQ7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0gMzMyLjY0OTQxMSAyMjkuNzA0ODU4IApMIDMzMi40OTg5NiAyMzMuNzI2OTY3IApMIDMyOS4zNzE1NDMgMjMxLjE5MzM0MSAKegoiIGNsaXAtcGF0aD0idXJsKCNwMGNmZWZmNmVmMCkiIHN0eWxlPSJmaWxsOiAjYmY0YjJkOyBzdHJva2U6ICNiZjRiMmQ7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMTAiPgogICAgPHBhdGggZD0iTSAzNTQuMTc3NDY5IDE2Mi4yNjA3MzMgClEgMzc5LjgwNTAwMSAxNjkuNzM3MDIgNDAzLjkyOTkyMSAxNzYuNzc0OTUxIAoiIGNsaXAtcGF0aD0idXJsKCNwMGNmZWZmNmVmMCkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNiZjRiMmQ7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0gNDAwLjk3ODA3NyAxNzQuMDM4NzgyIApMIDQwMy45Mjk5MjEgMTc2Ljc3NDk1MSAKTCAzOTkuOTY5ODggMTc3LjQ5NDcyNSAKegoiIGNsaXAtcGF0aD0idXJsKCNwMGNmZWZmNmVmMCkiIHN0eWxlPSJmaWxsOiAjYmY0YjJkOyBzdHJva2U6ICNiZjRiMmQ7IHN0cm9rZS13aWR0aDogMS40OyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMTEiPgogICAgPHBhdGggZD0iTSA0MDguMzM3MTQ0IDc4LjY0MjM1NSAKUSAzODkuODgyMjYzIDg4Ljk5OTc2OCAzNzIuNjk0ODU2IDk4LjY0NTgzOSAKIiBjbGlwLXBhdGg9InVybCgjcDBjZmVmZjZlZjApIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNGY3YjgzOyBzdHJva2Utd2lkdGg6IDEuMzsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDM3Ni43MTUxODYgOTguNDUzNjE4IApMIDM3Mi42OTQ4NTYgOTguNjQ1ODM5IApMIDM3NC45NTMyNzcgOTUuMzE0MjQzIAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3AwY2ZlZmY2ZWYwKSIgc3R5bGU9ImZpbGw6ICM0ZjdiODM7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLXdpZHRoOiAxLjM7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8xMiI+CiAgICA8cGF0aCBkPSJNIDE3NS4yMjI4NTYgNzguNjQyMzU1IApRIDE5My42Nzc3MzcgODguOTk5NzY4IDIxMC44NjUxNDQgOTguNjQ1ODM5IAoiIGNsaXAtcGF0aD0idXJsKCNwMGNmZWZmNmVmMCkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICM0ZjdiODM7IHN0cm9rZS13aWR0aDogMS4zOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0gMjA4LjYwNjcyMyA5NS4zMTQyNDMgCkwgMjEwLjg2NTE0NCA5OC42NDU4MzkgCkwgMjA2Ljg0NDgxNCA5OC40NTM2MTggCnoKIiBjbGlwLXBhdGg9InVybCgjcDBjZmVmZjZlZjApIiBzdHlsZT0iZmlsbDogIzRmN2I4Mzsgc3Ryb2tlOiAjNGY3YjgzOyBzdHJva2Utd2lkdGg6IDEuMzsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzEzIj4KICAgIDxwYXRoIGQ9Ik0gMTc1LjIyMjg1NiAyMDkuNDcyODQ1IApRIDE5My42Nzc3MzcgMTk5LjExNTQzMiAyMTAuODY1MTQ0IDE4OS40NjkzNjEgCiIgY2xpcC1wYXRoPSJ1cmwoI3AwY2ZlZmY2ZWYwKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLXdpZHRoOiAxLjM7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICAgPHBhdGggZD0iTSAyMDYuODQ0ODE0IDE4OS42NjE1ODIgCkwgMjEwLjg2NTE0NCAxODkuNDY5MzYxIApMIDIwOC42MDY3MjMgMTkyLjgwMDk1NyAKegoiIGNsaXAtcGF0aD0idXJsKCNwMGNmZWZmNmVmMCkiIHN0eWxlPSJmaWxsOiAjNGY3YjgzOyBzdHJva2U6ICM0ZjdiODM7IHN0cm9rZS13aWR0aDogMS4zOyBzdHJva2UtbGluZWNhcDogcm91bmQiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMTQiPgogICAgPHBhdGggZD0iTSA0MDguMzM3MTQ0IDIwOS40NzI4NDUgClEgMzg5Ljg4MjI2MyAxOTkuMTE1NDMyIDM3Mi42OTQ4NTYgMTg5LjQ2OTM2MSAKIiBjbGlwLXBhdGg9InVybCgjcDBjZmVmZjZlZjApIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNGY3YjgzOyBzdHJva2Utd2lkdGg6IDEuMzsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDM3NC45NTMyNzcgMTkyLjgwMDk1NyAKTCAzNzIuNjk0ODU2IDE4OS40NjkzNjEgCkwgMzc2LjcxNTE4NiAxODkuNjYxNTgyIAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3AwY2ZlZmY2ZWYwKSIgc3R5bGU9ImZpbGw6ICM0ZjdiODM7IHN0cm9rZTogIzRmN2I4Mzsgc3Ryb2tlLXdpZHRoOiAxLjM7IHN0cm9rZS1saW5lY2FwOiByb3VuZCIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzEiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNmZmZmZmYiIHg9IjI5MS43OCIgeT0iMTQ3LjE3NDc4NyIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjkxLjc4IDE0Ny4xNzQ3ODcpIj5IT1Q8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMiI+CiAgICA8IS0tICRUJCAtLT4KICAgIDxnIHN0eWxlPSJmaWxsOiAjYmY0YjJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODYuMiA3OS40MzA0KSI+CiAgICAgPHRleHQ+CiAgICAgIDx0c3BhbiB4PSIwIiB5PSItMC44NzUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDE4cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjYmY0YjJkIj5UPC90c3Bhbj4KICAgICA8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMyI+CiAgICA8IS0tIHN1cnJvdW5kaW5ncyAkVF9zJCAtLT4KICAgIDxnIHN0eWxlPSJmaWxsOiAjNGY3YjgzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzguNzQgMjE0LjM4NzIpIj4KICAgICA8dGV4dD4KICAgICAgPHRzcGFuIHg9IjAiIHk9Ii0wLjg3NSIgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM0ZjdiODMiPnM8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNy4xNDI1NzgiIHk9Ii0wLjg3NSIgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM0ZjdiODMiPnU8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTUuNjg1NTQ3IiB5PSItMC44NzUiIHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDEycHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjNGY3YjgzIj5yPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjIxLjYwMzUxNiIgeT0iLTAuODc1IiBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzRmN2I4MyI+cjwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIyNy41MjE0ODQiIHk9Ii0wLjg3NSIgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM0ZjdiODMiPm88L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzUuNzY1NjI1IiB5PSItMC44NzUiIHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDEycHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjNGY3YjgzIj51PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjQ0LjMwODU5NCIgeT0iLTAuODc1IiBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzRmN2I4MyI+bjwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI1Mi44NTE1NjIiIHk9Ii0wLjg3NSIgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM0ZjdiODMiPmQ8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNjEuNDQxNDA2IiB5PSItMC44NzUiIHN0eWxlPSJmb250LXdlaWdodDogNzAwOyBmb250LXNpemU6IDEycHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjNGY3YjgzIj5pPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjY1LjU1NDY4OCIgeT0iLTAuODc1IiBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzRmN2I4MyI+bjwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI3NC4wOTc2NTYiIHk9Ii0wLjg3NSIgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM0ZjdiODMiPmc8L3RzcGFuPgogICAgICA8dHNwYW4geD0iODIuNjg3NSIgeT0iLTAuODc1IiBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzRmN2I4MyI+czwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI4OS44MzAwNzgiIHk9Ii0wLjg3NSIgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICM0ZjdiODMiPsKgPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9Ijk0LjAwNzgxMiIgeT0iLTAuODc1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzRmN2I4MyI+VDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxMDEuMzM3ODkxIiB5PSIwLjkyNDk5NCIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogOC40cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjNGY3YjgzIj5zPC90c3Bhbj4KICAgICA8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxNXB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IHN0YXJ0OyBmaWxsOiAjMTczMTNhIiB4PSIyMy44MDA1IiB5PSI1NC43MiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjMuODAwNSA1NC43MikiPlJBRElBVElPTjwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF81Ij4KICAgIDwhLS0gJEhfe1xtYXRocm17bmV0fX09QWVcc2lnbWEoVF40LVRfc140KSQgLS0+CiAgICA8ZyBzdHlsZT0iZmlsbDogIzE3MzEzYSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjMuODAwNSAyNTYuMjA0OCkiPgogICAgIDx0ZXh0PgogICAgICA8dHNwYW4geD0iMCIgeT0iLTAuMzc4NSIgc3R5bGU9ImZvbnQtc3R5bGU6IG9ibGlxdWU7IGZvbnQtc2l6ZTogMThweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPkg8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNTYuODAxMDc0IiB5PSItMC4zNzg1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxOHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+QTwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI2OS4xMTQ1NTEiIHk9Ii0wLjM3ODUiIHN0eWxlPSJmb250LXN0eWxlOiBvYmxpcXVlOyBmb250LXNpemU6IDE4cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5lPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjgwLjE4ODc3IiB5PSItMC4zNzg1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxOHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+z4M8L3RzcGFuPgogICAgICA8dHNwYW4geD0iOTguNjE5NDM0IiB5PSItMC4zNzg1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxOHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+VDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxNDEuNDgyMjI3IiB5PSItMC4zNzg1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxOHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+VDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxMy41MzUxNTYiIHk9IjIuMzIxNDkxIiBzdHlsZT0iZm9udC1zaXplOiAxMi42cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5uPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjIxLjUyMDg5OCIgeT0iMi4zMjE0OTEiIHN0eWxlPSJmb250LXNpemU6IDEyLjZweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPmU8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMjkuMjcyODUyIiB5PSIyLjMyMTQ5MSIgc3R5bGU9ImZvbnQtc2l6ZTogMTIuNnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+dDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIxMTAuODc3ODMyIiB5PSItNy44MTI1IiBzdHlsZT0iZm9udC1zaXplOiAxMi42cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj40PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjE1My43NDA2MjUiIHk9Ii03LjgxMjUiIHN0eWxlPSJmb250LXNpemU6IDEyLjZweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPjQ8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzguMjEyMjA3IiB5PSItMC4zNzg1IiBzdHlsZT0iZm9udC1zaXplOiAxOHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgZmlsbDogIzE3MzEzYSI+PTwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI5MS41OTY5NzMiIHk9Ii0wLjM3ODUiIHN0eWxlPSJmb250LXNpemU6IDE4cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj4oPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjEyMi44OTMzNTkiIHk9Ii0wLjM3ODUiIHN0eWxlPSJmb250LXNpemU6IDE4cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj7iiJI8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTYyLjI0OTMxNiIgeT0iLTAuMzc4NSIgc3R5bGU9ImZvbnQtc2l6ZTogMThweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IGZpbGw6ICMxNzMxM2EiPik8L3RzcGFuPgogICAgICA8dHNwYW4geD0iMTUyLjQ3NzM0NCIgeT0iNS4xODM1IiBzdHlsZT0iZm9udC1zdHlsZTogb2JsaXF1ZTsgZm9udC1zaXplOiAxMi42cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyBmaWxsOiAjMTczMTNhIj5zPC90c3Bhbj4KICAgICA8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNiI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZDsgZmlsbDogIzYxNzM3YSIgeD0iNDM4LjgxMyIgeT0iMjI5LjU5MzYiIHRyYW5zZm9ybT0icm90YXRlKC0wIDQzOC44MTMgMjI5LjU5MzYpIj5hbGwgdGVtcGVyYXR1cmVzIGluIEs8L3RleHQ+CiAgIDwvZz4KICA8L2c+CiA8L2c+CiA8ZGVmcz4KICA8Y2xpcFBhdGggaWQ9InAwY2ZlZmY2ZWYwIj4KICAgPHJlY3QgeD0iNy4yIiB5PSI3LjIiIHdpZHRoPSI1NjkuMTYiIGhlaWdodD0iMjY2LjExMiIvPgogIDwvY2xpcFBhdGg+CiA8L2RlZnM+Cjwvc3ZnPgo=" alt="Matplotlib radiation 圖：高溫物件向 surroundings 發射 radiation，同時吸收 surroundings 的 radiation，net radiation 用 absolute temperature 四次方差表示。">
+          </figure>
+
+          <div class="bench" aria-labelledby="transfer-title">
+            <div class="bench__head">
+              <div>
+                <h3 id="transfer-title">Transfer detective</h3>
+                <p>選一個生活情境。先在心入面講出主要 mechanism，再看答案。MC 問「primarily」，通常要揀主導 mechanism。</p>
+              </div>
+              <div class="bench__tag">INTERACTIVE 04</div>
+            </div>
+            <div class="scenario-buttons" aria-label="Heat transfer scenarios">
+              <button type="button" data-scenario="metal">熱水中的金屬匙</button>
+              <button type="button" data-scenario="fan">風扇吹乾汗水</button>
+              <button type="button" data-scenario="sun">陽光加熱地面</button>
+              <button type="button" data-scenario="pot">煲底加熱整鍋水</button>
+              <button type="button" data-scenario="wall">同溫金屬牆感覺更凍</button>
+            </div>
+            <div class="scenario-result" aria-live="polite">
+              <strong id="scenario-label">MAIN MECHANISM</strong>
+              <p id="scenario-result">選一個情境開始。Conduction 靠接觸；convection 靠流體移動；radiation 靠電磁波。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="formulas">
+        <div class="section-head">
+          <div class="section-no">07</div>
+          <div>
+            <h2>公式總表：先睇單位再代數</h2>
+            <p>MC 的答案，通常可以靠 unit 和 proportional relationship 快速縮窄。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <table class="formula-table">
+            <thead>
+              <tr><th>公式</th><th>符號意義</th><th>幾時用</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>T<sub>C</sub> = T − 273.15</td><td>T 係 Kelvin，T<sub>C</sub> 係 Celsius</td><td>Scale conversion</td></tr>
+              <tr><td>T<sub>F</sub> = 9/5 · T<sub>C</sub> + 32</td><td>T<sub>F</sub> 係 Fahrenheit</td><td>Scale conversion</td></tr>
+              <tr><td>ΔL = αL₀ΔT</td><td>α 係 linear expansion coefficient</td><td>Rod、wire、length change</td></tr>
+              <tr><td>ΔV = βV₀ΔT</td><td>β 係 volume expansion coefficient</td><td>Solid 或 liquid 的 volume change</td></tr>
+              <tr><td>Q = mcΔT</td><td>c 係 specific heat</td><td>同一 phase，temperature 改變</td></tr>
+              <tr><td>Q = nCΔT</td><td>C 係 molar heat capacity，C = Mc</td><td>用 moles 計 heat</td></tr>
+              <tr><td>Q = ±mL</td><td>L 係 latent heat</td><td>Melting、freezing、boiling、condensation</td></tr>
+              <tr><td>H = Q/t</td><td>H 係 heat current</td><td>Rate of energy transfer</td></tr>
+              <tr><td>H = kAΔT/L</td><td>k 係 thermal conductivity</td><td>Steady-state conduction</td></tr>
+              <tr><td>H<sub>net</sub> = Aeσ(T⁴ − T<sub>s</sub>⁴)</td><td>T 與 T<sub>s</sub> 用 Kelvin</td><td>Net radiation</td></tr>
+            </tbody>
+          </table>
+          <div class="note">
+            <div class="note__title">Rate 與 total 唔好搞亂</div>
+            <p>H 係每秒 energy（W）。Q 係整段時間總 energy（J）。如果 H 恒定，Q = Ht。MC 選項有時故意把 H 的 ratio 和 Q 的 ratio 放在一起。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="mistakes">
+        <div class="section-head">
+          <div class="section-no">08</div>
+          <div>
+            <h2>Common mistakes：MC 最常跌的位</h2>
+            <p>呢區集中列出本章最容易混淆的判斷。做 final 10 題前，先掃一次。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <div class="trap-grid">
+            <article>
+              <h3>Same temperature ≠ same heat</h3>
+              <p>Mass、specific heat 和 phase 都會影響 Q。Temperature 相同只表示 thermal equilibrium。</p>
+            </article>
+            <article>
+              <h3>Phase change 時 T 不變</h3>
+              <p>熔化或沸騰期間，heat 用嚟改變 phase，唔係用嚟推高 temperature。用 Q = mL。</p>
+            </article>
+            <article>
+              <h3>Feel cold ≠ lower temperature</h3>
+              <p>兩個物件可以同 temperature。導熱快的物件會更快帶走手上的 heat，所以摸落更凍。</p>
+            </article>
+            <article>
+              <h3>Radiation 要用 Kelvin</h3>
+              <p>H ∝ T⁴，T 必須用 absolute temperature。Absolute T 加倍，忽略 surroundings 時 H 變 16 倍。</p>
+            </article>
+            <article>
+              <h3>Conduction 的 L 唔係 cube edge</h3>
+              <p>L 係 heat 穿過材料的 thickness。Cube edge 可能只用嚟計 contact area A。</p>
+            </article>
+            <article>
+              <h3>Work done by ≠ work done on</h3>
+              <p>Gas 膨脹時，work done by gas 係正；work done on gas 係負。先讀清楚題目主語。</p>
+            </article>
+            <article>
+              <h3>Rate H ≠ total Q</h3>
+              <p>H 係每秒 energy；Q 係整段時間的總 energy。如果 H 恒定，Q = Ht。</p>
+            </article>
+            <article>
+              <h3>Hole 會變大</h3>
+              <p>Thermal expansion 發生在整塊材料。板上的洞跟周圍材料一齊擴張，所以洞會變大。</p>
+            </article>
+            <article>
+              <h3>27°C 加倍唔係 54°C</h3>
+              <p>Ratio 要用 Kelvin。27°C = 300.15 K；要 absolute temperature 加倍，Celsius 要升到約 327.15°C。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="exam">
+        <div class="section-head">
+          <div class="section-no">09</div>
+          <div>
+            <h2>Heat 第一章 · MC Exam Lab</h2>
+            <p>This page is exam-oriented。所有題目用英文，先做 classification，再做比例。唔需要長推導，但要看清 units、rate、phase 和 work 的方向。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <div class="exam-rhythm" aria-label="MC 五步節奏">
+            <div><b>01</b><span>問緊 temperature、Q，定 H？</span></div>
+            <div><b>02</b><span>有冇 phase change 或 plateau？</span></div>
+            <div><b>03</b><span>Radiation 先轉 K。</span></div>
+            <div><b>04</b><span>用 ratio，避免早代入大數。</span></div>
+            <div><b>05</b><span>答案連 unit 放入選項核對。</span></div>
+          </div>
+
+          <h3>Heat MC 通常考甚麼</h3>
+          <table class="formula-table">
+            <thead>
+              <tr><th>Question cue</th><th>First move</th><th>Chapter link</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Same temperature, different feeling</td><td>Compare thermal conductivity and heat-flow rate</td><td>Conduction</td></tr>
+              <tr><td>Temperature doubles</td><td>Convert to kelvin before using radiation</td><td>Kelvin and radiation</td></tr>
+              <tr><td>Ice remains at 0°C while heated</td><td>Use Q = mL on a phase plateau</td><td>Latent heat</td></tr>
+              <tr><td>Rate or total energy</td><td>Decide whether the answer is H or Q</td><td>Heat transfer</td></tr>
+              <tr><td>Cube edge and conducting pad</td><td>Use A = ℓ² and L = pad thickness</td><td>Conduction</td></tr>
+              <tr><td>Work done by or on a gas</td><td>Check the wording, then choose the sign</td><td>Work preview</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="work-done">Work done 是甚麼？</h3>
+          <p><strong>Work done</strong> 係一個 force 令物件沿某方向移動時，所傳遞的 mechanical energy。Work 同 heat 都係 energy transfer。Heat 由 temperature difference 引起；work 由 force 和 displacement 引起。</p>
+          <div class="formula">
+            W = F d cos θ
+            <small>W 係 work done（J）；F 係 force（N）；d 係 displacement（m）；θ 係 force 與 displacement 之間的夾角。</small>
+          </div>
+          <p>如果 force 同 displacement 同方向，θ = 0°，cos 0° = 1，所以 W = Fd。若果 force 同 displacement 成 90°，cos 90° = 0，該 force 唔做 work。</p>
+
+          <div class="case">
+            <div class="case__label">EXAMPLE 1 · FORCE ALONG MOTION</div>
+            <p>你用 20 N 水平力推一個箱，箱沿同一方向移動 3 m。Work done by your force：W = 20 × 3 = 60 J。</p>
+            <p>同一段路，friction 係 5 N，方向與移動相反。Work done by friction：W = 5 × 3 × cos 180° = −15 J。</p>
+          </div>
+
+          <div class="case">
+            <div class="case__label">EXAMPLE 2 · LIFTING A BOOK</div>
+            <p>一本書重量 10 N。你以 10 N 向上力，令它以 constant speed 上升 1.5 m。Work done by your lifting force = 10 × 1.5 = 15 J。Work done by gravity = 10 × 1.5 × cos 180° = −15 J。兩個 work 相等相反，book 的 net work 係 0，所以 speed 不變。</p>
+          </div>
+
+          <p>Work 可以正、負或零。正負號描述 energy 傳入定傳出，不是描述「有冇做 work」。</p>
+          <div class="sign-grid">
+            <div>
+              <strong>POSITIVE WORK</strong>
+              <p>Force 有沿 displacement 的分量。Energy 傳入該物件。例如向上搬書時的 lifting force。</p>
+            </div>
+            <div>
+              <strong>ZERO WORK</strong>
+              <p>Force 垂直於 displacement，或者 displacement 係零。例如水平拿着書行路，支撐力向上的 vertical force 唔對水平 displacement 做 work。</p>
+            </div>
+            <div>
+              <strong>NEGATIVE WORK</strong>
+              <p>Force 頂住 displacement。Energy 由該物件傳出。例如 friction 或上升時的 gravity。</p>
+            </div>
+          </div>
+
+          <h3>Gas work 與 MC 的符號</h3>
+          <p>對 gas，constant pressure 下的 work 可以寫成下面的形式。ΔV 係 final volume 減 initial volume。</p>
+          <div class="formula">
+            W<sub>by gas</sub> = p ΔV = p(V₂ − V₁)
+            <small>p 係 pressure（Pa）；V 係 volume（m³）；W 的單位係 Pa·m³ = J。</small>
+          </div>
+          <table class="formula-table">
+            <thead>
+              <tr><th>Process</th><th>W by gas</th><th>W on gas</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Expansion（V₂ &gt; V₁）</td><td>Positive</td><td>Negative</td></tr>
+              <tr><td>Compression（V₂ &lt; V₁）</td><td>Negative</td><td>Positive</td></tr>
+            </tbody>
+          </table>
+          <p>例如 gas 膨脹，做 80 J work on surroundings。可以寫成 W<sub>by gas</sub> = +80 J，或 W<sub>on gas</sub> = −80 J。兩句描述同一件事，唔可以同時當兩份 80 J energy。</p>
+          <div class="note">
+            <div class="note__title">MC SIGN CHECK</div>
+            <p>見到 work：第一步圈住「by gas」或「on gas」。第二步看 expansion 或 compression。第三步才代 pΔV。若題目下一步再問 first law，會用 ΔU = Q − W<sub>by gas</sub>；呢個正式推導屬於下一章， Heat 第一章只需要分清 heat 同 work。</p>
+          </div>
+
+          <h3>Final practice · 10 questions</h3>
+          <p>先做 2 題真實 final exam，再做 8 題自製 sample paper。Beginner 5 題，Exam-level 5 題，包括 2 題真題。最後有總分。</p>
+
+          <div class="practice-group" id="real-exam">
+            <div class="practice-group__head">
+              <h3>Part A · Real final exam questions</h3>
+              <span>2 QUESTIONS · EXAM-LEVEL</span>
+            </div>
+            <div class="quiz">
+              <div class="quiz-item" data-answer="2">
+                <div class="quiz-item__q"><span>01</span><p><span class="question-tag">REAL EXAM · Q23</span>How much energy must be removed from 0.510 kg of ethyl alcohol initially as a gas at 78.0°C so that it becomes a solid at −114°C? Given: L<sub>v</sub> = 879 kJ/kg, L<sub>f</sub> = 109 kJ/kg, c = 2.43 kJ/kg·K.</p></div>
+                <div class="quiz-options">
+                  <button type="button">(A) 1.23 kJ</button>
+                  <button type="button">(B) 238 kJ</button>
+                  <button type="button">(C) 742 kJ</button>
+                  <button type="button">(D) 989 kJ</button>
+                  <button type="button">(E) 1455 kJ</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+                <details class="full-solution">
+                  <summary>Open full solution</summary>
+                  <div class="solution">
+                    <p><strong>Condense at 78°C：</strong>Q₁ = mL<sub>v</sub> = 0.510 × 879 = 448.29 kJ。</p>
+                    <p><strong>Cool liquid：</strong>ΔT = 78 − (−114) = 192 K。Q₂ = mcΔT = 0.510 × 2.43 × 192 = 238.0 kJ。</p>
+                    <p><strong>Freeze at −114°C：</strong>Q₃ = mL<sub>f</sub> = 0.510 × 109 = 55.59 kJ。</p>
+                    <p>Q<sub>total</sub> = 448.29 + 238.0 + 55.59 = 741.88 kJ ≈ 742 kJ。<strong>Answer C。</strong></p>
+                  </div>
+                </details>
+              </div>
+              <div class="quiz-item" data-answer="4">
+                <div class="quiz-item__q"><span>02</span><p><span class="question-tag">REAL EXAM · Q24</span>Ice has formed on a shallow pond at steady state. The air above the ice is at −5.0°C, the pond bottom is at 4.0°C, and the combined depth of ice and water is 1.4 m. The thermal conductivities are 0.40 for ice and 0.12 cal/m·°C·s for water. Ignore water convection. How thick is the ice?</p></div>
+                <div class="quiz-options">
+                  <button type="button">(A) 0.2 m</button>
+                  <button type="button">(B) 0.38 m</button>
+                  <button type="button">(C) 0.70 m</button>
+                  <button type="button">(D) 1.0 m</button>
+                  <button type="button">(E) 1.1 m</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+                <details class="full-solution">
+                  <summary>Open full solution</summary>
+                  <div class="solution">
+                    <p>設冰厚 x m，水厚 1.4 − x m。冰水交界可視為 0°C。Steady state 下，同一 heat current 穿過冰和水。</p>
+                    <p class="num">k<sub>ice</sub>(0 − (−5)) / x = k<sub>water</sub>(4 − 0) / (1.4 − x)</p>
+                    <p class="num">0.40 × 5 / x = 0.12 × 4 / (1.4 − x)</p>
+                    <p class="num">2 / x = 0.48 / (1.4 − x)</p>
+                    <p>2(1.4 − x) = 0.48x → 2.8 = 2.48x → x ≈ 1.13 m。最接近 <strong>1.1 m，Answer E。</strong></p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-group" id="beginner-sample">
+            <div class="practice-group__head">
+              <h3>Part B · Beginner sample paper</h3>
+              <span>5 QUESTIONS · BEGINNER</span>
+            </div>
+            <div class="quiz">
+              <div class="quiz-item" data-answer="2">
+                <div class="quiz-item__q"><span>03</span><p><span class="question-tag">BEGINNER</span>A metal block and a water bath are both at 80°C and remain in thermal contact. Which statement is correct?</p></div>
+                <div class="quiz-options">
+                  <button type="button">Heat flows from the metal to the water because metal is denser</button>
+                  <button type="button">Heat flows from the water to the metal because water has a larger specific heat</button>
+                  <button type="button">There is no net heat flow between them</button>
+                  <button type="button">Both temperatures must fall to 0°C</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </div>
+              <div class="quiz-item" data-answer="2">
+                <div class="quiz-item__q"><span>04</span><p><span class="question-tag">BEGINNER</span>What is 27°C in kelvin?</p></div>
+                <div class="quiz-options">
+                  <button type="button">0 K</button>
+                  <button type="button">273.15 K</button>
+                  <button type="button">300.15 K</button>
+                  <button type="button">327.15 K</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </div>
+              <div class="quiz-item" data-answer="1">
+                <div class="quiz-item__q"><span>05</span><p><span class="question-tag">BEGINNER</span>A rod has α = 2.0 × 10⁻⁵ K⁻¹, original length 3.0 m, and temperature rise 40 K. What is ΔL?</p></div>
+                <div class="quiz-options">
+                  <button type="button">0.24 mm</button>
+                  <button type="button">2.4 mm</button>
+                  <button type="button">24 mm</button>
+                  <button type="button">240 mm</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </div>
+              <div class="quiz-item" data-answer="2">
+                <div class="quiz-item__q"><span>06</span><p><span class="question-tag">BEGINNER</span>How much heat raises the temperature of 0.50 kg of water by 20 K? Use c = 4190 J/kg·K.</p></div>
+                <div class="quiz-options">
+                  <button type="button">4.19 kJ</button>
+                  <button type="button">20.95 kJ</button>
+                  <button type="button">41.9 kJ</button>
+                  <button type="button">83.8 kJ</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </div>
+              <div class="quiz-item" data-answer="1">
+                <div class="quiz-item__q"><span>07</span><p><span class="question-tag">BEGINNER</span>How much heat melts 0.10 kg of ice at 0°C? Use L<sub>f</sub> = 334 kJ/kg.</p></div>
+                <div class="quiz-options">
+                  <button type="button">3.34 kJ</button>
+                  <button type="button">33.4 kJ</button>
+                  <button type="button">334 kJ</button>
+                  <button type="button">3340 kJ</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-group" id="exam-level-sample">
+            <div class="practice-group__head">
+              <h3>Part C · Exam-level sample paper</h3>
+              <span>3 QUESTIONS · EXAM-LEVEL</span>
+            </div>
+            <div class="quiz">
+              <div class="quiz-item" data-answer="3">
+                <div class="quiz-item__q"><span>08</span><p><span class="question-tag">EXAM-LEVEL</span>Rod B has twice the original length of rod A and experiences three times the temperature rise. Both rods use the same material. What is ΔL<sub>B</sub> / ΔL<sub>A</sub>?</p></div>
+                <div class="quiz-options">
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <button type="button">5</button>
+                  <button type="button">6</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </div>
+              <div class="quiz-item" data-answer="2">
+                <div class="quiz-item__q"><span>09</span><p><span class="question-tag">EXAM-LEVEL</span>A gas expands at constant pressure and does 80 J of work on its surroundings. Which pair of values is correct?</p></div>
+                <div class="quiz-options">
+                  <button type="button">Work by gas = −80 J; work on gas = −80 J</button>
+                  <button type="button">Work by gas = −80 J; work on gas = +80 J</button>
+                  <button type="button">Work by gas = +80 J; work on gas = −80 J</button>
+                  <button type="button">Work by gas = +80 J; work on gas = +80 J</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </div>
+              <div class="quiz-item" data-answer="3">
+                <div class="quiz-item__q"><span>10</span><p><span class="question-tag">EXAM-LEVEL</span>The absolute temperature of a body rises from 300 K to 600 K. The surroundings are negligible. By what factor does its radiative power increase?</p></div>
+                <div class="quiz-options">
+                  <button type="button">2</button>
+                  <button type="button">4</button>
+                  <button type="button">8</button>
+                  <button type="button">16</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-score" id="quiz-score" aria-live="polite">已答 0 / 10 · 答對 <strong>0</strong> 題</div>
+
+          <h3>看 source 的方法</h3>
+          <p>本頁只讀以下三份指定材料，每份 PDF 只看一次。內容、公式與 exam facts 都從這三份核對，沒有加入其他 lecture、tutorial、手寫筆記或功課。</p>
+          <ul class="source-list">
+            <li><strong>Lecture note：</strong><code>assets/L2 lecture18.pdf</code>，Temperature and Heat，重點頁 3、5–9、12–13、16–25、30–31、34、37–41、45、48–50。</li>
+            <li><strong>Tutorial：</strong><code>assets/PHYS1112_Tutorial11_English.pdf</code>，Concept Reminder I、Warm-up Exercise 1（p.1、3–4）。</li>
+            <li><strong>Exam paper：</strong><code>assets/PHYS1112 final sample questions.pdf</code>，Q23–Q24 及答案頁。</li>
+          </ul>
+          <div class="note">
+            <div class="note__title">下一章預告</div>
+            <p>Tutorial 11 下半部已經走近 ideal gas 與 kinetic theory。呢頁先停在 Heat 第一章，避免把 ideal gas、第一定律和第二定律混在同一個 note。</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer__line">
+          <span>PHYS1112 · Heat · Chapter 1</span>
+          <span>Source scope：Lecture 18、Tutorial 11、Final sample questions</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <noscript>
+    <p style="padding: 16px 24px; background: #f2ddd6;">互動計算器需要 JavaScript。所有公式、例題、考試拆解同答案仍然可以直接閱讀。</p>
+  </noscript>
+
+  <script>
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+    const fmt = (value, digits = 2) => Number(value).toFixed(digits);
+
+    function updateThermometer() {
+      const c = Number($("#celsius-slider").value);
+      const k = c + 273.15;
+      const f = (9 / 5) * c + 32;
+      $("#celsius-output").textContent = `${fmt(c)} °C`;
+      $("#kelvin-output").textContent = `${fmt(k)} K`;
+      $("#fahrenheit-output").textContent = `${fmt(f)} °F`;
+      $("#thermo-fill").style.height = `${Math.max(4, Math.min(100, (k / 773.15) * 100))}%`;
+    }
+    $("#celsius-slider").addEventListener("input", updateThermometer);
+    updateThermometer();
+
+    function updateExpansion() {
+      const alpha = Number($("#alpha-select").value);
+      const length = Number($("#length-slider").value);
+      const deltaT = Number($("#delta-t-slider").value);
+      const deltaL = alpha * length * deltaT;
+      $("#length-output").textContent = `${fmt(length, 1)} m`;
+      $("#delta-t-output").textContent = `${fmt(deltaT, 0)} K`;
+      $("#expansion-output").textContent = `${fmt(deltaL * 1000, 2)} mm`;
+      $("#expansion-formula").textContent = `ΔL = (${alpha.toExponential(1)})(L₀ = ${fmt(length, 1)})(ΔT = ${fmt(deltaT, 0)}) m`;
+      $("#expansion-meter").style.width = `${Math.max(4, Math.min(100, (deltaL * 1000 / 8) * 100))}%`;
+    }
+    ["#alpha-select", "#length-slider", "#delta-t-slider"].forEach((selector) => {
+      $(selector).addEventListener("input", updateExpansion);
+      $(selector).addEventListener("change", updateExpansion);
+    });
+    updateExpansion();
+
+    function updateEnergy() {
+      const c = Number($("#material-select").value);
+      const mass = Number($("#mass-slider").value);
+      const deltaT = Number($("#temp-delta-slider").value);
+      const q = mass * c * deltaT;
+      $("#mass-output").textContent = `${fmt(mass)} kg`;
+      $("#temp-delta-output").textContent = `${fmt(deltaT, 0)} K`;
+      $("#energy-output").textContent = `${fmt(q / 1000, 1)} kJ`;
+      $("#energy-formula").textContent = `Q = (${fmt(mass)})(c = ${c})(ΔT = ${fmt(deltaT, 0)}) J`;
+      $("#energy-meter").style.width = `${Math.max(4, Math.min(100, (q / 2_100_000) * 100))}%`;
+    }
+    ["#material-select", "#mass-slider", "#temp-delta-slider"].forEach((selector) => {
+      $(selector).addEventListener("input", updateEnergy);
+      $(selector).addEventListener("change", updateEnergy);
+    });
+    updateEnergy();
+
+    const stages = [
+      {
+        title: "Ice warms below 0°C",
+        text: "Ice still warms. Temperature rises because sensible heat increases the kinetic energy of the particles.",
+        formula: "Q = m c_ice ΔT"
+      },
+      {
+        title: "Melting at 0°C",
+        text: "Temperature 停留在 0°C。Heat 用嚟打破粒子之間的排列，令 solid 變成 liquid。",
+        formula: "Q = m · 334 kJ/kg"
+      },
+      {
+        title: "Liquid water warms from 0°C to 100°C",
+        text: "全部 ice 熔完之後，water temperature 才開始上升。Mass 不變，phase 仍然係 liquid。",
+        formula: "Q = m · 4190 J/kg·K · ΔT"
+      },
+      {
+        title: "Boiling at 100°C",
+        text: "Water 變成 steam，temperature 停在 100°C。汽化所需 energy 遠大於熔化。",
+        formula: "Q = m · 2256 kJ/kg"
+      },
+      {
+        title: "Steam warms above 100°C",
+        text: "全部水變成 steam 後，temperature 才再次上升。Steam 的 c 與 liquid water 不同。",
+        formula: "Q = m c_steam ΔT"
+      }
+    ];
+    const stageButtons = $$(".stage-tabs button");
+    function showStage(index) {
+      const stage = stages[index];
+      stageButtons.forEach((button, i) => button.setAttribute("aria-selected", String(i === index)));
+      $("[data-stage-title]").textContent = stage.title;
+      $("[data-stage-text]").textContent = stage.text;
+      $("[data-stage-formula]").innerHTML = `<span class="num">${stage.formula}</span>`;
+    }
+    stageButtons.forEach((button) => button.addEventListener("click", () => showStage(Number(button.dataset.stage))));
+    showStage(1);
+
+    const scenarios = {
+      metal: {
+        label: "CONDUCTION",
+        text: "熱水直接接觸金屬匙，energy 經金屬內的粒子由熱端傳去冷端。主要係 conduction。"
+      },
+      fan: {
+        label: "CONVECTION",
+        text: "風扇令空氣流動，加快汗水附近空氣的換走。Fluid 整體移動，主要係 forced convection。"
+      },
+      sun: {
+        label: "RADIATION",
+        text: "Sun 同 Earth 之間近乎真空。Energy 以 electromagnetic radiation 穿越，不需 medium。"
+      },
+      pot: {
+        label: "CONVECTION",
+        text: "煲底的水受熱後密度改變，暖水上升、冷水下沉，形成 circulation，將 energy 帶到整鍋水。"
+      },
+      wall: {
+        label: "CONDUCTION",
+        text: "牆和手掌的 temperature difference 不是主因；金屬的 thermal conductivity 高，heat 更快離開手掌，所以感覺更凍。"
+      }
+    };
+    const scenarioButtons = $$(".scenario-buttons button");
+    scenarioButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = scenarios[button.dataset.scenario];
+        scenarioButtons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+        $("#scenario-label").textContent = item.label;
+        $("#scenario-result").textContent = item.text;
+      });
+    });
+
+    const explanations = [
+      "分三段：condense 448.29 kJ、cool liquid 238.0 kJ、freeze 55.59 kJ；總和約 742 kJ，答 C。",
+      "Steady state 下冰與水的 heat current 相同：0.40×5/x = 0.12×4/(1.4−x)，解得 x ≈ 1.13 m，最接近 1.1 m，答 E。",
+      "兩者同 temperature，已處於 thermal equilibrium，所以冇 net heat flow。",
+      "T = 27 + 273.15 = 300.15 K。",
+      "ΔL = αL₀ΔT = (2.0×10⁻⁵)(3.0)(40) = 0.0024 m = 2.4 mm。",
+      "Q = mcΔT = 0.50 × 4190 × 20 = 41,900 J = 41.9 kJ。",
+      "熔化用 latent heat：Q = mLf = 0.10 × 334 = 33.4 kJ。",
+      "ΔL ∝ L₀ΔT，所以 ratio = 2 × 3 = 6。",
+      "Gas expansion：work done by gas = +80 J；work done on gas = −80 J。",
+      "H ∝ T⁴。300 K 升到 600 K 是 absolute T 加倍，所以 radiative power 變 2⁴ = 16 倍。"
+    ];
+    const totalQuestions = $$(".quiz-item").length;
+    let answered = 0;
+    let correct = 0;
+    $$(".quiz-item").forEach((item, itemIndex) => {
+      const buttons = $$(".quiz-options button", item);
+      const feedback = $(".quiz-feedback", item);
+      buttons.forEach((button, buttonIndex) => {
+        button.addEventListener("click", () => {
+          if (item.dataset.done === "true") return;
+          item.dataset.done = "true";
+          answered += 1;
+          const isCorrect = buttonIndex === Number(item.dataset.answer);
+          if (isCorrect) {
+            correct += 1;
+            button.classList.add("is-correct");
+            feedback.classList.add("is-correct");
+            feedback.textContent = `答對。${explanations[itemIndex]}`;
+          } else {
+            button.classList.add("is-wrong");
+            buttons[Number(item.dataset.answer)].classList.add("is-correct");
+            feedback.classList.add("is-wrong");
+            feedback.textContent = `未答對。${explanations[itemIndex]}`;
+          }
+          $("#quiz-score").innerHTML = `已答 ${answered} / ${totalQuestions} · 答對 <strong>${correct}</strong> 題`;
+        });
+      });
+    });
+
+    const railLinks = $$(".rail__list a");
+    const sections = railLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    function updateScrollState() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+      $(".progress__bar").style.width = `${progress * 100}%`;
+      $(".rail__meter-fill").style.height = `${Math.max(8, progress * 100)}%`;
+      $(".rail__meter-fill").style.width = `${Math.max(8, progress * 100)}%`;
+
+      let activeId = null;
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) activeId = section.id;
+      });
+      railLinks.forEach((link) => {
+        const isCurrent = link.getAttribute("href") === `#${activeId}`;
+        if (isCurrent) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState);
+    updateScrollState();
+  </script>
+</body>
+</html>
