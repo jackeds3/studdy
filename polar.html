@@ -1,0 +1,1995 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>MATH1014 Polar 補洞實驗室</title>
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --paper-deep: #ece5d8;
+      --surface: #fffaf0;
+      --ink: #18343b;
+      --muted: #65736f;
+      --line: #d7cfbf;
+      --line-strong: #b8b0a0;
+      --accent: #bd552f;
+      --accent-dark: #8d351d;
+      --teal: #28756d;
+      --amber: #d7a53c;
+      --ok: #2f6e4f;
+      --bad: #9b3f35;
+      --shadow: 0 14px 35px rgba(51, 48, 39, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: #e8e1d4;
+      background-image:
+        linear-gradient(rgba(24, 52, 59, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 52, 59, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+      font-family: "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+
+    button,
+    select,
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 3px solid rgba(189, 85, 47, 0.35);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .page {
+      width: min(1540px, calc(100% - 32px));
+      margin: 24px auto 56px;
+      overflow: clip;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 241, 231, 0.96);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand strong {
+      font-family: "Iowan Old Style", "Songti TC", serif;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .progress-wrap {
+      display: grid;
+      grid-template-columns: auto 150px auto;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-track {
+      height: 7px;
+      overflow: hidden;
+      background: var(--paper-deep);
+      border-radius: 99px;
+      border: 1px solid var(--line);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--teal);
+      transition: width 240ms ease;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .rail {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      min-height: 100vh;
+      padding: 32px 22px;
+      border-right: 1px solid var(--line);
+      background: rgba(236, 229, 216, 0.48);
+    }
+
+    .rail-label,
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .rail nav {
+      display: grid;
+      gap: 4px;
+    }
+
+    .rail a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 6px 9px;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 9px;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .rail a:hover,
+    .rail a.active {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .rail a.active {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .rail a b {
+      color: var(--line-strong);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .rail-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .rail-note strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .content {
+      min-width: 0;
+    }
+
+    .hero,
+    .section {
+      padding: 54px clamp(24px, 5vw, 72px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+      min-height: 620px;
+      background:
+        linear-gradient(145deg, rgba(255, 250, 240, 0.9), rgba(246, 241, 231, 0.2));
+    }
+
+    .hero h1 {
+      max-width: 12ch;
+      margin: 0 0 20px;
+      font-family: "Iowan Old Style", "Songti TC", serif;
+      font-size: clamp(46px, 6vw, 78px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero-copy {
+      max-width: 58ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(16px, 1.8vw, 19px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .button {
+      min-height: 42px;
+      padding: 9px 16px;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .button:hover {
+      border-color: var(--ink);
+      background: var(--paper-deep);
+    }
+
+    .button.primary {
+      color: #fffaf0;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .button.primary:hover {
+      background: #244a52;
+    }
+
+    .button.small {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 13px;
+    }
+
+    .button.is-active {
+      color: #fffaf0;
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .hero-figure {
+      position: relative;
+      margin: 0;
+    }
+
+    .hero-figure::before {
+      content: "two tangents";
+      position: absolute;
+      z-index: 2;
+      top: 18px;
+      right: -12px;
+      padding: 5px 9px;
+      color: var(--accent-dark);
+      background: var(--paper);
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      transform: rotate(2deg);
+    }
+
+    .figure-card {
+      margin: 0;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .figure-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure-card figcaption {
+      padding: 12px 16px 14px;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Songti TC", serif;
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .section-intro {
+      max-width: 64ch;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .mastery-btn {
+      align-self: start;
+      min-width: 108px;
+    }
+
+    .mastery-btn.done {
+      color: var(--ok);
+      background: #e8f1e9;
+      border-color: #b8cfbf;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(320px, 0.97fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .grid-2.reverse {
+      grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
+    }
+
+    .panel {
+      padding: clamp(20px, 3vw, 30px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .panel h3,
+    .panel h4 {
+      margin-top: 0;
+      line-height: 1.3;
+    }
+
+    .panel h3 {
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+
+    .panel h4 {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .annotation {
+      position: relative;
+      padding: 16px 18px 16px 22px;
+      background: #fbf3e7;
+      border: 1px solid #e4cda6;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+    }
+
+    .annotation strong {
+      color: var(--accent-dark);
+    }
+
+    .micro-label {
+      color: var(--muted);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .math {
+      white-space: nowrap;
+      font-family: "STIX Two Math", "Times New Roman", serif;
+      font-size: 1.08em;
+    }
+
+    .math-block {
+      margin: 16px 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      color: var(--ink);
+      background: #f2ecdf;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: "STIX Two Math", "Times New Roman", serif;
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.65;
+    }
+
+    .frac {
+      display: inline-grid;
+      grid-template-rows: auto auto;
+      vertical-align: middle;
+      text-align: center;
+      line-height: 1.05;
+    }
+
+    .frac > span:first-child {
+      padding: 0 0.18em 0.08em;
+      border-bottom: 1px solid currentColor;
+    }
+
+    .frac > span:last-child {
+      padding-top: 0.06em;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 10px;
+      counter-reset: step;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step-list > li {
+      position: relative;
+      min-height: 42px;
+      padding: 9px 12px 9px 46px;
+      background: rgba(246, 241, 231, 0.75);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      counter-increment: step;
+    }
+
+    .step-list > li::before {
+      content: counter(step);
+      position: absolute;
+      top: 9px;
+      left: 11px;
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      color: var(--accent-dark);
+      border: 1px solid #d7a58e;
+      border-radius: 50%;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .curve-choice {
+      min-height: 36px;
+      padding: 6px 11px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .curve-choice:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .curve-choice.is-active {
+      color: var(--ink);
+      background: #eee5d4;
+      border-color: var(--ink);
+    }
+
+    .curve-panel {
+      margin-top: 12px;
+      padding: 13px 15px;
+      background: #f6efe2;
+      border: 1px dashed var(--line-strong);
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--muted);
+      background: #eee7d9;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .status-list {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .status-list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .status-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .status-list b {
+      display: inline-grid;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      color: #fffaf0;
+      background: var(--teal);
+      border-radius: 50%;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .range-box {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 16px;
+      background: #f5eddf;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .live-value {
+      min-height: 44px;
+      padding: 9px 12px;
+      color: var(--accent-dark);
+      background: var(--paper);
+      border: 1px solid #dfc29b;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .step {
+      padding: 13px 15px;
+      background: #f5eee1;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .step[hidden] {
+      display: none;
+    }
+
+    .reveal-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .source {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .source b {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .scenario {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .scenario select {
+      width: 100%;
+      min-height: 42px;
+      padding: 7px 10px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+    }
+
+    .scenario-output {
+      min-height: 116px;
+      padding: 15px 17px;
+      background: #edf2ec;
+      border: 1px solid #bfd0c3;
+      border-radius: 10px;
+    }
+
+    .scenario-output strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ok);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .quiz {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .quiz-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-option {
+      min-height: 39px;
+      padding: 7px 10px;
+      color: var(--ink);
+      background: #f4eddf;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--ink);
+    }
+
+    .quiz-option.correct {
+      color: var(--ok);
+      background: #e6f0e8;
+      border-color: #9bbfa8;
+    }
+
+    .quiz-option.wrong {
+      color: var(--bad);
+      background: #f5e9e6;
+      border-color: #d1a59a;
+    }
+
+    .quiz-feedback {
+      min-height: 24px;
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quiz-solution {
+      margin-top: 12px;
+      background: #f5eee1;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .quiz-solution summary {
+      padding: 10px 13px;
+      color: var(--accent-dark);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .quiz-solution .step-list {
+      margin: 0;
+      padding: 0 13px 13px;
+    }
+
+    .score {
+      color: var(--accent-dark);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .formula-card {
+      padding: 14px 15px;
+      background: #f3ecdf;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .formula-card b {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      display: grid;
+      gap: 8px;
+      padding: 28px clamp(24px, 5vw, 72px);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer strong {
+      color: var(--ink);
+    }
+
+    .kbd {
+      padding: 1px 5px;
+      background: #eee7da;
+      border: 1px solid var(--line-strong);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+    }
+
+    @media (max-width: 1050px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero h1 {
+        max-width: 14ch;
+      }
+
+      .grid-2,
+      .grid-2.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2.reverse > :first-child {
+        order: 2;
+      }
+
+      .grid-2.reverse > :last-child {
+        order: 1;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+        padding: 16px 18px;
+      }
+
+      .progress-wrap {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .rail {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        min-height: 0;
+        padding: 10px 12px;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        background: rgba(246, 241, 231, 0.97);
+      }
+
+      .rail-label,
+      .rail-note {
+        display: none;
+      }
+
+      .rail nav {
+        display: flex;
+        gap: 6px;
+        width: max-content;
+      }
+
+      .rail a {
+        display: flex;
+        min-height: 34px;
+        padding: 4px 9px;
+        white-space: nowrap;
+      }
+
+      .rail a.active {
+        box-shadow: inset 0 -2px 0 var(--accent);
+      }
+
+      .hero,
+      .section {
+        padding: 38px 20px;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .mastery-btn {
+        justify-self: start;
+      }
+
+      .scenario {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 {
+        font-size: 44px;
+      }
+
+      .hero-figure::before {
+        right: 4px;
+      }
+
+      .choice-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .curve-choice {
+        width: 100%;
+      }
+
+      .math {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <strong>MATH1014</strong>
+        <span>Polar 補洞實驗室</span>
+      </div>
+      <div class="progress-wrap" aria-label="掌握進度">
+        <span>掌握</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="score" id="progressText">0 / 4</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="rail">
+        <p class="rail-label">工作台</p>
+        <nav aria-label="頁面目錄">
+          <a class="active" href="#start"><b>00</b><span>先看全局</span></a>
+          <a href="#graphs"><b>01</b><span>認圖</span></a>
+          <a href="#cartesian"><b>02</b><span>Cartesian</span></a>
+          <a href="#pole"><b>03</b><span>Pole 切線</span></a>
+          <a href="#area"><b>04</b><span>面積角度</span></a>
+          <a href="#drill"><b>05</b><span>考題自測</span></a>
+          <a href="#summary"><b>06</b><span>公式卡</span></a>
+        </nav>
+        <div class="rail-note">
+          <strong>符號約定</strong>
+          題目若用 <span class="math">ω</span>，把本頁的 <span class="math">θ</span> 全部換成 <span class="math">ω</span>。兩者是同一個角度變數。
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="hero" id="start">
+          <div>
+            <p class="eyebrow">局部補強 / MATH1014 Calculus II</p>
+            <h1>把 polar curve 拆成 <em>四個問題</em></h1>
+            <p class="hero-copy">
+              看到 <span class="math">r=f(θ)</span>，先問：它是哪一族曲線？能換成甚麼 Cartesian 式？在 pole 的切線是甚麼？面積應該從哪個角掃到哪個角？這頁把四個問題連成一條固定流程。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#graphs">開始診斷</a>
+              <a class="button" href="#drill">直接做考題</a>
+            </div>
+          </div>
+          <figure class="hero-figure figure-card">
+            <img src="assets/polar_review/pole_tangents.png" alt="曲線 r 等於 4 加 2 csc θ 在 pole 附近形成兩條切線，斜率為正負 1 除以根號 3">
+            <figcaption>核心例：<span class="math">r=4+2csc θ</span>。曲線用兩個不同角度穿過 pole，因此該處有兩條不同切線。</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="graphs" data-module="graphs">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">01 / Identify the curve</p>
+              <h2>先認圖，不要先硬算</h2>
+              <p class="section-intro">極座標題目的算式很短，圖形卻可能很複雜。先靠外形選方法，再開始代數。</p>
+            </div>
+            <button class="button mastery-btn" type="button" data-mastery="graphs">標記掌握</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="choice-row" aria-label="選擇曲線範例">
+                <button class="curve-choice is-active" type="button" data-curve="circle">常數 r</button>
+                <button class="curve-choice" type="button" data-curve="offset">過 pole 圓</button>
+                <button class="curve-choice" type="button" data-curve="cardioid">Cardioid</button>
+                <button class="curve-choice" type="button" data-curve="rose">Rose</button>
+                <button class="curve-choice" type="button" data-curve="limacon">Limaçon</button>
+                <button class="curve-choice" type="button" data-curve="csc">Csc loop</button>
+              </div>
+              <figure class="figure-card">
+                <img id="curveImage" src="assets/polar_review/curve_circle.png" alt="極座標常數半徑曲線，圖形是圓心在 pole 的圓">
+                <figcaption id="curveCaption">中心在原點，半徑固定，因此圖形是圓。</figcaption>
+              </figure>
+              <div class="curve-panel" id="curvePanel">
+                <strong>外形：</strong>圓心在 pole 的圓。<br>
+                <strong>一眼判法：</strong>角度改變時，半徑完全不變。
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>辨識表</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>外形</th>
+                      <th>圖形</th>
+                      <th>最省時的看法</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="math">r=a</span></td>
+                      <td>圓</td>
+                      <td>半徑固定，中心在 pole。</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math">r=2a cos θ</span></td>
+                      <td>過 pole 的圓</td>
+                      <td>中心 <span class="math">(a,0)</span>，半徑 <span class="math">|a|</span>。</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math">r=2a sin θ</span></td>
+                      <td>過 pole 的圓</td>
+                      <td>中心 <span class="math">(0,a)</span>，半徑 <span class="math">|a|</span>。</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math">r=a(1±cos θ)</span></td>
+                      <td>Cardioid</td>
+                      <td>尖點在 pole 或軸上的心形線。</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math">r=a cos(kθ)</span></td>
+                      <td>Rose</td>
+                      <td><span class="math">k</span> 為偶數有 <span class="math">2k</span> 瓣；奇數有 <span class="math">k</span> 瓣。</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math">r=a+b cos θ</span></td>
+                      <td>Limaçon</td>
+                      <td><span class="math">|a|&lt;|b|</span> 有內圈；<span class="math">|a|=|b|</span> 成 cardioid。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="annotation" style="margin-top:18px">
+                <strong>破題順序：</strong>先看常數、係數和 <span class="math">cos/sin</span> 的組合。分類完成後，才決定要不要配方、求極點或定積分角度。
+              </div>
+              <p class="source"><b>來源：</b>Lecture L16 p.9 至 13；Tutorial 08 p.1；Limaçon 圖例另由 L17 圓與 cardioid 題型延伸。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="cartesian" data-module="cartesian">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">02 / Cartesian equation</p>
+              <h2>把 r 和 θ 全部消掉</h2>
+              <p class="section-intro">目標只有一個：最後只留下 <span class="math">x</span> 和 <span class="math">y</span>。先替換 <span class="math">cos θ、sin θ</span>，再乘上 <span class="math">r</span>，最後用畢氏定理消掉 <span class="math">r²</span>。</p>
+            </div>
+            <button class="button mastery-btn" type="button" data-mastery="cartesian">標記掌握</button>
+          </div>
+
+          <div class="grid-2">
+            <figure class="figure-card">
+              <img src="assets/polar_review/cartesian_circle.png" alt="左圖是極座標 r 等於 2 cos θ 的圓，右圖是 Cartesian 方程 x 減 1 平方加 y 平方等於 1">
+              <figcaption>同一個圖形，用極座標看是 <span class="math">r=2cos θ</span>；用 Cartesian 看是 <span class="math">(x-1)²+y²=1</span>。</figcaption>
+            </figure>
+
+            <div class="panel">
+              <h3>固定四步</h3>
+              <ol class="step-list">
+                <li>寫下 <span class="math">x=r cos θ、y=r sin θ、r²=x²+y²</span>。</li>
+                <li>把方程裡的 <span class="math">cos θ</span> 換成 <span class="math">x/r</span>，把 <span class="math">sin θ</span> 換成 <span class="math">y/r</span>。</li>
+                <li>兩邊乘 <span class="math">r</span>，讓 <span class="math">r²</span> 出現。</li>
+                <li>代入 <span class="math">r²=x²+y²</span>，必要時配方。若平方過，回頭檢查有否多出分支。</li>
+              </ol>
+
+              <h3 style="margin-top:24px">例：<span class="math">r=2cos θ</span></h3>
+              <div class="math-block">
+                <span class="math">r = 2(x/r)</span><br>
+                <span class="math">r² = 2x</span><br>
+                <span class="math">x²+y² = 2x</span><br>
+                <span class="math">x²-2x+y² = 0</span><br>
+                <span class="math">x²-2x+1+y² = 1</span><br>
+                <span class="math">(x-1)²+y² = 1</span>
+              </div>
+              <p><strong>配方為甚麼加 1：</strong><span class="math">x²-2x</span> 中一次項是 <span class="math">-2x</span>。係數一半是 <span class="math">-1</span>，平方是 <span class="math">1</span>。兩邊同加 <span class="math">1</span>，左邊便可寫成 <span class="math">(x-1)²</span>。</p>
+              <p><strong>讀法：</strong>圓心是 <span class="math">(1,0)</span>，半徑是 <span class="math">1</span>。圖形通過 pole，因為代 <span class="math">θ=π/2</span> 得 <span class="math">r=0</span>。</p>
+
+              <div class="range-box">
+                <div>
+                  <span class="micro-label">係數互動</span>
+                  <h4 style="margin:5px 0 0">把 <span class="math">r=2a cos θ</span> 的中心拖走</h4>
+                </div>
+                <input id="coefficientSlider" type="range" min="0" max="8" step="1" value="4" aria-label="調整 r 等於 2a cos θ 的係數 a">
+                <div class="range-labels"><span>a = 0.5</span><span>a = 2.5</span></div>
+                <div class="live-value" id="coefficientValue"><span class="math">a=1.5</span>，圓心 <span class="math">(1.5,0)</span>，半徑 <span class="math">1.5</span>；Cartesian 式是 <span class="math">(x-1.5)²+y²=2.25</span>。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:24px">
+            <h3>進階例：<span class="math">r=4+2csc θ</span> 的 Cartesian 式</h3>
+            <div class="steps">
+              <button class="button small" type="button" data-reveal-next>顯示下一步</button>
+              <div class="step" hidden>
+                <p><strong>1. 把 csc θ 換掉。</strong>對於 <span class="math">r≠0</span> 的點，因 <span class="math">sin θ=y/r</span>，所以 <span class="math">csc θ=r/y</span>。通過 pole 的點要另外處理。</p>
+                <div class="math-block"><span class="math">r = 4 + 2r/y</span></div>
+              </div>
+              <div class="step" hidden>
+                <p><strong>2. 整理。</strong>兩邊乘 <span class="math">y</span>，再把 <span class="math">r</span> 移到同一邊。</p>
+                <div class="math-block"><span class="math">r(y-2)=4y</span></div>
+              </div>
+              <div class="step" hidden>
+                <p><strong>3. 左、右兩邊整個平方。</strong>不是只平方部分項。</p>
+                <div class="math-block">
+                  <span class="math">[r(y-2)]²=(4y)²</span><br>
+                  <span class="math">r²(y-2)²=16y²</span>
+                </div>
+              </div>
+              <div class="step" hidden>
+                <p><strong>4. 代入 r²=x²+y²。</strong></p>
+                <div class="math-block"><span class="math">(x²+y²)(y-2)²=16y²</span></div>
+              </div>
+              <div class="step" hidden>
+                <p><strong>5. 檢查定義域與平方。</strong>原式含 <span class="math">csc θ</span>，所以 <span class="math">sin θ≠0</span>。對 <span class="math">r≠0</span> 的點，這排除 <span class="math">y=0</span>；但 pole 本身要另外看，因為在兩個令 <span class="math">r=0</span> 的角度，雖然 <span class="math">y=0</span>，原式仍然有定義。最後平方也可能引入額外符號分支，必要時要代回檢查。順便注意，<span class="math">y=2</span> 代回平方後的方程只會得到 <span class="math">0=64</span>，所以它是漸近線，不是曲線上的點。</p>
+              </div>
+            </div>
+            <p class="source"><b>來源：</b>Lecture L16 p.8、10 至 12；Lecture L17 p.4 使用同一條 <span class="math">r=4+2csc θ</span> 求 loop 面積。</p>
+          </div>
+        </section>
+
+        <section class="section" id="pole" data-module="pole">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">03 / Tangents at the pole</p>
+              <h2>先解 <span class="math">r=0</span>，再看 <span class="math">tan θ</span></h2>
+              <p class="section-intro">曲線通過 pole 時，斜率公式會簡化。若 <span class="math">r(θ)=0</span> 且 <span class="math">r′(θ)≠0</span>，該處切線斜率就是 <span class="math">tan θ</span>。</p>
+            </div>
+            <button class="button mastery-btn" type="button" data-mastery="pole">標記掌握</button>
+          </div>
+
+          <div class="grid-2 reverse">
+            <figure class="figure-card">
+              <img id="tangentBranchImage" src="assets/polar_review/tangent_branch_a.png" alt="在 pole 處斜率為正 1 除以根號 3 的切線">
+              <figcaption id="tangentBranchCaption"><span class="math">θ=7π/6</span> 的路徑提供斜率 <span class="math">1/√3</span> 的切線。</figcaption>
+            </figure>
+            <div class="panel">
+              <h3>例：證明有兩條切線</h3>
+              <p><strong>題目：</strong>Show that <span class="math">r=4+2csc ω</span> has two tangents at the pole. Find both slopes.</p>
+              <div class="steps">
+                <button class="button small" type="button" data-reveal-next>顯示下一步</button>
+                <div class="step" hidden>
+                  <p><strong>1. 令 r=0。</strong></p>
+                  <div class="math-block"><span class="math">4+2csc θ=0 ⇒ csc θ=-2 ⇒ sin θ=-1/2</span></div>
+                </div>
+                <div class="step" hidden>
+                  <p><strong>2. 解 sin θ=-1/2。</strong><span class="math">arcsin(-1/2)=-π/6</span> 只回一個主值，它不是唯一解。</p>
+                  <div class="math-block">
+                    <span class="math">sin θ=k</span><br>
+                    <span class="math">⇒ θ=arcsin k+2nπ</span><br>
+                    <span class="math">或 θ=π-arcsin k+2nπ</span>
+                  </div>
+                  <p>令 <span class="math">k=-1/2</span>：</p>
+                  <div class="math-block">
+                    <span class="math">θ=-π/6+2nπ</span><br>
+                    <span class="math">或 θ=π-(-π/6)+2nπ=7π/6+2nπ</span>
+                  </div>
+                  <p><span class="math">-π/6</span> 本身就是解，它屬於第一族在 <span class="math">n=0</span> 的情況。兩族分別代表單位圓上兩個不同交點；每個交點每轉一圈又會重複一次。</p>
+                  <div class="table-wrap" style="margin-top:12px">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>n</th>
+                          <th>第一族：-π/6 + 2nπ</th>
+                          <th>第二族：7π/6 + 2nπ</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>0</td>
+                          <td><span class="math">-π/6</span>，即右下方交點</td>
+                          <td><span class="math">7π/6</span>，即左下方交點</td>
+                        </tr>
+                        <tr>
+                          <td>1</td>
+                          <td><span class="math">11π/6</span>，與 <span class="math">-π/6</span> 同一方向</td>
+                          <td><span class="math">19π/6</span>，與 <span class="math">7π/6</span> 同一方向</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>若題目限制 <span class="math">0≤θ&lt;2π</span>，第一族要取 <span class="math">n=1</span> 的 <span class="math">11π/6</span>；第二族取 <span class="math">n=0</span> 的 <span class="math">7π/6</span>。所以範圍內共有兩個角度。</p>
+                  <figure class="figure-card" style="margin-top:16px">
+                    <img src="assets/polar_review/unit_circle_sin_neg_half.png" alt="單位圓上 sine 等於負二分之一的兩點，分別在角度 7 pi 除以 6 與 11 pi 除以 6">
+                    <figcaption>單位圓的水平線 <span class="math">y=-1/2</span> 與圓有兩點。arcsin 只回右下方那點對應的主值 <span class="math">-π/6</span>。</figcaption>
+                  </figure>
+                  <p>兩個角度都令 <span class="math">r=0</span>，所以曲線用兩種方向穿過 pole。</p>
+                </div>
+                <div class="step" hidden>
+                  <p><strong>3. 檢查導數。</strong></p>
+                  <div class="math-block"><span class="math">r′=-2csc θ cot θ</span></div>
+                  <p>代 <span class="math">θ=7π/6</span>：</p>
+                  <div class="math-block">
+                    <span class="math">csc(7π/6)=1/(-1/2)=-2</span><br>
+                    <span class="math">cot(7π/6)=(-√3/2)/(-1/2)=√3</span><br>
+                    <span class="math">r′(7π/6)=-2(-2)(√3)=4√3</span>
+                  </div>
+                  <p>代 <span class="math">θ=11π/6</span>：</p>
+                  <div class="math-block">
+                    <span class="math">csc(11π/6)=1/(-1/2)=-2</span><br>
+                    <span class="math">cot(11π/6)=(√3/2)/(-1/2)=-√3</span><br>
+                    <span class="math">r′(11π/6)=-2(-2)(-√3)=-4√3</span>
+                  </div>
+                  <p>兩處的 <span class="math">r′</span> 都不等於零，而且兩處的 <span class="math">cos θ</span> 也不等於零，所以可用 pole 切線公式。</p>
+                  <div class="math-block">
+                    <span class="math">x=r cos θ，y=r sin θ</span><br>
+                    <span class="math">dx/dθ=r′cos θ-r sin θ</span><br>
+                    <span class="math">dy/dθ=r′sin θ+r cos θ</span>
+                  </div>
+                  <p>在 pole，<span class="math">r=0</span>，因此</p>
+                  <div class="math-block">
+                    <span class="math">dx/dθ=r′cos θ，dy/dθ=r′sin θ</span><br>
+                    <span class="math">
+                      dy/dx =
+                      <span class="frac"><span>r′sin θ</span><span>r′cos θ</span></span>
+                      = tan θ
+                    </span>
+                  </div>
+                  <p>只有 <span class="math">r′≠0</span> 時才可約掉 <span class="math">r′</span>。若 <span class="math">r′=0</span>，分子和分母同時變成零，這個公式失效，要另外分析極限。</p>
+                </div>
+                <div class="step" hidden>
+                  <p><strong>4. 求斜率。</strong></p>
+                  <div class="math-block">
+                    <span class="math">m₁=tan(7π/6)=1/√3</span><br>
+                    <span class="math">m₂=tan(11π/6)=-1/√3</span>
+                  </div>
+                </div>
+                <div class="step" hidden>
+                  <p><strong>5. 寫切線。</strong></p>
+                  <div class="math-block"><span class="math">y=x/√3</span> 與 <span class="math">y=-x/√3</span></div>
+                  <p><strong>答案：</strong>兩條切線的斜率是 <span class="math">±1/√3</span>，即 <span class="math">±√3/3</span>。</p>
+                </div>
+              </div>
+              <div class="reveal-row">
+                <button class="button small is-active" type="button" data-tangent-branch="a">7π/6 分支</button>
+                <button class="button small" type="button" data-tangent-branch="b">11π/6 分支</button>
+              </div>
+              <p class="source"><b>來源：</b>Lecture L16 p.15 至 19；Tutorial 08 p.1、5 至 6。題目以 <span class="math">ω</span> 書寫時，把解出的 <span class="math">θ</span> 改名為 <span class="math">ω</span>。</p>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:24px">
+            <div class="panel">
+              <h3>斜率公式怎麼用</h3>
+              <div class="math-block">
+                <span class="math">x=r cos θ，y=r sin θ</span><br>
+                <span class="math">
+                  dy/dx =
+                  <span class="frac"><span>r′ sin θ + r cos θ</span><span>r′ cos θ - r sin θ</span></span>
+                </span>
+              </div>
+              <ul class="status-list">
+                <li><b>H</b><span><strong>水平切線：</strong>分子 <span class="math">dy/dθ=0</span>，且分母 <span class="math">dx/dθ≠0</span>。</span></li>
+                <li><b>V</b><span><strong>鉛直切線：</strong>分母 <span class="math">dx/dθ=0</span>，且分子 <span class="math">dy/dθ≠0</span>。</span></li>
+                <li><b>P</b><span><strong>在 pole：</strong>先解 <span class="math">r=0</span>，再算 <span class="math">tan θ</span>；若 <span class="math">r′=0</span>，這條快捷法失效。</span></li>
+              </ul>
+            </div>
+            <figure class="figure-card">
+              <img src="assets/polar_review/rose_one_petal.png" alt="四瓣玫瑰線中 highlighted 的右瓣，在 r 等於 0 的兩個角度開始和結束">
+              <figcaption>Rose 也常用 <span class="math">r=0</span> 找邊界。單瓣的起點與終點，就是下一節面積積分的角度上下限。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="area" data-module="area">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">04 / Polar area and angle limits</p>
+              <h2>角度不是猜的，是區域的邊界</h2>
+              <p class="section-intro"><span class="math">θ</span> 的上下限就是掃描區域的起點與終點。單瓣、loop 用 <span class="math">r=0</span>；兩條曲線之間用 <span class="math">r₁=r₂</span>。</p>
+            </div>
+            <button class="button mastery-btn" type="button" data-mastery="area">標記掌握</button>
+          </div>
+
+          <div class="grid-2">
+            <figure class="figure-card">
+              <img id="areaFrameImage" src="assets/polar_review/area_rose_00.png" alt="玫瑰線的右瓣從角度負 45 度開始，隨角度增加逐步填色">
+              <figcaption>拖動角度，觀察右瓣如何從 <span class="math">r=0</span> 掃到 <span class="math">r=0</span>。積分不是把整朵花都算進去，而是只掃這一瓣。</figcaption>
+            </figure>
+
+            <div class="panel">
+              <h3>例：<span class="math">r=cos 2θ</span> 的單瓣</h3>
+              <ol class="step-list">
+                <li>解 <span class="math">r=0</span>：<span class="math">cos2θ=0</span>，所以 <span class="math">2θ=π/2+nπ</span>，即 <span class="math">θ=π/4+nπ/2</span>。零點包括 <span class="math">-π/4、π/4、3π/4、5π/4…</span></li>
+                <li>取相鄰零點 <span class="math">θ=-π/4</span> 與 <span class="math">θ=π/4</span>，因為這一對界定右瓣。換成下一對 <span class="math">[π/4,3π/4]</span>，得到的是下瓣；各瓣形狀相同，所以單瓣面積一樣。</li>
+                <li>在 <span class="math">[-π/4,π/4]</span> 內，<span class="math">r=cos2θ≥0</span>。端點 <span class="math">θ=±π/4</span> 時 <span class="math">r=0</span>，中間 <span class="math">θ=0</span> 時 <span class="math">r=1</span>。所以點由 pole 出發，到達最右端，再回到 pole，剛好描出右瓣一次。</li>
+                <li>套面積公式並降次。</li>
+              </ol>
+              <div class="annotation" style="margin-top:16px">
+                <strong>為甚麼要選兩個相鄰零點？</strong>
+                零點是花瓣回到 pole 的位置。相鄰零點把掃描切成一段一段；每一段內半徑不換符號，因此只會描出一瓣。如果把區間延長過 <span class="math">π/4</span>，<span class="math">r</span> 變負，點會走到反方向，開始描另一瓣。
+              </div>
+              <div class="table-wrap" style="margin-top:14px">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>角度區間</th>
+                      <th>r 的正負</th>
+                      <th>描出的花瓣</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="math">[-π/4,π/4]</span></td>
+                      <td><span class="math">r≥0</span></td>
+                      <td>右瓣</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math">[π/4,3π/4]</span></td>
+                      <td><span class="math">r≤0</span></td>
+                      <td>下瓣</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math">[3π/4,5π/4]</span></td>
+                      <td><span class="math">r≥0</span></td>
+                      <td>左瓣</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math">[5π/4,7π/4]</span></td>
+                      <td><span class="math">r≤0</span></td>
+                      <td>上瓣</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>負半徑怎麼看：</strong>極座標的 <span class="math">(-|r|,θ)</span> 等於 <span class="math">(|r|,θ+π)</span>。所以 <span class="math">r&lt;0</span> 不會取消圖形，它會把點畫在相反方向。</p>
+              <div class="math-block">
+                <span class="math">
+                  A =
+                  <span class="frac"><span>1</span><span>2</span></span>
+                  ∫<sub>-π/4</sub><sup>π/4</sup> cos²(2θ) dθ
+                  =
+                  <span class="frac"><span>π</span><span>8</span></span>
+                </span>
+              </div>
+
+              <div class="range-box">
+                <div>
+                  <span class="micro-label">角度掃描器</span>
+                  <h4 style="margin:5px 0 0">從 <span class="math">-π/4</span> 掃到 <span class="math">π/4</span></h4>
+                </div>
+                <input id="areaSlider" type="range" min="0" max="20" step="1" value="10" aria-label="玫瑰線右瓣的掃描角度">
+                <div class="range-labels"><span>-45°</span><span>0°</span><span>45°</span></div>
+                <div class="live-value" id="areaLiveValue" aria-live="polite">目前角度 <span class="math">0°</span>，累積面積約 <span class="math">0.196</span>。終點面積是 <span class="math">π/8≈0.393</span>。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:24px">
+            <h3>按曲線類型找角度</h3>
+            <div class="annotation">
+              <strong>重要步驟：</strong>
+              先找邊界，再設積分。單瓣、loop 與 cardioid 先解 <span class="math">r=0</span>；兩曲線之間先解 <span class="math">r₁=r₂</span>，找 <span class="math">point of intersection</span>。再取一個中間角，確認掃描區間。最後才代面積公式；展開和逐項積分可以稍後做。
+            </div>
+            <div class="scenario">
+              <div>
+                <label for="scenarioSelect" class="micro-label">常見類型</label>
+                <select id="scenarioSelect">
+                  <option value="rose">Rose petal：r = a cos(nθ) 或 a sin(nθ)</option>
+                  <option value="limacon">Limacon inner loop：r = a + b cosθ，|b| &gt; |a|</option>
+                  <option value="cardioid">Cardioid：r = a(1 ± cosθ) 或 a(1 ± sinθ)</option>
+                  <option value="circle">Circle through the pole：r = 2a cosθ 或 2a sinθ</option>
+                  <option value="two-curves">Region between polar curves：解 r₁ = r₂</option>
+                  <option value="csc-loop">Loop with cscθ：r = 4 + 2 cscθ</option>
+                </select>
+              </div>
+              <div class="scenario-output" id="scenarioOutput" aria-live="polite">
+                <strong>Rose petal</strong>
+                方程：r = a cos(nθ) 或 a sin(nθ)。一瓣由 r = 0 的相鄰兩解界定。例子：r = cos(2θ) 的零點是 θ = −π/4 和 π/4，所以一瓣使用 [−π/4, π/4]。
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top:14px">
+              <table>
+                <thead>
+                  <tr>
+                    <th>常見類型</th>
+                    <th>常見方程</th>
+                    <th>重要步驟及例子</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Rose petal</td>
+                    <td><span class="math">r=a cos(nθ)</span> 或 <span class="math">r=a sin(nθ)</span></td>
+                    <td>解 <span class="math">r=0</span>，取相鄰兩零點，積一瓣後按需要乘瓣數。例：<span class="math">r=cos2θ</span>，上下限是 <span class="math">−π/4</span>、<span class="math">π/4</span>。</td>
+                  </tr>
+                  <tr>
+                    <td>Limacon inner loop</td>
+                    <td><span class="math">r=a+b cosθ</span>，且 <span class="math">|b|&gt;|a|</span></td>
+                    <td>解 <span class="math">r=0</span> 找 loop 邊界。例：<span class="math">r=1+2cosθ</span>，上下限是 <span class="math">2π/3</span>、<span class="math">4π/3</span>。</td>
+                  </tr>
+                  <tr>
+                    <td>Cardioid</td>
+                    <td><span class="math">r=a(1+cosθ)</span> 或 <span class="math">r=a(1+sinθ)</span></td>
+                    <td>先定完整掃描區間，再用對稱縮短。例：<span class="math">r=2−2cosθ</span> 可用 <span class="math">0≤θ≤2π</span>。</td>
+                  </tr>
+                  <tr>
+                    <td>Circle through the pole</td>
+                    <td><span class="math">r=2a cosθ</span> 或 <span class="math">r=2a sinθ</span></td>
+                    <td>找 <span class="math">r=0</span> 的方向，選長度為 <span class="math">π</span> 的區間。例：<span class="math">r=2cosθ</span> 用 <span class="math">[−π/2,π/2]</span>。</td>
+                  </tr>
+                  <tr>
+                    <td>Region between polar curves</td>
+                    <td>兩條方程 <span class="math">r₁(θ)</span>、<span class="math">r₂(θ)</span></td>
+                    <td>解 <span class="math">r₁=r₂</span> 找 <span class="math">point of intersection</span>；另查 pole；代中間角判斷 outer/inner。例：<span class="math">r=3sinθ</span>、<span class="math">r=1+sinθ</span>，上下限是 <span class="math">π/6</span>、<span class="math">5π/6</span>。</td>
+                  </tr>
+                  <tr>
+                    <td>Loop with cscθ</td>
+                    <td><span class="math">r=4+2cscθ</span></td>
+                    <td>解 <span class="math">r=0</span> 找 loop 起點與終點。上下限是 <span class="math">7π/6</span>、<span class="math">11π/6</span>。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:24px">
+            <div class="panel">
+              <h3>Mock 例：<span class="math">r=2-2cos θ</span></h3>
+              <p>整條 cardioid 在 <span class="math">0≤θ≤2π</span> 剛好掃完。展開平方後，平方項用半角公式降次。</p>
+              <div class="math-block">
+                <span class="math">
+                  A =
+                  <span class="frac"><span>1</span><span>2</span></span>
+                  ∫<sub>0</sub><sup>2π</sup>(2-2cos θ)² dθ
+                  = 6π
+                </span>
+              </div>
+              <p><strong>常見錯法：</strong>只積 <span class="math">0</span> 到 <span class="math">π</span> 卻忘記乘二；或者忘記外層的 <span class="math">1/2</span>，得到 <span class="math">12π</span>。</p>
+            </div>
+            <figure class="figure-card">
+              <img src="assets/polar_review/cardioid_mock_area.png" alt="Cardioid r 等於 2 減 2 cos θ 的封閉區域填色，面積為 6 pi">
+              <figcaption>Mock Paper 1 Q17(b)：cardioid 面積 <span class="math">6π</span>。</figcaption>
+            </figure>
+          </div>
+
+          <div class="panel" style="margin-top:24px">
+            <h3>Exam 例：<span class="math">r=2cos 3θ</span> 的總面積</h3>
+            <div class="grid-2">
+              <div>
+                <p><span class="math">k=3</span> 是奇數，所以玫瑰線有 <span class="math">3</span> 瓣。右瓣從 <span class="math">r=0</span> 的 <span class="math">θ=-π/6</span> 掃到 <span class="math">θ=π/6</span>，這只算一瓣。</p>
+                <div class="math-block">
+                  <span class="math">
+                    A<sub>1</sub> =
+                    <span class="frac"><span>1</span><span>2</span></span>
+                    ∫<sub>-π/6</sub><sup>π/6</sup>(2cos 3θ)² dθ
+                    =
+                    <span class="frac"><span>π</span><span>3</span></span>
+                  </span>
+                </div>
+              </div>
+              <div>
+                <p>整條曲線由三份完全相同的花瓣組成，因此再乘三。</p>
+                <div class="math-block"><span class="math">A<sub>total</sub> = 3A<sub>1</sub> = π</span></div>
+                <div class="annotation"><strong>角度檢查：</strong>不要直接從 <span class="math">0</span> 積到 <span class="math">2π</span> 就算完成。先確認曲線是否重複掃描，再把總區域拆成不重疊的瓣。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:24px">
+            <h3>考卷與 tutorial 變種對照</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>題目</th>
+                    <th>區域</th>
+                    <th>角度策略</th>
+                    <th>面積</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="math">r=cos 2θ</span></td>
+                    <td>一瓣</td>
+                    <td>解 <span class="math">r=0</span>，取相鄰零點 <span class="math">±π/4</span>。</td>
+                    <td><span class="math">π/8</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="math">r=3cos 2θ</span></td>
+                    <td>一瓣</td>
+                    <td>仍用 <span class="math">±π/4</span>，係數平方後放大。</td>
+                    <td><span class="math">9π/8</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="math">r=2cos 3θ</span></td>
+                    <td>整條曲線</td>
+                    <td>一瓣用 <span class="math">±π/6</span>，共有三瓣。</td>
+                    <td><span class="math">π</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="math">r=6sin θ</span> 外、<span class="math">r=2+2sin θ</span> 內</td>
+                    <td>兩曲線之間</td>
+                    <td>交點 <span class="math">π/6、5π/6</span>，積外²減內²。</td>
+                    <td><span class="math">4π</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="math">r=2-2cos θ</span></td>
+                    <td>整條 cardioid</td>
+                    <td>用 <span class="math">0</span> 到 <span class="math">2π</span>，或用半圈乘二。</td>
+                    <td><span class="math">6π</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2 reverse" style="margin-top:24px">
+            <figure class="figure-card">
+              <img src="assets/polar_review/area_between_curves.png" alt="圓 r 等於 3 sin θ 在外，cardioid r 等於 1 加 sin θ 在內，交集角度為 pi 除以 6 與 5 pi 除以 6">
+              <figcaption>兩曲線之間的面積：由交點定角，再用外半徑平方減內半徑平方。</figcaption>
+            </figure>
+            <div class="panel">
+              <h3>兩曲線之間的區域</h3>
+              <ol class="step-list">
+                <li>解 <span class="math">r<sub>outer</sub>=r<sub>inner</sub></span> 找交點角度。</li>
+                <li>另檢查 pole；兩曲線都在 pole 時，r 等式可能漏交點。</li>
+                <li>代一個中間角度，判斷哪條曲線在外。</li>
+                <li>積 <span class="math">(r<sub>outer</sub>²-r<sub>inner</sub>²)</span>，不要反過來。</li>
+              </ol>
+              <div class="math-block">
+                <span class="math">
+                  A =
+                  <span class="frac"><span>1</span><span>2</span></span>
+                  ∫<sub>π/6</sub><sup>5π/6</sup>
+                  [(3sin θ)²-(1+sin θ)²] dθ
+                  = π
+                </span>
+              </div>
+              <p class="source"><b>來源：</b>Lecture L17 p.2 至 6；Tutorial 08 p.6 至 7；Mock Paper 1 Q17；Mock Paper 2 Q7；Published final 的 polar area / angle 題型。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="drill">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">05 / Exam drill</p>
+              <h2>五題檢查你到底會不會用</h2>
+              <p class="section-intro">每題只考一個決策點。答完會保留本次分數，重新整理頁面不會重置。</p>
+            </div>
+            <span class="score" id="quizScore">0 / 5</span>
+          </div>
+
+          <div class="quiz-list">
+            <article class="quiz" data-quiz>
+              <p class="quiz-title"><strong>1.</strong> <span class="math">r=2sin θ</span> 的 Cartesian equation 是？</p>
+              <div class="quiz-options">
+                <button class="quiz-option" type="button" data-correct="false">x²+(y-1)²=2</button>
+                <button class="quiz-option" type="button" data-correct="true">x²+(y-1)²=1</button>
+                <button class="quiz-option" type="button" data-correct="false">(x-1)²+y²=1</button>
+                <button class="quiz-option" type="button" data-correct="false">x²+y²=2</button>
+              </div>
+              <p class="quiz-feedback" aria-live="polite"></p>
+            </article>
+
+            <article class="quiz" data-quiz>
+              <p class="quiz-title"><strong>2.</strong> <span class="math">r=1+2sin θ</span> 在 <span class="math">θ=0</span> 的切線斜率是？</p>
+              <div class="quiz-options">
+                <button class="quiz-option" type="button" data-correct="true">1/2</button>
+                <button class="quiz-option" type="button" data-correct="false">2</button>
+                <button class="quiz-option" type="button" data-correct="false">1</button>
+                <button class="quiz-option" type="button" data-correct="false">-1/2</button>
+              </div>
+              <p class="quiz-feedback" aria-live="polite"></p>
+              <details class="quiz-solution">
+                <summary>看完整推導</summary>
+                <ol class="step-list">
+                  <li><span class="math">r=1+2sin θ</span>，所以 <span class="math">r′=2cos θ</span>。在 <span class="math">θ=0</span>：<span class="math">r=1，r′=2</span>。</li>
+                  <li><span class="math">x=r cos θ，y=r sin θ</span>，因此 <span class="math">dx/dθ=r′cos θ-r sin θ</span>，而 <span class="math">dy/dθ=r′sin θ+r cos θ</span>。</li>
+                  <li>代入 <span class="math">r=1、r′=2、sin0=0、cos0=1</span>：<span class="math">dx/dθ(0)=2(1)-1(0)=2</span>，<span class="math">dy/dθ(0)=2(0)+1(1)=1</span>。</li>
+                  <li>所以 <span class="math">dy/dx=(dy/dθ)/(dx/dθ)=1/2</span>。不是 0，因為分子還有 <span class="math">r cos θ=1</span>。</li>
+                </ol>
+              </details>
+            </article>
+
+            <article class="quiz" data-quiz>
+              <p class="quiz-title"><strong>3.</strong> 求 <span class="math">r=2cos(3θ)</span> 圍出的總面積。</p>
+              <div class="quiz-options">
+                <button class="quiz-option" type="button" data-correct="false">π/2</button>
+                <button class="quiz-option" type="button" data-correct="true">π</button>
+                <button class="quiz-option" type="button" data-correct="false">3π/2</button>
+                <button class="quiz-option" type="button" data-correct="false">2π</button>
+              </div>
+              <p class="quiz-feedback" aria-live="polite"></p>
+            </article>
+
+            <article class="quiz" data-quiz>
+              <p class="quiz-title"><strong>4.</strong> <span class="math">r=2-2cos θ</span> 的面積積分角度應該怎樣選？</p>
+              <div class="quiz-options">
+                <button class="quiz-option" type="button" data-correct="false">0 到 π/2</button>
+                <button class="quiz-option" type="button" data-correct="false">0 到 π，不用乘二</button>
+                <button class="quiz-option" type="button" data-correct="true">0 到 2π，或 0 到 π 再乘二</button>
+                <button class="quiz-option" type="button" data-correct="false">只用 r=0 的一個角度</button>
+              </div>
+              <p class="quiz-feedback" aria-live="polite"></p>
+            </article>
+
+            <article class="quiz" data-quiz>
+              <p class="quiz-title"><strong>5.</strong> 若題目說 <span class="math">r=4+2csc θ</span> passes through the pole，第一步是？</p>
+              <div class="quiz-options">
+                <button class="quiz-option" type="button" data-correct="true">解 r=0，找 sin θ=-1/2 的兩個角度</button>
+                <button class="quiz-option" type="button" data-correct="false">直接令 θ=0</button>
+                <button class="quiz-option" type="button" data-correct="false">直接對 r 積分</button>
+                <button class="quiz-option" type="button" data-correct="false">先找水平切線</button>
+              </div>
+              <p class="quiz-feedback" aria-live="polite"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="summary">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">06 / Carry sheet</p>
+              <h2>考前只帶這張流程</h2>
+              <p class="section-intro">公式不是單獨背。每一條都對應一個「看到何種題幹就觸發」的動作。</p>
+            </div>
+            <button class="button small" id="resetProgress" type="button">重設進度</button>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <b>Polar 到 Cartesian</b>
+              <div class="math">x=r cos θ</div>
+              <div class="math">y=r sin θ</div>
+              <div class="math">r²=x²+y²</div>
+            </div>
+            <div class="formula-card">
+              <b>Cartesian 到 Polar</b>
+              <div class="math">r²=x²+y²</div>
+              <div class="math">tan θ=y/x</div>
+              <p>用象限修正角度，不要只信 arctan。</p>
+            </div>
+            <div class="formula-card">
+              <b>Tangent slope</b>
+              <div class="math">
+                dy/dx =
+                <span class="frac"><span>r′ sin θ+r cos θ</span><span>r′ cos θ-r sin θ</span></span>
+              </div>
+            </div>
+            <div class="formula-card">
+              <b>At the pole</b>
+              <div class="math">r(θ)=0 ⇒ m=tan θ</div>
+              <p>前提是 <span class="math">r′(θ)≠0</span>。</p>
+            </div>
+            <div class="formula-card">
+              <b>Polar area</b>
+              <div class="math">
+                A =
+                <span class="frac"><span>1</span><span>2</span></span>
+                ∫ r² dθ
+              </div>
+            </div>
+            <div class="formula-card">
+              <b>Area between curves</b>
+              <div class="math">
+                A =
+                <span class="frac"><span>1</span><span>2</span></span>
+                ∫(r<sub>outer</sub>²-r<sub>inner</sub>²)dθ
+              </div>
+            </div>
+          </div>
+
+          <div class="annotation" style="margin-top:24px">
+            <strong>最後的 30 秒檢查：</strong>
+            這個角度範圍有沒有把同一塊區域掃兩次？單瓣是否從一個 <span class="math">r=0</span> 掃到下一個 <span class="math">r=0</span>？兩曲線的內外是否用中間角度驗過？過 pole 的切線是否先解 <span class="math">r=0</span>？
+          </div>
+
+          <p class="source">
+            <b>主要來源：</b>Lecture L16 p.4 至 19；Lecture L17 p.2 至 6；Lecture L18 p.2 至 6；Tutorial 08 p.1、5 至 7；Tutorial 09 p.1、4；Mock Final 1 Q7、Q8、Q17；Mock Final 2 Q7；Published sample/final polar questions。
+          </p>
+        </section>
+
+        <footer class="footer">
+          <span><strong>MATH1014 Polar 補洞實驗室</strong>，所有圖像均由本頁附帶的 Matplotlib 腳本生成。</span>
+          <span>操作：用 <span class="kbd">Tab</span> 走過互動元件，按 <span class="kbd">Enter</span> 或 <span class="kbd">Space</span> 啟動。</span>
+          <span>Design pass: unslop by @heydamir, CC BY 4.0.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const storageKey = "math1014-polar-mastery-v1";
+      const quizKey = "math1014-polar-quiz-v1";
+
+      const curveData = {
+        circle: {
+          src: "assets/polar_review/curve_circle.png",
+          alt: "極座標常數半徑曲線，圖形是圓心在 pole 的圓",
+          caption: "中心在原點，半徑固定，因此圖形是圓。",
+          panel: "<strong>外形：</strong>圓心在 pole 的圓。<br><strong>一眼判法：</strong>角度改變時，半徑完全不變。"
+        },
+        offset: {
+          src: "assets/polar_review/curve_offset_circle.png",
+          alt: "極座標 r 等於 2 cos θ 的圓，通過 pole，圓心在 x 軸上",
+          caption: "r=2cosθ 是通過 pole 的圓。",
+          panel: "<strong>外形：</strong>通過 pole 的圓。<br><strong>一眼判法：</strong>半徑前面是 cosθ，中心落在 x 軸；配方後可得 (x-1)²+y²=1。"
+        },
+        cardioid: {
+          src: "assets/polar_review/curve_cardioid.png",
+          alt: "Cardioid r 等於 1 加 cos θ，圖形在 pole 有尖點",
+          caption: "r=1+cosθ 在 pole 有尖點，是 cardioid。",
+          panel: "<strong>外形：</strong>Cardioid。<br><strong>一眼判法：</strong>常數加一份 cosθ 或 sinθ，半徑只在一側達到零。"
+        },
+        rose: {
+          src: "assets/polar_review/curve_rose.png",
+          alt: "四瓣玫瑰線 r 等於 cos 2 θ",
+          caption: "r=cos2θ 是四瓣玫瑰線。奇偶規則看 cos(kθ) 的 k。",
+          panel: "<strong>外形：</strong>Rose。<br><strong>一眼判法：</strong>k=2 是偶數，所以有 2k=4 瓣。每一瓣都在 r=0 開始與結束。"
+        },
+        limacon: {
+          src: "assets/polar_review/curve_limacon.png",
+          alt: "Limaçon r 等於 1 加 2 cos θ，含內圈",
+          caption: "r=1+2cosθ 的內圈來自 r 變負後沿反方向畫出的部分。",
+          panel: "<strong>外形：</strong>含內圈的 limaçon。<br><strong>一眼判法：</strong>形式是a+bcosθ，且 |b|>|a|，所以半徑會變負並形成內圈。"
+        },
+        csc: {
+          src: "assets/polar_review/curve_csc_loop.png",
+          alt: "曲線 r 等於 4 加 2 csc θ，在 pole 附近形成 loop，並有水平漸近線 y 等於 2",
+          caption: "r=4+2cscθ 在 pole 有 loop，遠處趨近 y=2。",
+          panel: "<strong>外形：</strong>有 loop 與兩側分支。<br><strong>一眼判法：</strong>出現 cscθ 或 secθ 時，先看 sinθ 或 cosθ 的零點，再解 r=0 找 pole 的入口與出口。"
+        }
+      };
+
+      document.querySelectorAll(".curve-choice").forEach((button) => {
+        button.addEventListener("click", () => {
+          const key = button.dataset.curve;
+          const data = curveData[key];
+          document.querySelectorAll(".curve-choice").forEach((item) => item.classList.remove("is-active"));
+          button.classList.add("is-active");
+          const image = document.getElementById("curveImage");
+          image.src = data.src;
+          image.alt = data.alt;
+          document.getElementById("curveCaption").textContent = data.caption;
+          document.getElementById("curvePanel").innerHTML = data.panel;
+        });
+      });
+
+      const aValues = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5];
+      const coefficientSlider = document.getElementById("coefficientSlider");
+      coefficientSlider.addEventListener("input", () => {
+        const index = Number(coefficientSlider.value);
+        const a = aValues[index];
+        document.getElementById("coefficientValue").innerHTML =
+          `<span class="math">a=${a.toFixed(2)}</span>，圓心 <span class="math">(${a.toFixed(2)},0)</span>，半徑 <span class="math">${a.toFixed(2)}</span>；Cartesian 式是 <span class="math">(x-${a.toFixed(2)})²+y²=${(a * a).toFixed(2)}</span>。`;
+      });
+
+      document.querySelectorAll("[data-tangent-branch]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-tangent-branch]").forEach((item) => item.classList.remove("is-active"));
+          button.classList.add("is-active");
+          const branch = button.dataset.tangentBranch;
+          const image = document.getElementById("tangentBranchImage");
+          const caption = document.getElementById("tangentBranchCaption");
+          if (branch === "a") {
+            image.src = "assets/polar_review/tangent_branch_a.png";
+            image.alt = "在 pole 處斜率為正 1 除以根號 3 的切線";
+            caption.innerHTML = '<span class="math">θ=7π/6</span> 的路徑提供斜率 <span class="math">1/√3</span> 的切線。';
+          } else {
+            image.src = "assets/polar_review/tangent_branch_b.png";
+            image.alt = "在 pole 處斜率為負 1 除以根號 3 的切線";
+            caption.innerHTML = '<span class="math">θ=11π/6</span> 的路徑提供斜率 <span class="math">-1/√3</span> 的切線。';
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-reveal-next]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const group = button.closest(".steps");
+          if (!group) return;
+          const steps = Array.from(group.querySelectorAll(".step"));
+          const next = steps.find((step) => step.hidden);
+          if (next) {
+            next.hidden = false;
+            next.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          }
+          if (!steps.some((step) => step.hidden)) {
+            button.textContent = "全部步驟已顯示";
+            button.disabled = true;
+          }
+        });
+      });
+
+      const areaSlider = document.getElementById("areaSlider");
+      const areaLiveValue = document.getElementById("areaLiveValue");
+      const areaAngles = Array.from({ length: 21 }, (_, index) => -45 + index * 4.5);
+      areaSlider.addEventListener("input", () => {
+        const index = Number(areaSlider.value);
+        const angle = areaAngles[index];
+        const theta = angle * Math.PI / 180;
+        const start = -Math.PI / 4;
+        const area = 0.5 * (
+          (theta / 2 + Math.sin(4 * theta) / 8) -
+          (start / 2 + Math.sin(4 * start) / 8)
+        );
+        document.getElementById("areaFrameImage").src =
+          `assets/polar_review/area_rose_${String(index).padStart(2, "0")}.png`;
+        areaLiveValue.innerHTML =
+          `目前角度 <span class="math">${angle.toFixed(1)}°</span>，累積面積約 <span class="math">${area.toFixed(3)}</span>。終點面積是 <span class="math">π/8≈0.393</span>。`;
+      });
+
+      const scenarioData = {
+        rose: [
+          "Rose petal",
+          "<b>方程：</b>r = a cos(nθ) 或 a sin(nθ)。<b>重要步驟：</b>解 r = 0，取相鄰兩零點，積一瓣後按需要乘瓣數。<b>例子：</b>r = cos(2θ) 的零點是 θ = −π/4 和 π/4，所以一瓣使用 [−π/4, π/4]。"
+        ],
+        limacon: [
+          "Limacon inner loop",
+          "<b>方程：</b>r = a + b cosθ 或 a + b sinθ，且 |b| &gt; |a|。<b>重要步驟：</b>解 r = 0，取兩個相鄰零點做 loop 上下限。<b>例子：</b>r = 1 + 2cosθ 的邊界是 θ = 2π/3 和 4π/3。"
+        ],
+        cardioid: [
+          "Cardioid",
+          "<b>方程：</b>r = a(1 + cosθ)、a(1 − cosθ)、a(1 + sinθ) 或 a(1 − sinθ)。<b>重要步驟：</b>先定完整掃描區間，再用對稱縮短。<b>例子：</b>r = 2 − 2cosθ 可用 0 ≤ θ ≤ 2π。"
+        ],
+        circle: [
+          "Circle through the pole",
+          "<b>方程：</b>r = 2a cosθ 或 2a sinθ。<b>重要步驟：</b>找 r = 0 的方向，選長度為 π 的區間。<b>例子：</b>r = 2cosθ 用 [−π/2, π/2]。"
+        ],
+        "two-curves": [
+          "Region between polar curves",
+          "<b>方程：</b>r₁(θ) 和 r₂(θ)。<b>重要步驟：</b>解 r₁ = r₂ 找 point of intersection；另查 pole；代中間角判斷 outer/inner。<b>例子：</b>r = 3sinθ 和 r = 1 + sinθ 交於 θ = π/6、5π/6。"
+        ],
+        "csc-loop": [
+          "Loop with cscθ",
+          "<b>方程：</b>r = 4 + 2cscθ。<b>重要步驟：</b>解 r = 0 找 loop 起點與終點。<b>上下限：</b>θ = 7π/6、11π/6。"
+        ]
+      };
+      document.getElementById("scenarioSelect").addEventListener("change", (event) => {
+        const [title, body] = scenarioData[event.target.value];
+        document.getElementById("scenarioOutput").innerHTML = `<strong>${title}</strong>${body}`;
+      });
+
+      let quizScore = Number(localStorage.getItem(quizKey) || 0);
+      const quizScoreEl = document.getElementById("quizScore");
+      quizScoreEl.textContent = `${quizScore} / 5`;
+
+      document.querySelectorAll(".quiz").forEach((quiz) => {
+        quiz.querySelectorAll(".quiz-option").forEach((option) => {
+          option.addEventListener("click", () => {
+            if (quiz.dataset.answered === "true") return;
+            const correct = option.dataset.correct === "true";
+            const feedback = quiz.querySelector(".quiz-feedback");
+            option.classList.add(correct ? "correct" : "wrong");
+            if (!correct) {
+              quiz.querySelectorAll(".quiz-option").forEach((item) => {
+                if (item.dataset.correct === "true") item.classList.add("correct");
+              });
+            }
+            feedback.textContent = correct
+              ? "答對了。把這個判斷步驟記住。"
+              : "再看一次正解。關鍵在先定外形、找 r=0 或找交點，之後才代公式。";
+            quiz.dataset.answered = "true";
+            if (correct) {
+              quizScore += 1;
+              localStorage.setItem(quizKey, String(quizScore));
+              quizScoreEl.textContent = `${quizScore} / 5`;
+            }
+          });
+        });
+      });
+
+      const masteryButtons = Array.from(document.querySelectorAll("[data-mastery]"));
+      let mastery = {};
+      try {
+        mastery = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      } catch {
+        mastery = {};
+      }
+
+      function updateProgress() {
+        const done = masteryButtons.filter((button) => mastery[button.dataset.mastery]).length;
+        document.getElementById("progressText").textContent = `${done} / ${masteryButtons.length}`;
+        document.getElementById("progressFill").style.width = `${(done / masteryButtons.length) * 100}%`;
+      }
+
+      masteryButtons.forEach((button) => {
+        const key = button.dataset.mastery;
+        if (mastery[key]) {
+          button.classList.add("done");
+          button.textContent = "已掌握";
+        }
+        button.addEventListener("click", () => {
+          mastery[key] = !mastery[key];
+          button.classList.toggle("done", mastery[key]);
+          button.textContent = mastery[key] ? "已掌握" : "標記掌握";
+          localStorage.setItem(storageKey, JSON.stringify(mastery));
+          updateProgress();
+        });
+      });
+
+      document.getElementById("resetProgress").addEventListener("click", () => {
+        mastery = {};
+        localStorage.removeItem(storageKey);
+        quizScore = 0;
+        localStorage.removeItem(quizKey);
+        quizScoreEl.textContent = "0 / 5";
+        masteryButtons.forEach((button) => {
+          button.classList.remove("done");
+          button.textContent = "標記掌握";
+        });
+        document.querySelectorAll(".quiz").forEach((quiz) => {
+          delete quiz.dataset.answered;
+          quiz.querySelectorAll(".quiz-option").forEach((option) => {
+            option.classList.remove("correct", "wrong");
+          });
+          quiz.querySelector(".quiz-feedback").textContent = "";
+        });
+        updateProgress();
+      });
+
+      updateProgress();
+
+      const sections = Array.from(document.querySelectorAll("main section[id]"));
+      const navLinks = Array.from(document.querySelectorAll(".rail a"));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (!visible) return;
+          navLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+          });
+        },
+        { rootMargin: "-15% 0px -70% 0px", threshold: [0.05, 0.25, 0.5] }
+      );
+      sections.forEach((section) => observer.observe(section));
+    })();
+  </script>
+</body>
+</html>

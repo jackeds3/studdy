@@ -1,0 +1,2043 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MATH1014 area 與 volume 的切片判讀：Disk、Washer、Shell、trig graph transformation 與 exam keywords。">
+  <meta name="page-type" content="educational-study-guide">
+  <meta name="site-kind" content="education">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23173436'/%3E%3Cpath d='M32 12v40M18 24h28M18 40h28' stroke='%23147c78' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d45c3f'/%3E%3C/svg%3E">
+  <title>Disk / Washer 或 Shell？ | MATH1014 判讀實驗室</title>
+  <style>
+    :root {
+      --paper: #eef3f0;
+      --paper-2: #f8faf7;
+      --paper-3: #e3ece7;
+      --ink: #173436;
+      --muted: #5b7271;
+      --teal: #147c78;
+      --teal-soft: #d4e9e4;
+      --coral: #d45c3f;
+      --coral-soft: #f3ddd6;
+      --gold: #a97913;
+      --gold-soft: #eee3c8;
+      --line: #c8d5d0;
+      --line-dark: #9aa9a4;
+      --shadow: 0 20px 55px rgba(23, 52, 54, 0.12);
+      --display: "Songti TC", "LiSong Pro", "Noto Serif TC", serif;
+      --body: "Avenir Next", "PingFang TC", "Noto Sans TC", sans-serif;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(20, 124, 120, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20, 124, 120, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.72;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--coral);
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a,
+    select {
+      outline-offset: 4px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: white;
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: rgba(238, 243, 240, 0.96);
+    }
+
+    .nav-row {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      white-space: nowrap;
+    }
+
+    .brand strong {
+      font-family: var(--display);
+      font-size: 21px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      flex: none;
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    main {
+      overflow: clip;
+    }
+
+    section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero {
+      min-height: calc(100svh - 68px);
+      display: grid;
+      align-items: center;
+      padding: 70px 0 74px;
+      background:
+        linear-gradient(120deg, rgba(20, 124, 120, 0.07), transparent 44%),
+        var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 56px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin-bottom: 24px;
+      font-family: var(--display);
+      font-size: clamp(48px, 7vw, 90px);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+    }
+
+    h1 .slash {
+      color: var(--coral);
+      font-style: italic;
+    }
+
+    .hero-lede {
+      max-width: 680px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: clamp(18px, 2.2vw, 23px);
+      line-height: 1.55;
+    }
+
+    .hero-answer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+      max-width: 760px;
+      margin: 0;
+      padding: 24px 0 0;
+      border-top: 2px solid var(--ink);
+      list-style: none;
+    }
+
+    .hero-answer li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.48;
+    }
+
+    .hero-answer li::before {
+      content: "";
+      position: absolute;
+      top: 0.53em;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .hero-answer strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .hero-panel {
+      position: relative;
+      align-self: stretch;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      color: var(--paper-2);
+      background: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(238, 243, 240, 0.22);
+      pointer-events: none;
+    }
+
+    .hero-panel-top {
+      position: absolute;
+      top: 36px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #b8d1cb;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-panel h2 {
+      position: relative;
+      z-index: 1;
+      max-width: 410px;
+      margin-bottom: 16px;
+      font-family: var(--display);
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .hero-panel p {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
+      margin-bottom: 0;
+      color: #c9ddd8;
+      font-size: 15px;
+    }
+
+    .hero-axis {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      width: 1px;
+      height: 240px;
+      background: rgba(238, 243, 240, 0.22);
+    }
+
+    .hero-axis::before,
+    .hero-axis::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--teal-soft);
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hero-axis::before {
+      top: -7px;
+      background: var(--gold);
+    }
+
+    .hero-axis::after {
+      bottom: -7px;
+      background: var(--coral);
+    }
+
+    .hero-axis-label {
+      position: absolute;
+      top: 178px;
+      left: calc(50% + 18px);
+      color: #a8c5bf;
+      font-size: 12px;
+      writing-mode: vertical-rl;
+    }
+
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 66px;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .quick-strip article {
+      padding: 24px 28px 26px;
+      border-right: 1px solid var(--line);
+    }
+
+    .quick-strip article:last-child {
+      border-right: 0;
+    }
+
+    .quick-strip b {
+      display: block;
+      margin-bottom: 8px;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .quick-strip p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(160px, 0.34fr) minmax(0, 1fr);
+      gap: 50px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+
+    .section-index {
+      padding-top: 8px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      max-width: 850px;
+      margin-bottom: 16px;
+      font-family: var(--display);
+      font-size: clamp(36px, 4.8vw, 62px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading p {
+      max-width: 760px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    .figure-frame {
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+
+    .figure-frame img {
+      width: 100%;
+      border: 1px solid rgba(23, 52, 54, 0.08);
+    }
+
+    .figure-note {
+      display: grid;
+      grid-template-columns: minmax(160px, 0.32fr) minmax(0, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    .figure-note strong {
+      color: var(--ink);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 34px;
+    }
+
+    .method {
+      padding: 28px;
+      border-top: 4px solid var(--coral);
+      background: var(--paper-2);
+    }
+
+    .method.shell {
+      border-top-color: var(--teal);
+    }
+
+    .method h3 {
+      margin-bottom: 12px;
+      font-family: var(--display);
+      font-size: 31px;
+      font-weight: 500;
+    }
+
+    .method p {
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    .formula {
+      display: block;
+      margin: 18px 0;
+      padding: 18px 20px;
+      overflow-x: auto;
+      color: var(--ink);
+      background: var(--paper-3);
+      border-left: 4px solid var(--gold);
+      font-family: "STIX Two Text", "Times New Roman", serif;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.55;
+      white-space: nowrap;
+    }
+
+    .formula shell {
+      border-left-color: var(--teal);
+    }
+
+    sub,
+    sup {
+      line-height: 0;
+    }
+
+    .rule-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: 40px 0 0;
+      padding: 0;
+      border-top: 2px solid var(--ink);
+      list-style: none;
+    }
+
+    .rule-list li {
+      padding: 24px 22px 22px;
+      border-right: 1px solid var(--line);
+    }
+
+    .rule-list li:last-child {
+      border-right: 0;
+    }
+
+    .rule-list b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .rule-list span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .chooser {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 32px;
+      margin-top: 44px;
+      padding: 32px;
+      background: var(--ink);
+      color: var(--paper-2);
+    }
+
+    .chooser h3 {
+      margin-bottom: 8px;
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 500;
+    }
+
+    .chooser p {
+      color: #bfd3ce;
+    }
+
+    .chooser-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #c9ddd8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 38px 8px 12px;
+      color: var(--ink);
+      background: var(--paper-2);
+      border: 1px solid #b5c9c3;
+      border-radius: 0;
+    }
+
+    .choice-output {
+      grid-column: 1 / -1;
+      min-height: 112px;
+      padding: 18px 20px;
+      color: var(--ink);
+      background: var(--paper-2);
+      border-left: 5px solid var(--gold);
+    }
+
+    .choice-output strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 19px;
+    }
+
+    .choice-output p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .compare-table,
+    .keyword-table,
+    .strip-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper-2);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+    }
+
+    th,
+    td {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--ink);
+      background: var(--paper-3);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    td {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    td strong,
+    td code {
+      color: var(--ink);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    code {
+      padding: 0.14em 0.32em;
+      background: var(--gold-soft);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .same-problem {
+      display: grid;
+      grid-template-columns: 0.8fr 1fr 1fr;
+      gap: 0;
+      margin-top: 34px;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+
+    .same-problem > div {
+      padding: 28px;
+      border-right: 1px solid var(--line);
+    }
+
+    .same-problem > div:last-child {
+      border-right: 0;
+    }
+
+    .same-problem h3 {
+      margin-bottom: 12px;
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 500;
+    }
+
+    .same-problem p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .mini-callout {
+      margin: 18px 0 0;
+      padding: 16px 18px;
+      color: var(--ink);
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      font-size: 15px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .split h3 {
+      margin-top: 6px;
+      margin-bottom: 14px;
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 500;
+    }
+
+    .split p,
+    .split li {
+      color: var(--muted);
+    }
+
+    .checklist {
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      margin-bottom: 12px;
+      padding-left: 28px;
+    }
+
+    .checklist li::before {
+      content: "□";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .trig-rule {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .trig-rule article {
+      padding: 22px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+    }
+
+    .trig-rule b {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .trig-rule span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .exam-example {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 28px;
+      padding: 26px 0;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .exam-example:last-child {
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .exam-meta {
+      color: var(--coral);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .exam-example h3 {
+      margin-bottom: 10px;
+      font-family: var(--display);
+      font-size: 27px;
+      font-weight: 500;
+    }
+
+    .exam-example p {
+      color: var(--muted);
+    }
+
+    .keyword {
+      display: inline;
+      padding: 0.08em 0.3em;
+      color: var(--ink);
+      background: var(--gold-soft);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      font-weight: 700;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .quiz {
+      padding: 26px;
+      background: var(--paper-2);
+      border-top: 4px solid var(--teal);
+    }
+
+    .quiz p {
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .answers button {
+      min-height: 44px;
+      padding: 8px 14px;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line-dark);
+      cursor: pointer;
+    }
+
+    .answers button:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .answers button.correct {
+      color: white;
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .answers button.wrong {
+      color: white;
+      background: var(--coral);
+      border-color: var(--coral);
+    }
+
+    .feedback {
+      min-height: 52px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .sources {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 48px;
+    }
+
+    .source-list {
+      padding-left: 1.2em;
+      color: var(--muted);
+    }
+
+    .source-list li {
+      margin-bottom: 14px;
+    }
+
+    .source-note {
+      padding: 26px;
+      background: var(--ink);
+      color: var(--paper-2);
+    }
+
+    .source-note p {
+      color: #c5d8d3;
+    }
+
+    .source-note strong {
+      color: white;
+    }
+
+    footer {
+      padding: 38px 0 50px;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--paper-2);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer-row p {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .section-heading,
+      .chooser,
+      .split,
+      .sources {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-panel {
+        min-height: 380px;
+      }
+
+      .quick-strip,
+      .rule-list,
+      .trig-rule {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quick-strip article:nth-child(2),
+      .rule-list li:nth-child(2),
+      .trig-rule article:nth-child(2) {
+        border-right: 0;
+      }
+
+      .quick-strip article:nth-child(-n+2),
+      .rule-list li:nth-child(-n+2),
+      .trig-rule article:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .same-problem {
+        grid-template-columns: 1fr;
+      }
+
+      .same-problem > div {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .same-problem > div:last-child {
+        border-bottom: 0;
+      }
+
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        font-size: 16px;
+      }
+
+      .wrap {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .nav-row {
+        min-height: 62px;
+        align-items: flex-start;
+        padding: 14px 0 10px;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 16px;
+        padding-bottom: 2px;
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      h1 {
+        font-size: clamp(45px, 16vw, 66px);
+      }
+
+      .hero-answer,
+      .quick-strip,
+      .method-grid,
+      .rule-list,
+      .chooser-fields,
+      .trig-rule {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-answer li,
+      .quick-strip article,
+      .rule-list li,
+      .trig-rule article {
+        border-right: 0;
+      }
+
+      .quick-strip article,
+      .rule-list li,
+      .trig-rule article {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .quick-strip article:last-child,
+      .rule-list li:last-child,
+      .trig-rule article:last-child {
+        border-bottom: 0;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .section-heading {
+        gap: 12px;
+        margin-bottom: 30px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(34px, 10vw, 48px);
+      }
+
+      .figure-frame {
+        padding: 6px;
+      }
+
+      .figure-note,
+      .exam-example {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .chooser,
+      .method,
+      .quiz {
+        padding: 22px;
+      }
+
+      .chooser-fields,
+      .field:first-child,
+      .choice-output {
+        grid-column: auto;
+      }
+
+      .footer-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media print {
+      .site-head,
+      .chooser,
+      .quiz-grid,
+      .skip-link {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+
+      section {
+        break-inside: avoid;
+        padding: 40px 0;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-head">
+    <div class="wrap nav-row">
+      <div class="brand">
+        <strong>Rotation Lab</strong>
+        <span>MATH1014 · area &amp; volume</span>
+      </div>
+      <nav class="nav-links" aria-label="頁面導覽">
+        <a href="#decision">判讀</a>
+        <a href="#area">Area</a>
+        <a href="#disk">Disk / Washer</a>
+        <a href="#shell">Shell</a>
+        <a href="#trig">Trig</a>
+        <a href="#exam">Exam</a>
+        <a href="#check">自測</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">從「切片方向」判讀，不用猜方法</p>
+            <h1 id="hero-title">Disk / Washer <span class="slash">或</span> Shell？</h1>
+            <p class="hero-lede">
+              你不需要先記住每個公式。先看旋轉軸，再問：代表切片是垂直軸，還是平行軸？這一個問題，通常就能把方法縮到一個。
+            </p>
+            <ul class="hero-answer">
+              <li><strong>垂直旋轉軸</strong>切片在截面掃成圓或圓環，Disk / Washer。</li>
+              <li><strong>平行旋轉軸</strong>切片掃成空心圓柱，Shell。</li>
+              <li><strong>無旋轉</strong>只切面積，寫「上減下」或「右減左」。</li>
+              <li><strong>兩個都可行</strong>選交點、反解、半徑最好寫的那個。</li>
+            </ul>
+          </div>
+          <aside class="hero-panel" aria-label="方法核心">
+            <div class="hero-panel-top">
+              <span>先畫圖</span>
+              <span>再量距離</span>
+            </div>
+            <div class="hero-axis" aria-hidden="true"></div>
+            <span class="hero-axis-label" aria-hidden="true">axis of revolution</span>
+            <h2>切片垂直軸，切香腸。<br>切片平行軸，剝洋蔥。</h2>
+            <p>
+              Disk / Washer 的半徑從旋轉軸量起。Shell 的半徑也從旋轉軸量起，但它的「高」是剝下那一層的長度。
+            </p>
+          </aside>
+        </div>
+
+        <div class="quick-strip" aria-label="三句總結">
+          <article>
+            <b>Area</b>
+            <p>垂直條：高 = 上 − 下，寬 = dx。水平條：長 = 右 − 左，厚 = dy。</p>
+          </article>
+          <article>
+            <b>Disk / Washer</b>
+            <p>截面面積是 πR²，若有洞就減 πr²。R、r 都是到旋轉軸的距離。</p>
+          </article>
+          <article>
+            <b>Shell</b>
+            <p>把圓柱殼剪開攤平。體積元 = 周長 × 高 × 厚 = 2πr · h · dr。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="decision" aria-labelledby="decision-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-index">01 / 判讀順序</div>
+          <div>
+            <h2 id="decision-title">先問「切片怎麼放」，不是先問「繞哪個軸」</h2>
+            <p>
+              「繞 y 軸」不是 Shell 的暗號。若曲線容易反解成 x = g(y)，Disk / Washer 也可能更短。真正要比較的是：哪個方向的切片能讓半徑、高度與上下限一次寫清楚。
+            </p>
+          </div>
+        </div>
+
+        <figure class="figure-frame">
+          <img src="assets/disk_shell_guide/decision_tree.png" alt="四個簡化圖示並列比較 Area、Cross-section、Disk 或 Washer 與 Shell 的核心幾何。">
+        </figure>
+
+        <ol class="rule-list">
+          <li>
+            <b>1. 求 area？</b>
+            <span>固定一個方向，找交點，再寫上減下或右減左。交點之間若翻轉，拆段相加。</span>
+          </li>
+          <li>
+            <b>2. 有指定 cross-section？</b>
+            <span>不要再找旋轉半徑。先寫該形狀面積 A(x)，最後 V = ∫ A(x) dx。</span>
+          </li>
+          <li>
+            <b>3. 切片垂直軸？</b>
+            <span>Disk / Washer。R 與 r 都從旋轉軸量，不是從 x 軸或 y 軸隨便抄座標。</span>
+          </li>
+          <li>
+            <b>4. 切片平行軸？</b>
+            <span>Shell。半徑是到軸的距離，高是垂直於軸的跨度，厚度是 dx 或 dy。</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="area" aria-labelledby="area-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-index">02 / Area</div>
+          <div>
+            <h2 id="area-title">哪個是高、哪個是底？先看你的代表切片</h2>
+            <p>
+              面積題沒有一個永恆的「底」與「高」。你先選垂直條或水平條，再決定兩個尺寸。題目叫你 vertical strip，高就是同一 x 的上減下；叫你 horizontal strip，長就是同一 y 的右減左。
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="strip-table">
+            <thead>
+              <tr>
+                <th>代表切片</th>
+                <th>兩個尺寸</th>
+                <th>積分</th>
+                <th>何時改用另一個方向</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>垂直條</strong></td>
+                <td>高 = top − bottom；寬 = <code>dx</code></td>
+                <td><code>A = ∫ (上 − 下) dx</code></td>
+                <td>同一 x 需要拆成左右多段，或曲線是 <code>x = g(y)</code> 形式。</td>
+              </tr>
+              <tr>
+                <td><strong>水平條</strong></td>
+                <td>長 = right − left；厚 = <code>dy</code></td>
+                <td><code>A = ∫ (右 − 左) dy</code></td>
+                <td>同一 y 對應兩個以上 x，或反解 x 變成根號、分支時。</td>
+              </tr>
+              <tr>
+                <td><strong>交點翻轉</strong></td>
+                <td>每段固定誰在上、誰在下</td>
+                <td><code>A = ∫ |f − g| dx</code>，實際要拆段</td>
+                <td>像 sin x 與 cos x，在區間中間交換上下。</td>
+              </tr>
+              <tr>
+                <td><strong>給定 x 邊界</strong></td>
+                <td>只判上下，不必解交點</td>
+                <td><code>A = ∫<sub>a</sub><sup>b</sup> (上 − 下) dx</code></td>
+                <td>若邊界寫成 y = c, d，就改用 dy。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split" style="margin-top: 48px;">
+          <div>
+            <h3>畫圖時只做三件事</h3>
+            <ul class="checklist">
+              <li>標出兩條曲線的交點，因為上下可能在交點換人。</li>
+              <li>在交點之間取一個測試點，實際比較函數值，不靠印象。</li>
+              <li>畫一條代表窄條，標上兩個尺寸。若尺寸寫不出來，換方向。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>常見誤判</h3>
+            <p>
+              看到「area under the graph」就直接積 f(x)，卻忽略了下方邊界不是 y = 0。看到「enclosed」就直接從 0 積到 1，卻沒有解交點。看到曲線很美就假設它一直在上，卻沒有驗證翻轉。
+            </p>
+            <p class="mini-callout">
+              面積一定非負。若算到負值，先檢查上下或左右是否寫反，不要直接把答案改成正數。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="disk" aria-labelledby="disk-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-index">03 / Disk &amp; Washer</div>
+          <div>
+            <h2 id="disk-title">把切片轉一圈，看看截面是圓，還是圓環</h2>
+            <p>
+              切片垂直旋轉軸時，截面從軸向外掃成圓。若區域貼著旋轉軸，內半徑 r = 0，就是 Disk；若區域離軸有一段距離，截面中間有洞，就是 Washer。
+            </p>
+          </div>
+        </div>
+
+        <figure class="figure-frame">
+          <img src="assets/disk_shell_guide/axis_radius_cases.png" alt="四種旋轉軸位置下，半徑 R 都畫成點到旋轉軸的距離。">
+        </figure>
+        <div class="figure-note">
+          <strong>半徑的定義</strong>
+          <span>
+            半徑是「代表曲線到旋轉軸」的垂直距離。軸是 y = 0 時，y 值就是距離；軸是 y = 2 時，距離是 2 − y。軸是 x = 2 時，距離是 2 − x。
+          </span>
+        </div>
+
+        <div class="method-grid">
+          <article class="method">
+            <h3>Disk：內半徑是 0</h3>
+            <p>
+              單一曲線與旋轉軸圍成區域，轉軸穿過區域邊界，截面沒有洞。
+            </p>
+            <code class="formula">V = π∫<sub>a</sub><sup>b</sup> (radius)<sup>2</sup> d(axis coordinate)</code>
+            <p>
+              例：y = √x，0 ≤ x ≤ 1，繞 x 軸。半徑是 y = √x，所以 V = π∫<sub>0</sub><sup>1</sup> x dx = π/2。
+            </p>
+          </article>
+          <article class="method">
+            <h3>Washer：外圓減內圓</h3>
+            <p>
+              兩條曲線圍成區域，旋轉後截面有洞。先找交點，再判斷哪條曲線離軸較遠。
+            </p>
+            <code class="formula">V = π∫<sub>a</sub><sup>b</sup> (R<sup>2</sup> − r<sup>2</sup>) d(axis coordinate)</code>
+            <p>
+              Disk 是 Washer 的特例：r = 0。不要把它們當兩套完全不同的公式。
+            </p>
+          </article>
+        </div>
+
+        <figure class="figure-frame" style="margin-top: 34px;">
+          <img src="assets/disk_shell_guide/slice_orientation.png" alt="同一區域的垂直代表切片對應 Shell，水平代表切片對應 Washer。">
+        </figure>
+
+        <div class="same-problem">
+          <div>
+            <h3>同一題，兩法</h3>
+            <p>
+              區域：x² ≤ y ≤ x，0 ≤ x ≤ 1。繞 y 軸旋轉。
+            </p>
+          </div>
+          <div>
+            <h3>Shell：垂直切片</h3>
+            <p>半徑 = x，高 = x − x²，厚度 = dx。</p>
+            <code class="formula">V = 2π∫<sub>0</sub><sup>1</sup> x(x − x<sup>2</sup>) dx = π/6</code>
+          </div>
+          <div>
+            <h3>Washer：水平切片</h3>
+            <p>外半徑 = √y，內半徑 = y，厚度 = dy。</p>
+            <code class="formula">V = π∫<sub>0</sub><sup>1</sup> [(√y)<sup>2</sup> − y<sup>2</sup>] dy = π/6</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shell" aria-labelledby="shell-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-index">04 / Shell</div>
+          <div>
+            <h2 id="shell-title">Shell 是一個被剪開的圓柱，不是第二個神秘積分</h2>
+            <p>
+              一層殼的厚度是 Δr。把它沿母線剪開攤平，周長 2πr 變成矩形的長，原本的跨度 h 變成矩形的另一邊。所以體積是周長乘高再乘厚。
+            </p>
+          </div>
+        </div>
+
+        <figure class="figure-frame">
+          <img src="assets/disk_shell_guide/shell_unroll.png" alt="一層圓柱殼剪開攤平成矩形，長為 2 圓周率 r，高為 h，厚度為 dr。">
+        </figure>
+
+        <div class="split" style="margin-top: 42px;">
+          <div>
+            <h3>四個位置，不要互相抄</h3>
+            <div class="table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>旋轉軸</th>
+                    <th>Shell 積分變數</th>
+                    <th>半徑</th>
+                    <th>高度</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>垂直軸 x = c</td>
+                    <td><code>dx</code></td>
+                    <td><code>|x − c|</code></td>
+                    <td>上曲線 − 下曲線</td>
+                  </tr>
+                  <tr>
+                    <td>水平軸 y = c</td>
+                    <td><code>dy</code></td>
+                    <td><code>|y − c|</code></td>
+                    <td>右曲線 − 左曲線</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>何時 Shell 真的比較好</h3>
+            <ul class="checklist">
+              <li>反解 x = g(y) 很醜，例如三次式、e<sup>−x²</sup>。</li>
+              <li>同一個 y 對到多段 x，Washer 要拆很多段。</li>
+              <li>一個垂直切片就能涵蓋整個區域，半徑與高度都直接可寫。</li>
+              <li>旋轉軸是 x = 2、y = 2 這類平移線，距離比反解更容易寫。</li>
+            </ul>
+            <p class="mini-callout">
+              半徑不是「x」本身。若旋轉軸是 x = 2，代表切片在 x = 0.6，半徑是 |0.6 − 2| = 1.4。先量距離，再平方。
+            </p>
+          </div>
+        </div>
+
+        <div class="chooser" aria-labelledby="chooser-title">
+          <div>
+            <h3 id="chooser-title">方法選擇器</h3>
+            <p>
+              選題型、切片方向與反解難度。結果只提示「先試哪個」，最後仍要比較哪個積分更好寫。
+            </p>
+          </div>
+          <div class="chooser-fields">
+            <div class="field">
+              <label for="task-select">題目在求什麼？</label>
+              <select id="task-select">
+                <option value="rotate">旋轉體體積</option>
+                <option value="area">兩曲線間面積</option>
+                <option value="cross">已指定 cross-section 面積</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="slice-select">代表切片相對旋轉軸？</label>
+              <select id="slice-select">
+                <option value="undecided">還不確定</option>
+                <option value="perpendicular">垂直</option>
+                <option value="parallel">平行</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inverse-select">反解 x = g(y) 容易嗎？</label>
+              <select id="inverse-select">
+                <option value="easy">容易</option>
+                <option value="hard">困難或會拆段</option>
+              </select>
+            </div>
+            <div class="choice-output" id="choice-output" aria-live="polite">
+              <strong>先畫區域，標出旋轉軸與交點。</strong>
+              <p>再從垂直與平行兩個切片方向各寫一次半徑、高度及積分，選最短的。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trig" aria-labelledby="trig-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-index">05 / Trig curves</div>
+          <div>
+            <h2 id="trig-title">三角函數不是靠「看起來誰高」，而是靠交點與平移</h2>
+            <p>
+              Graph transformation 幫你看形狀、週期、零點和位置，但兩條不同的 trig 曲線誰在上，最後仍要用交點和測試點判斷。你不需要「一眼看出」，照順序算就可以。
+            </p>
+          </div>
+        </div>
+
+        <figure class="figure-frame">
+          <img src="assets/disk_shell_guide/trig_shift_region.png" alt="sin x 與 cos x 在 0 到 pi/2 的區域，於 pi/4 左右交換上下位置。">
+        </figure>
+
+        <div class="trig-rule">
+          <article>
+            <b>振幅</b>
+            <span>前面的係數改變上下範圍。振幅只影響高度，不會自動改變交點。</span>
+          </article>
+          <article>
+            <b>週期</b>
+            <span>sin(kx) 的週期是 2π/|k|。週期變短，交點可能變多。</span>
+          </article>
+          <article>
+            <b>水平平移</b>
+            <span>sin(k(x − c)) 向右平移 c。cos x = sin(x + π/2)，向左平移 π/2。</span>
+          </article>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3>在 0 ≤ x ≤ π/2 的區域</h3>
+            <p>
+              sin x = cos x 在 x = π/4。左半段 cos x 在上，右半段 sin x 在上。若題目只寫「area enclosed」，你必須拆成兩段，或積絕對值。
+            </p>
+            <code class="formula">A = ∫<sub>0</sub><sup>π/2</sup> |sin x − cos x| dx = 2√2 − 2</code>
+          </div>
+          <div>
+            <h3>旋轉後不要讓正負抵消</h3>
+            <p>
+              同一區域繞 x 軸旋轉，Washer 的外半徑與內半徑也會在交點換人。若直接積 cos²x − sin²x，左右兩個貢獻會抵消成 0，體積不可能為 0。
+            </p>
+            <code class="formula">V = π∫<sub>0</sub><sup>π/2</sup> |cos<sup>2</sup>x − sin<sup>2</sup>x| dx = π</code>
+          </div>
+        </div>
+
+        <figure class="figure-frame" style="margin-top: 34px;">
+          <img src="assets/disk_shell_guide/trig_washer_cancellation.png" alt="cos 平方減 sin 平方在 0 到 pi/2 先正後負，提示 Washer 不可直接忽略分段。">
+        </figure>
+
+        <div class="method-grid">
+          <article class="method" style="grid-column: 1 / -1; border-top-color: var(--gold);">
+            <h3>2023 Final Q2：不用先看出來，照四步做</h3>
+            <p>
+              比較 <code>2 sin 2x</code> 與 <code>tan x sec²x</code>，區間是
+              <code>0 ≤ x ≤ π/4</code>。這題的「前者在上」不是圖形直覺，而是先解交點，再代一個測試點得到的。
+            </p>
+
+            <figure class="figure-frame" style="margin: 22px 0 26px;">
+              <img src="assets/disk_shell_guide/trig_q2_compare.png" alt="2023 Final Q2 的兩條 trig 曲線在 0 到 pi/4 的比較，測試點 pi/8 顯示前者在上。">
+            </figure>
+
+            <div class="table-wrap" style="margin-bottom: 26px;">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>x</th>
+                    <th>2 sin 2x</th>
+                    <th>tan x sec²x</th>
+                    <th>誰在上</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>0</code></td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>交於端點</td>
+                  </tr>
+                  <tr>
+                    <td><code>π/8</code></td>
+                    <td>約 1.414</td>
+                    <td>約 0.485</td>
+                    <td><strong>2 sin 2x 在上</strong></td>
+                  </tr>
+                  <tr>
+                    <td><code>π/4</code></td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>交於端點</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="split">
+              <div>
+                <h3>1. 先解交點</h3>
+                <p>把所有 trig 寫成 sin x 與 cos x：</p>
+                <code class="formula">2 sin 2x = 4 sin x cos x</code>
+                <code class="formula">tan x sec²x = sin x / cos³x</code>
+                <p>令兩式相等：</p>
+                <code class="formula">4 sin x cos x = sin x / cos³x</code>
+                <p>
+                  在 <code>(0, π/4]</code> 裡 <code>sin x &gt; 0</code>、<code>cos x &gt; 0</code>，所以可以約掉 sin x，得到
+                  <code>4 cos⁴x = 1</code>，也就是 <code>cos x = 1/√2</code>，因此交點是
+                  <code>x = π/4</code>。<code>x = 0</code> 是另一個端點交點，要分開看，不能在 sin x = 0 時直接約掉。
+                </p>
+              </div>
+              <div>
+                <h3>2. 再取測試點判斷上下</h3>
+                <p>
+                  在兩個交點之間取最容易算的 <code>x = π/8</code>。由上面的表，
+                  <code>1.414 &gt; 0.485</code>，所以區間內部是
+                  <code>2 sin 2x</code> 在上。
+                </p>
+                <p>
+                  為什麼一個測試點就夠？因為在 <code>(0, π/4)</code> 內沒有其他交點；兩條連續曲線只能在交點換上下。
+                </p>
+                <p class="mini-callout">
+                  Graph transformation 告訴你形狀，測試點告訴你哪條在上。兩件事分開做，就不需要猜。
+                </p>
+              </div>
+            </div>
+
+            <div class="trig-rule">
+              <article>
+                <b>sin 2x 的變形</b>
+                <span>把 sin x 水平壓縮一半，週期從 2π 變成 π。2 sin 2x 再垂直拉成兩倍高。</span>
+              </article>
+              <article>
+                <b>cos x 的變形</b>
+                <span>cos x = sin(x + π/2)，是 sin x 向左平移 π/2。這解釋交點位置，不直接決定大小。</span>
+              </article>
+              <article>
+                <b>tan x sec²x</b>
+                <span>它不是簡單的振幅或平移。要知道誰高，還是解交點並代測試點。</span>
+              </article>
+            </div>
+
+            <h3>3. 最後才寫上減下</h3>
+            <code class="formula">A = ∫<sub>0</sub><sup>π/4</sup> (2 sin 2x − tan x sec<sup>2</sup>x) dx</code>
+            <p>
+              積分結果是 <code>1 − 1/2 = 1/2</code>。這一步用到的只有「上減下」，不需要再重新猜誰在上。
+            </p>
+          </article>
+          <article class="method shell">
+            <h3>2024 Final Q2 的簡化</h3>
+            <p>
+              3 sin 2x = 6 sin x cos x，另一條是 sin x cos²x。約掉 sin x 後，交點在 cos x = 0，也就是右端點 π/2。
+            </p>
+            <code class="formula">A = ∫<sub>0</sub><sup>π/2</sup> (6 sin x cos x − sin x cos<sup>2</sup>x) dx = 8/3</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="exam" aria-labelledby="exam-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-index">06 / Exam keywords</div>
+          <div>
+            <h2 id="exam-title">考試先圈動詞與幾何詞，再決定寫哪個積分</h2>
+            <p>
+              題目很少直接寫「請用 Washer」。看到關鍵詞後，先選 method，再寫積分。下面兩張表就是考試時的直接對照，不需要先猜。
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px; font-family: var(--display); font-size: 32px; font-weight: 500;">
+          先看旋轉軸 × 切片方向
+        </h3>
+        <div class="table-wrap" style="margin-bottom: 40px;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>旋轉軸</th>
+                <th>垂直代表切片</th>
+                <th>水平代表切片</th>
+                <th>考試首選</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>x 軸</strong></td>
+                <td><strong>Disk / Washer</strong><br><code>dx</code></td>
+                <td><strong>Shell</strong><br><code>dy</code></td>
+                <td>題目已給 <code>y = f(x)</code> 時，先試 Disk / Washer。</td>
+              </tr>
+              <tr>
+                <td><strong>y 軸</strong></td>
+                <td><strong>Shell</strong><br><code>dx</code></td>
+                <td><strong>Disk / Washer</strong><br><code>dy</code></td>
+                <td>區域在 <code>y = f(x)</code> 下方時，先試 Shell；若 <code>x = g(y)</code> 很容易，才先試 Washer。</td>
+              </tr>
+              <tr>
+                <td><strong>平移軸</strong><br><code>x = c</code> 或 <code>y = c</code></td>
+                <td>Shell<br>半徑 <code>|x − c|</code></td>
+                <td>Shell<br>半徑 <code>|y − c|</code></td>
+                <td>若半徑只是到軸的距離、面積又好切，Shell 常比 Disk / Washer 直接。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mini-callout" style="margin-top: 0;">
+          <strong>一句話判法：</strong>切片垂直旋轉軸，選 Disk / Washer；切片平行旋轉軸，選 Shell。最後再比較哪個積分不需要醜反解或拆很多段。
+        </p>
+
+        <h3 style="margin: 38px 0 14px; font-family: var(--display); font-size: 32px; font-weight: 500;">
+          看到這句，先用這個 method
+        </h3>
+        <div class="table-wrap">
+          <table class="keyword-table">
+            <thead>
+              <tr>
+                <th>題目關鍵詞</th>
+                <th>先選哪個 method</th>
+                <th>積分先長這樣</th>
+                <th>什麼情況換招</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="keyword">area between / region enclosed</span></td>
+                <td><strong>Area integral</strong><br>不是 Disk / Washer / Shell</td>
+                <td><code>A = ∫(上 − 下) dx</code><br>或 <code>A = ∫(右 − 左) dy</code></td>
+                <td>上下會翻轉就拆段；垂直條要拆很多段就改 <code>dy</code>。</td>
+              </tr>
+              <tr>
+                <td><span class="keyword">bounded by / over the interval</span></td>
+                <td>這句話本身不定 method；先看是 area 還是 volume。</td>
+                <td>Area 就用上減下；volume 才進 Disk / Washer 或 Shell。</td>
+                <td>若還有 <code>rotated about</code>，method 由旋轉軸與切片方向決定。</td>
+              </tr>
+              <tr>
+                <td><span class="keyword">cross-sections perpendicular to ...</span></td>
+                <td><strong>Slicing</strong><br>不是 Disk / Shell</td>
+                <td><code>V = ∫ A(x) dx</code></td>
+                <td>若截面形狀不是圓，千萬不要加 π；先寫三角形、正方形或半圓的面積。</td>
+              </tr>
+              <tr>
+                <td><span class="keyword">cylindrical shells</span></td>
+                <td><strong>Shell</strong><br>題目已指定</td>
+                <td><code>V = 2π∫ r h d(thick)</code></td>
+                <td>垂直軸用 <code>dx</code>、半徑 <code>|x − c|</code>；水平軸用 <code>dy</code>、半徑 <code>|y − c|</code>。</td>
+              </tr>
+              <tr>
+                <td><span class="keyword">rotated about the x-axis</span></td>
+                <td><strong>先試 Disk / Washer</strong><br><code>dx</code>，垂直切片</td>
+                <td><code>V = π∫(R² − r²) dx</code></td>
+                <td>若水平切片能一次寫出，Shell 也可用：<code>2π∫ y(右 − 左) dy</code>。</td>
+              </tr>
+              <tr>
+                <td><span class="keyword">rotated about the y-axis</span></td>
+                <td><strong>先試 Shell</strong><br><code>dx</code>，垂直切片</td>
+                <td><code>V = 2π∫ x(上 − 下) dx</code></td>
+                <td>若 <code>x = g(y)</code> 很容易，Washer 也可能更短：<code>π∫(R² − r²) dy</code>。</td>
+              </tr>
+              <tr>
+                <td><span class="keyword">solid of revolution</span></td>
+                <td><strong>Disk / Washer 或 Shell</strong><br>兩者都可能</td>
+                <td>先看旋轉軸；再比較垂直與水平切片。</td>
+                <td>不要因為看到 solid 就直接選 Disk；若反解困難，Shell 往往更省。</td>
+              </tr>
+              <tr>
+                <td><span class="keyword">finite volume</span></td>
+                <td><strong>幾何 method 不變</strong><br>額外處理 improper integral</td>
+                <td>繞 y 軸且 <code>y = f(x)</code>：先寫 <code>2π∫ x f(x) dx</code>。</td>
+                <td>繞 x 軸則先寫 <code>π∫ f(x)² dx</code>；最後再判斷哪個積分收斂。</td>
+              </tr>
+              <tr>
+                <td><span class="keyword">region under the graph</span></td>
+                <td><strong>看旋轉軸</strong><br>y 軸 Shell；x 軸 Disk</td>
+                <td>y 軸：<code>2π∫ x f(x) dx</code><br>x 軸：<code>π∫ f(x)² dx</code></td>
+                <td>下邊界若不是 <code>y = 0</code>，Shell 高度與 Washer 內半徑都要改。</td>
+              </tr>
+              <tr>
+                <td><span class="keyword">rotated about x = c / y = c</span></td>
+                <td><strong>先試 Shell</strong><br>半徑寫成到軸的距離</td>
+                <td>垂直軸：<code>2π∫|x−c|h dx</code><br>水平軸：<code>2π∫|y−c|h dy</code></td>
+                <td>若外、內半徑直接可寫，Washer 也可以；比較哪一種少拆段。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 46px;">
+          <div class="exam-example">
+            <div class="exam-meta">2023 Final · Q5</div>
+            <div>
+              <h3>y = 1/(x² + 1)²，繞 y 軸，0 ≤ x &lt; ∞</h3>
+              <p>
+                關鍵詞是 rotated about y-axis 與 improper。反解 x 很醜，垂直切片只要半徑 x、高度 f(x)。用 Shell 得
+                <span class="keyword">2π∫ x f(x) dx</span>。
+              </p>
+              <code class="formula">V = 2π∫<sub>0</sub><sup>∞</sup> x/(x<sup>2</sup> + 1)<sup>2</sup> dx = π</code>
+            </div>
+          </div>
+
+          <div class="exam-example">
+            <div class="exam-meta">2024 Final · Q6</div>
+            <div>
+              <h3>y = 2/√(x² + 4)，繞 x 軸，0 ≤ x &lt; ∞</h3>
+              <p>
+                繞水平軸，垂直切片直接掃成 Disk。半徑就是 f(x)，不需要反解。這個題目選 Disk 比 Shell 直接。
+              </p>
+              <code class="formula">V = π∫<sub>0</sub><sup>∞</sup> [2/√(x<sup>2</sup> + 4)]<sup>2</sup> dx = π<sup>2</sup></code>
+            </div>
+          </div>
+
+          <div class="exam-example">
+            <div class="exam-meta">2024 Final · Q17(b)</div>
+            <div>
+              <h3>面積繞 y 軸，問體積是否有限</h3>
+              <p>
+                f(x) = ln(1 + e<sup>2x</sup>)/e<sup>2x</sup>。當 x 很大，f(x) 約為 2x e<sup>−2x</sup>，而 Shell 的積分多乘一個 x。就算函數不快速衰減，也要直接檢查
+                <span class="keyword">∫ x f(x) dx</span> 是否收斂。
+              </p>
+              <p class="mini-callout">
+                題目問 finite volume 時，先寫出方法對應的積分。不要只看 f(x) 本身，因為 Shell 多乘 x，Disk 卻是乘 f(x)²。
+              </p>
+            </div>
+          </div>
+
+          <div class="exam-example">
+            <div class="exam-meta">Sample Final · Q18</div>
+            <div>
+              <h3>同一面積分別繞 x 軸與 y 軸</h3>
+              <p>
+                繞 x 軸用 Disk，積 f(x)²；繞 y 軸用 Shell，積 x f(x)。兩條路徑的收斂速度不同，所以要分別判斷。
+              </p>
+              <code class="formula">V<sub>x</sub> = π∫ f(x)<sup>2</sup> dx，V<sub>y</sub> = 2π∫ x f(x) dx</code>
+            </div>
+          </div>
+
+          <div class="exam-example">
+            <div class="exam-meta">Mock Final 1 · Q5</div>
+            <div>
+              <h3>y = x²，0 ≤ x ≤ 2，繞 y 軸</h3>
+              <p>
+                反解成 x = √y 也可以，但垂直切片更短：半徑 x、高度 x²、厚度 dx。
+              </p>
+              <code class="formula">V = 2π∫<sub>0</sub><sup>2</sup> x · x<sup>2</sup> dx = 8π</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="check" aria-labelledby="check-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-index">07 / Self-check</div>
+          <div>
+            <h2 id="check-title">用五題檢查：你是不是真的看懂了切片</h2>
+            <p>
+              這些題目只驗證判讀，不要求完整積分。先講出「哪個方向、哪個量是半徑、哪個量是高」，再動手算。
+            </p>
+          </div>
+        </div>
+
+        <div class="quiz-grid">
+          <article class="quiz" data-answer="vertical">
+            <p>1. x² ≤ y ≤ x 繞 y 軸。哪個代表切片會掃成 Shell？</p>
+            <div class="answers">
+              <button type="button" data-choice="vertical">垂直切片</button>
+              <button type="button" data-choice="horizontal">水平切片</button>
+            </div>
+            <div class="feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz" data-answer="dy-right-left">
+            <p>2. 繞 x 軸改用 Shell，應該用哪個積分元？</p>
+            <div class="answers">
+              <button type="button" data-choice="dx-top-bottom">2πx · (上 − 下) dx</button>
+              <button type="button" data-choice="dy-right-left">2πy · (右 − 左) dy</button>
+            </div>
+            <div class="feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz" data-answer="two-minus-x">
+            <p>3. 繞直線 x = 2 旋轉，Shell 半徑是什麼？</p>
+            <div class="answers">
+              <button type="button" data-choice="x">x</button>
+              <button type="button" data-choice="two-minus-x">2 − x</button>
+              <button type="button" data-choice="two-plus-x">2 + x</button>
+            </div>
+            <div class="feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz" data-answer="x-squared">
+            <p>4. 區域在 y = x² 與 y = 0 之間，0 ≤ x ≤ 2，繞 y 軸。Shell 高度是什麼？</p>
+            <div class="answers">
+              <button type="button" data-choice="x">x</button>
+              <button type="button" data-choice="x-squared">x²</button>
+              <button type="button" data-choice="four-minus-x-squared">4 − x²</button>
+            </div>
+            <div class="feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz" data-answer="split-pi-4">
+            <p>5. sin x 與 cos x 在 0 ≤ x ≤ π/2。求面積時最關鍵的動作是什麼？</p>
+            <div class="answers">
+              <button type="button" data-choice="use-cos-only">只積 cos x</button>
+              <button type="button" data-choice="split-pi-4">在 π/4 拆段</button>
+              <button type="button" data-choice="multiply-two">直接乘 2</button>
+            </div>
+            <div class="feedback" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <div class="split" style="margin-top: 48px;">
+          <div>
+            <h3>考場 60 秒流程</h3>
+            <ol>
+              <li>畫區域，標出旋轉軸。</li>
+              <li>解交點。若多個，標在圖上。</li>
+              <li>取測試點決定上下或左右。</li>
+              <li>試垂直切片，寫半徑與高度。</li>
+              <li>試平行切片，寫半徑與高度。</li>
+              <li>選積分較短的那個。</li>
+              <li>檢查每個長度是否非負。</li>
+              <li>若函數會翻轉，拆段或加絕對值。</li>
+            </ol>
+          </div>
+          <div>
+            <h3>三個不能忘</h3>
+            <p>
+              半徑量到旋轉軸，不是抄座標。高度或長度是同一切片內的跨度。交點是分段點，不是裝飾。
+            </p>
+            <p class="mini-callout">
+              如果兩法都能算，答案要相同。若不一樣，先檢查半徑、高度與上下限，不要急著重算整條積分。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-index">08 / Sources</div>
+          <div>
+            <h2 id="sources-title">教材邊界與來源</h2>
+            <p>
+              本頁只整理 area 與 volume。沒有把 polarity、series、work 或 surface area 的內容混進來。
+            </p>
+          </div>
+        </div>
+
+        <div class="sources">
+          <ul class="source-list">
+            <li>
+              <a href="講義/L03_Areas_between_Curves.md">L03 Areas between Curves</a>，來源 lecture p.2–18，包含 top minus bottom、交點、翻轉、dy 積分與對稱。
+            </li>
+            <li>
+              <a href="testing/L04_Volumes_by_Slicing.md">L04 Volumes by Slicing</a>，來源 lecture p.1–11 與 L03 lecture p.19–24，包含 cross-section、Disk、Washer。
+            </li>
+            <li>
+              <a href="講義/L05_Volumes_by_Cylindrical_Shells.md">L05 Volumes by Cylindrical Shells</a>，來源 lecture p.12–23，加上 20260915 lecture p.2。
+            </li>
+            <li>
+              <a href="濃縮/Crash_L05_Volumes_by_Cylindrical_Shells.md">Crash L05</a>，用來交叉檢查「切刀平行軸 = Shell，垂直軸 = Disk / Washer」的判讀。
+            </li>
+          </ul>
+          <aside class="source-note">
+            <p><strong>Tutorial 邊界</strong></p>
+            <p>
+              L03、L04、L05 的現有整理明確標示沒有對應 tutorial。Tutorial_08、09、10 不在這三講的範圍，所以本頁沒有硬湊 tutorial 題。
+            </p>
+            <p><strong>Exam 邊界</strong></p>
+            <p>
+              本頁使用 2023 final、2024 final、sample final 與兩份 mock final 的 area / volume 題。題目頁碼已放在各例標題旁，沒有加入其他章節的計算。
+            </p>
+            <p><strong>圖形</strong></p>
+            <p>
+              全部圖形由本專案的 matplotlib 腳本生成，沒有外部截圖或手繪替代。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <p>MATH1014 · Disk / Washer / Shell decision lab</p>
+      <p>只讀 area 與 volume 相關講義、濃縮筆記與考試題。</p>
+    </div>
+  </footer>
+
+  <script>
+    const task = document.getElementById("task-select");
+    const slice = document.getElementById("slice-select");
+    const inverse = document.getElementById("inverse-select");
+    const output = document.getElementById("choice-output");
+
+    function updateChoice() {
+      const selectedTask = task.value;
+      const selectedSlice = slice.value;
+      const selectedInverse = inverse.value;
+      let title = "";
+      let body = "";
+
+      if (selectedTask === "area") {
+        title = "先不要選 Disk / Shell";
+        body = "這是 area。畫垂直條與水平條各一次，選「上 − 下」或「右 − 左」最容易寫的方向。若曲線會交叉，先解交點再拆段。";
+      } else if (selectedTask === "cross") {
+        title = "先用 Slicing：V = ∫ A(x) dx";
+        body = "題目已指定 cross-section 形狀。先寫該形狀的面積 A(x)，再用圓方程、相似三角形或角度把邊長寫成 x 的函數。";
+      } else if (selectedSlice === "perpendicular") {
+        title = "先用 Disk / Washer";
+        body = selectedInverse === "hard"
+          ? "垂直切片會得到 Disk / Washer，但反解或拆段可能很花時間。先寫外、內半徑；若需要多個 x = g(y) 分支，再比較 Shell。"
+          : "垂直切片會掃成圓或圓環。寫 V = π∫(R² − r²) d(axis coordinate)，R、r 都從旋轉軸量起。";
+      } else if (selectedSlice === "parallel") {
+        title = "先用 Shell";
+        body = "平行切片會掃成圓柱殼。寫 V = 2π∫ r · h · dthick。垂直軸用 dx，半徑 |x − c|；水平軸用 dy，半徑 |y − c|。";
+      } else if (selectedInverse === "hard") {
+        title = "先試 Shell";
+        body = "若反解 x = g(y) 很醜，或同一個 y 需要拆很多段，通常 Shell 對 x 積分較短。仍要確認殼的半徑與高度能一次寫清楚。";
+      } else {
+        title = "先試 Disk / Washer，再和 Shell 比較";
+        body = "反解不難時，Disk / Washer 常常直接。畫出垂直與平行兩個代表切片，各寫一個積分，選半徑、高度、上下限最少的那個。";
+      }
+
+      output.innerHTML = `<strong>${title}</strong><p>${body}</p>`;
+    }
+
+    [task, slice, inverse].forEach((control) => control.addEventListener("change", updateChoice));
+    updateChoice();
+
+    const explanations = {
+      vertical: "正確。垂直切片與 y 軸平行，旋轉後是空心圓柱殼。",
+      horizontal: "不正確。水平切片垂直 y 軸，轉成的是圓環。",
+      "dy-right-left": "正確。繞 x 軸時，Shell 用水平切片 dy，高度是右減左。",
+      "dx-top-bottom": "不正確。那是繞 y 軸時常見的 Shell 形式。",
+      "two-minus-x": "正確。點 x 到直線 x = 2 的距離是 2 − x。",
+      x: "不正確。x 是座標，不是到 x = 2 的距離。",
+      "two-plus-x": "不正確。請用兩點之間的距離。",
+      "x-squared": "正確。上邊界 y = x²，下邊界 y = 0，高度是 x²。",
+      "four-minus-x-squared": "不正確。4 − x² 不是這題的下邊界差。",
+      "split-pi-4": "正確。π/4 左右上下交換，必須拆段或積絕對值。",
+      "use-cos-only": "不正確。π/4 之後 sin x 在上。",
+      "multiply-two": "不正確。這不是對稱後乘 2 的情境。"
+    };
+
+    document.querySelectorAll(".quiz").forEach((quiz) => {
+      const answer = quiz.dataset.answer;
+      const feedback = quiz.querySelector(".feedback");
+      quiz.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          quiz.querySelectorAll("button").forEach((item) => {
+            item.classList.remove("correct", "wrong");
+            item.removeAttribute("aria-pressed");
+          });
+          if (button.dataset.choice === answer) {
+            button.classList.add("correct");
+            button.setAttribute("aria-pressed", "true");
+            feedback.textContent = explanations[button.dataset.choice];
+          } else {
+            button.classList.add("wrong");
+            button.setAttribute("aria-pressed", "true");
+            feedback.textContent = explanations[button.dataset.choice] + " 再畫一次代表切片。";
+            const right = quiz.querySelector(`[data-choice="${answer}"]`);
+            right.classList.add("correct");
+          }
+        });
+      });
+    });
+
+    const links = [...document.querySelectorAll(".nav-links a")];
+    const sections = links
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (!visible) return;
+          links.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.35, 0.6] }
+      );
+      sections.forEach((section) => observer.observe(section));
+    }
+  </script>
+</body>
+</html>
